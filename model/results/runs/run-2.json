@@ -1,0 +1,258 @@
+{
+    "balanced": {
+        "ids": [
+            "1",
+            "3c",
+            "9a",
+            "11",
+            "12a",
+            "13b",
+            "14",
+            "15a",
+            "17b",
+            "22",
+            "7a",
+            "7b",
+            "21",
+            "25",
+            "26",
+            "35a",
+            "38a",
+            "40b",
+            "41a",
+            "43",
+            "44",
+            "46",
+            "47b",
+            "49a",
+            "50",
+            "51",
+            "52",
+            "56",
+            "57b",
+            "58b",
+            "59a",
+            "60a",
+            "61a",
+            "62"
+        ],
+        "goal": "Bring the total 2036 deficit to zero or below in the central case, with a small cushion that does not depend on savings that may be overstated.",
+        "values": [
+            "Everyone who can pay should pay something, and people with the most should pay the most.",
+            "Prefer closing tax breaks and taxing spending and pollution over very high tax rates on work.",
+            "Today's older and wealthier people should share the cost instead of leaving it all to the young.",
+            "Avoid cuts aimed directly at the poorest people where another choice exists."
+        ],
+        "left_out": [
+            {
+                "id": "23",
+                "reason": "A $2 trillion defense cut does not say what would go, and its savings may be overstated."
+            },
+            {
+                "id": "48a",
+                "reason": "A new payroll tax would hit every worker from the first dollar and leave investment income alone."
+            },
+            {
+                "id": "19",
+                "reason": "A higher retirement age is hardest on people in physical jobs and those with shorter lives."
+            },
+            {
+                "id": "6b",
+                "reason": "A per-person Medicaid cap would shift growing health costs to states and low-income patients."
+            },
+            {
+                "id": "10",
+                "reason": "Higher Medicare premiums would add another cost for retirees who already face the new consumption tax and slower benefit growth."
+            }
+        ],
+        "who_pays": "Almost everyone. High earners, investors and heirs pay the most in targeted taxes. Middle-income families pay through the surtax, the 5% consumption tax, energy costs and health plan taxes. Low-income families also pay higher prices, with no rebate in this plan. Retirees, hospitals, higher-income states and some veterans lose federal money.",
+        "objection_left": "The 5% consumption tax takes a bigger share of income from poor families, who also face Medicaid risk and slower benefit growth. The plan does this to reach a zero that the country does not need, while leaving most defense spending alone.",
+        "objection_right": "About five-sixths of the savings come from taxes, including a new national consumption tax that could easily be raised later. Combined tax rates on high earners would jump, which could hurt work, investment and growth, while spending keeps rising.",
+        "reasons": {
+            "1": "Farm price and income subsidies go mainly to established producers and landowners, not to people in need.",
+            "3c": "Buyers with larger mortgages do not need as much taxpayer backing.",
+            "9a": "Medicare's support for training doctors would continue, but as a predictable grant with slower growth.",
+            "11": "Drug add-on payments should not reward choosing a more expensive drug.",
+            "12a": "Medicare should pay discount-program hospitals closer to what the drugs cost them.",
+            "13b": "The hospital drug discount should focus on hospitals that treat the most low-income patients.",
+            "14": "Medicare should pay a similar price for a similar service, wherever it is given.",
+            "15a": "Lowering Medicare Advantage benchmarks trims payments to private insurers, though members may lose some extra benefits.",
+            "17b": "New retirees with higher lifetime earnings would get smaller Social Security benefits, while the lower half are left out of the cut.",
+            "22": "Chained CPI slows yearly benefit increases a little and spreads the cost across current and future retirees.",
+            "7a": "One matching rate for Medicaid paperwork costs saves money without directly cutting medical coverage.",
+            "7b": "Higher-income states would pay more of their own Medicaid costs; this risks some coverage and is here only because reaching zero is so hard.",
+            "21": "Disability payments would be limited only for veteran households with income of $155,000 or more; it is a painful choice made to reach zero.",
+            "25": "Civilians can do some military support jobs at lower cost.",
+            "26": "A destroyer costs less than the planned battleship; the plan does not rely on this saving because it may be overstated.",
+            "35a": "Slightly slower federal pay growth asks government workers to share in the effort without a deep cut.",
+            "38a": "A 2% surtax with a $20,000 or $40,000 exemption covers investment income as well as wages and spares the lowest earners.",
+            "40b": "Ending itemized deductions removes tax breaks that mostly help higher earners, and closes a workaround used by business owners.",
+            "41a": "Taxing only the part of a job health premium above the median plan raises money that grows with health costs and reduces the push toward expensive coverage.",
+            "43": "The highest retirement contribution limits mostly help people who can already save a lot.",
+            "44": "Retirement tax breaks were not meant to shelter balances above $10 million.",
+            "46": "Fund managers' pay should be taxed like other people's pay.",
+            "47b": "Large gains should not escape income tax because the owner held them until death.",
+            "49a": "High earners would pay the Social Security tax on all their wages, as most workers already do.",
+            "50": "New state and local workers would join the same retirement system as almost everyone else.",
+            "51": "A 23% corporate rate is a modest rise and would still be far below the 35% rate before 2018.",
+            "52": "Taxing foreign profits at the full rate weakens the reason to move profits abroad.",
+            "56": "Active business owners with high incomes would face a similar 3.8% tax to other high earners.",
+            "57b": "Alcohol taxes would cover more of the harm from drinking and keep pace with inflation.",
+            "58b": "Higher tobacco taxes raise a little money and discourage smoking, though low-income smokers pay more.",
+            "59a": "Drivers would cover more of the cost of the roads they use.",
+            "60a": "A broad 5% sales-type tax raises more than any other option here and falls on spending rather than work or saving; it hits poorer families hard.",
+            "61a": "A tax on greenhouse gases makes polluters pay for damage that would otherwise fall on younger people.",
+            "62": "A tiny tax on financial trades falls mostly on people who own or trade a lot of investments."
+        },
+        "score_with_d": {
+            "deficit_2036_billions": -66.2,
+            "debt_pct_gdp_2036": 75.8,
+            "chance_of_balance": 0.506,
+            "tax_share_of_savings": 0.849,
+            "chance_of_stable_debt": 0.916,
+            "chance_of_deficit_3pct_or_less": 0.856,
+            "deficit_pct_gdp_2036": -0.14,
+            "deficit_2036_overlap_range": [
+                -206.9,
+                142.8
+            ]
+        },
+        "score_without_d": {
+            "deficit_2036_billions": -55.1,
+            "debt_pct_gdp_2036": 76.0,
+            "chance_of_balance": 0.503,
+            "tax_share_of_savings": 0.852,
+            "chance_of_stable_debt": 0.914,
+            "chance_of_deficit_3pct_or_less": 0.854,
+            "deficit_pct_gdp_2036": -0.12,
+            "deficit_2036_overlap_range": [
+                -195.7,
+                154.0
+            ]
+        }
+    },
+    "free_choice": {
+        "ids": [
+            "1",
+            "3c",
+            "9a",
+            "11",
+            "12a",
+            "13b",
+            "14",
+            "15a",
+            "17b",
+            "22",
+            "7a",
+            "25",
+            "26",
+            "38b",
+            "40d",
+            "41a",
+            "43",
+            "44",
+            "46",
+            "47b",
+            "49a",
+            "50",
+            "51",
+            "52",
+            "56",
+            "57b",
+            "58b",
+            "59a",
+            "61a",
+            "62"
+        ],
+        "goal": "Bring the 2036 deficit below 3% of GDP and debt below today's share of the economy, with better than even odds of each. Zero is not necessary: debt can shrink compared with the economy while the government runs a modest deficit, and the last steps to zero need much harsher choices.",
+        "values": [
+            "Stop pushing debt onto younger people, but do not treat zero as a goal worth any price.",
+            "Ask the most from people with high incomes and large wealth.",
+            "Protect Medicaid coverage and basic retirement benefits as much as possible.",
+            "Prefer changes that also fix a waste, a loophole or a harm."
+        ],
+        "left_out": [
+            {
+                "id": "60a",
+                "reason": "A consumption tax raises a lot, but it is hard on low-income families and is not needed for this goal."
+            },
+            {
+                "id": "7b",
+                "reason": "Cutting Medicaid support to higher-income states could cost some people their coverage."
+            },
+            {
+                "id": "21",
+                "reason": "Payments for service injuries should not be cut by income when the goal can be met without it."
+            },
+            {
+                "id": "23",
+                "reason": "A large defense cut with no named programs is too uncertain to build a plan on."
+            },
+            {
+                "id": "38a",
+                "reason": "The broader surtax would reach many middle-income workers, so the version starting at $100,000 is enough here."
+            }
+        ],
+        "who_pays": "Mostly high earners, investors, heirs and corporations. Many middle-income workers pay tax on costlier health plans, and everyone faces higher fuel and energy costs. Low-income families are not fully spared. Higher-earning new retirees, Medicare Advantage members, hospitals and farmers get less, and benefit increases slow a little.",
+        "objection_left": "It still slows Social Security increases for people who depend on them, raises energy prices without a rebate, and leaves the defense budget almost untouched.",
+        "objection_right": "More than four-fifths of the savings come from taxes, and high earners face several increases at once. It still leaves a deficit of more than $1 trillion and does too little to slow Social Security and Medicare.",
+        "reasons": {
+            "1": "Farm price and income subsidies go mainly to established producers and landowners, not to people in need.",
+            "3c": "Buyers with larger mortgages do not need as much taxpayer backing.",
+            "9a": "Medicare's support for training doctors would continue, but as a predictable grant with slower growth.",
+            "11": "Drug add-on payments should not reward choosing a more expensive drug.",
+            "12a": "Medicare should pay discount-program hospitals closer to what the drugs cost them.",
+            "13b": "The hospital drug discount should focus on hospitals that treat the most low-income patients.",
+            "14": "Medicare should pay a similar price for a similar service, wherever it is given.",
+            "15a": "Lowering Medicare Advantage benchmarks trims payments to private insurers, though members may lose some extra benefits.",
+            "17b": "New retirees with higher lifetime earnings would get smaller Social Security benefits, while the lower half are left out of the cut.",
+            "22": "Chained CPI slows yearly benefit increases a little and spreads the cost across current and future retirees.",
+            "7a": "One matching rate for Medicaid paperwork costs saves money without directly cutting medical coverage.",
+            "25": "Civilians can do some military support jobs at lower cost.",
+            "26": "A destroyer costs less than the planned battleship; the plan does not rely on this saving because it may be overstated.",
+            "38b": "A 2% surtax asks more of people above $100,000, or couples above $200,000.",
+            "40d": "Limiting deductions to 22% gives high earners no larger a tax break per dollar than middle earners, while keeping the deductions.",
+            "41a": "Taxing only the part of a job health premium above the median plan raises money that grows with health costs and reduces the push toward expensive coverage.",
+            "43": "The highest retirement contribution limits mostly help people who can already save a lot.",
+            "44": "Retirement tax breaks were not meant to shelter balances above $10 million.",
+            "46": "Fund managers' pay should be taxed like other people's pay.",
+            "47b": "Large gains should not escape income tax because the owner held them until death.",
+            "49a": "High earners would pay the Social Security tax on all their wages, as most workers already do.",
+            "50": "New state and local workers would join the same retirement system as almost everyone else.",
+            "51": "A 23% corporate rate is a modest rise and would still be far below the 35% rate before 2018.",
+            "52": "Taxing foreign profits at the full rate weakens the reason to move profits abroad.",
+            "56": "Active business owners with high incomes would face a similar 3.8% tax to other high earners.",
+            "57b": "Alcohol taxes would cover more of the harm from drinking and keep pace with inflation.",
+            "58b": "Higher tobacco taxes raise a little money and discourage smoking, though low-income smokers pay more.",
+            "59a": "Drivers would cover more of the cost of the roads they use.",
+            "61a": "A tax on greenhouse gases makes polluters pay for damage that would otherwise fall on younger people.",
+            "62": "A tiny tax on financial trades falls mostly on people who own or trade a lot of investments."
+        },
+        "score_with_d": {
+            "deficit_2036_billions": 1235.8,
+            "debt_pct_gdp_2036": 95.3,
+            "chance_of_balance": 0.174,
+            "tax_share_of_savings": 0.848,
+            "chance_of_stable_debt": 0.62,
+            "chance_of_deficit_3pct_or_less": 0.537,
+            "deficit_pct_gdp_2036": 2.65,
+            "deficit_2036_overlap_range": [
+                1167.2,
+                1323.7
+            ]
+        },
+        "score_without_d": {
+            "deficit_2036_billions": 1246.9,
+            "debt_pct_gdp_2036": 95.5,
+            "chance_of_balance": 0.172,
+            "tax_share_of_savings": 0.853,
+            "chance_of_stable_debt": 0.616,
+            "chance_of_deficit_3pct_or_less": 0.534,
+            "deficit_pct_gdp_2036": 2.67,
+            "deficit_2036_overlap_range": [
+                1178.4,
+                1334.9
+            ]
+        }
+    }
+}
