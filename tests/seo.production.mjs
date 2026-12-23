@@ -1,6 +1,7 @@
 import http from "node:http";
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
+import presets from "../shared/balance-presets.json" with { type: "json" };
 import app from "../server/app.mjs";
 // Use node:http so the production Host header is actually sent (fetch manages Host).
 async function fetch(url, options = {}) {
@@ -42,6 +43,8 @@ test("All canonical pages contain server HTML, unique metadata and parseable str
     "/taxes/income",
     "/taxes/geography",
     "/taxes/corporations",
+    "/balance",
+    ...presets.map((p) => "/balance/" + p.slug),
   ];
   const titles = new Set();
   for (const path of routes) {
@@ -68,6 +71,17 @@ test("All canonical pages contain server HTML, unique metadata and parseable str
       assert.match(body, /38\.4/);
       assert.match(body, /675,602/);
     }
+    if (path.startsWith("/balance")) {
+      assert.match(body, /\$3\.2 trillion/);
+      const image = html.match(/property="og:image" content="([^"]+)"/)[1];
+      assert.match(image, /\/share\/balance\/[a-z0-9-]+\.png$/);
+      const card = await fetch(base + new URL(image).pathname);
+      assert.equal(card.headers.get("content-type"), "image/png");
+      assert.match(html, /property="og:image:width" content="1200"/);
+      const description = html.match(/name="description" content="([^"]+)"/)[1];
+      assert.ok(!titles.has(description), path);
+      titles.add(description);
+    }
     if (path === "/taxes/corporations") assert.match(body, /Microsoft/);
     if (path === "/awards") assert.match(body, /Starter selection/);
   }
@@ -91,13 +105,32 @@ test("Private state, staging and filtered URLs are noindex; sitemap omits them",
     /noindex/,
   );
   const xml = await (await fetch(base + "/sitemap.xml")).text();
-  assert.equal((xml.match(/<loc>/g) || []).length, 12);
+  assert.equal((xml.match(/<loc>/g) || []).length, 13 + presets.length);
   assert.doesNotMatch(xml, /notebook|\?view/);
   assert.match(xml, /taxes\/corporations/);
   assert.match(
     await (await fetch(base + "/robots.txt")).text(),
     /Sitemap: https:\/\/spending.wtf\/sitemap.xml/,
   );
+});
+test("A visitor's own budget plan renders, shares its own link and stays out of search", async () => {
+  const path = "/balance?plan=1.60b";
+  const r = await fetch(base + path, { headers: { host: "spending.wtf" } });
+  assert.equal(r.status, 200);
+  assert.match(r.headers.get("x-robots-tag"), /noindex/);
+  const html = await r.text();
+  assert.match(html, /<h1[^>]*>Here’s a plan for the federal budget/);
+  assert.match(html, /property="og:image" content="[^"]+balance\/custom\.png"/);
+  assert.match(
+    html,
+    /property="og:url" content="https:\/\/spending\.wtf\/balance\?plan=1\.60b"/,
+  );
+  assert.match(html, /rel="canonical" href="https:\/\/spending\.wtf\/balance"/);
+  assert.equal((await fetch(base + "/balance/run-9")).status, 404);
+  const attack = await (
+    await fetch(base + '/balance?plan="><script>alert(1)</script>')
+  ).text();
+  assert.ok(!attack.includes("<script>alert(1)"));
 });
 test("Bootstrap escapes query text rather than creating script elements", async () => {
   const attack = "</script><script>alert(1)</script>";

@@ -132,6 +132,14 @@ Open `/taxes` for IRS income distributions (2001–2023), state income classes (
 
 Use `rank_corporate_taxes` / `GET /api/v1/corporations` and `estimate_employee_taxes` / `POST /api/v1/workforce-estimate`. [Definitions and examples](public/agents/corporations.md). `npm run data:corporations` rebuilds the reviewed normalization; it is not a bulk SEC importer. [Implementation and validation](docs/corporate-expansion-v6.md).
 
+### Balance the budget
+
+`/balance` shows what Claude Opus 5.6 chose when asked to balance the 2036 federal budget five times, and lets visitors build their own plan from the 64 options CBO priced. The calculation and its sources are documented in [model/README.md](model/README.md) and [model/SPEC.md](model/SPEC.md).
+
+- `shared/balance-model.mjs` is the browser scorer. Tests hold it to the Python model's results.
+- `python make_page.py`, run in `model/`, rebuilds `public/data/balance.json` and `shared/balance-presets.json`. The page's wording for options is in `model/page_text.json`.
+- `npm run balance:images` then redraws the share images. Tests fail if either step was skipped.
+
 ## Release operations
 
 Vercel uses `vercel.json` and `npm run build:vercel` to deploy CDN assets and a Node function for server-rendered pages, API and MCP. Weekly validated refreshes open a data pull request. Hourly and post-production-deployment smoke checks exercise the live site and upstream providers. See [the release runbook](docs/release-runbook.md) for limitations, settings and rollback.

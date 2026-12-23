@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import presets from "../shared/balance-presets.json" with { type: "json" };
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 const base = new URL(process.env.BASE_URL || "http://127.0.0.1:4317");
@@ -30,6 +31,8 @@ for (const path of [
   "/taxes/income",
   "/taxes/geography",
   "/taxes/corporations",
+  "/balance",
+  ...presets.map((p) => "/balance/" + p.slug),
 ]) {
   const html = await (await get(path)).text();
   assert.ok(/<h1[ >]/.test(html), `${path}: missing server rendering`);
@@ -70,7 +73,9 @@ const workforce = await (
 assert.equal(workforce.rows[0].estimate.employeeIncomeTax, 1406250000);
 assert.match(workforce.classification, /not observed payments/);
 const sitemap = await (await get("/sitemap.xml")).text();
-assert.equal((sitemap.match(/<loc>/g) || []).length, 12);
+assert.equal((sitemap.match(/<loc>/g) || []).length, 13 + presets.length);
+await get("/share/balance/default.png");
+await get("/data/balance.json");
 for (const path of [
   "/server/entry-server.js",
   "/server/page-template.html",
@@ -132,5 +137,5 @@ if (process.env.CHECK_UPSTREAM === "1") {
   }
 }
 console.log(
-  `Release smoke passed for ${base.origin}: 12 rendered routes, assets, data, API, sitemap, protected server files and 13-tool MCP${process.env.CHECK_UPSTREAM === "1" ? ", plus live Treasury and state award queries" : ""}.`,
+  `Release smoke passed for ${base.origin}: ${13 + presets.length} rendered routes, assets, data, API, sitemap, protected server files and 13-tool MCP${process.env.CHECK_UPSTREAM === "1" ? ", plus live Treasury and state award queries" : ""}.`,
 );
