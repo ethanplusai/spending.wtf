@@ -62,15 +62,22 @@ test("Show me another walks through nearby contracts and comes back around", asy
 }) => {
   await page.goto("/lifetime");
   const button = page.getByRole("button", { name: "Show me another" });
+  // The contract list loads after the page does, so wait for the first match.
+  await expect(result(page)).toHaveText(
+    "40 years of work. One National Christmas Tree Lighting setup.",
+  );
   const first = await result(page).innerText();
   const seen = new Set([first]);
+  let last = first;
   for (let i = 0; i < 11; i++) {
     await button.click();
-    seen.add(await result(page).innerText());
+    await expect(result(page)).not.toHaveText(last);
+    last = await result(page).innerText();
+    seen.add(last);
   }
   expect(seen.size).toBe(12);
   await button.click();
-  expect(await result(page).innerText()).toBe(first);
+  await expect(result(page)).toHaveText(first);
   await page
     .getByRole("button", { name: /One order of lobster tails/ })
     .click();
