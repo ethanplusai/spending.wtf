@@ -1,0 +1,1904 @@
+{
+ "source": "https://www.cbo.gov/system/files/2026-12/62259-budget-options-data.xlsx",
+ "unit": "billions of nominal dollars, federal fiscal years",
+ "years": [2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035, 2036],
+ "note": "Values exactly as CBO printed them. Signs follow each row label. '*' (too small to print) is 0 in values.",
+ "options": [
+  {
+   "option": 1,
+   "title": "Eliminate Title I Agriculture Programs",
+   "effective": "January 2028",
+   "rows": [
+    {
+     "section": "",
+     "label": "Change in mandatory outlays",
+     "values": [0.0, -2.6, -3.0, -13.3, -12.7, -13.0, -13.9, -13.8, -13.7, -13.4],
+     "total_2027_2031": -31.5,
+     "total_2027_2036": -99.4,
+     "printed": ["0", "-2.6", "-3.0", "-13.3", "-12.7", "-13.0", "-13.9", "-13.8", "-13.7", "-13.4", "-31.5", "-99.4"]
+    }
+   ],
+   "budget_function": "Function 350"
+  },
+  {
+   "option": 2,
+   "title": "Enact a Mandatory Update of Base Acres Used for ARC and PLC Payments",
+   "effective": "March 2027",
+   "rows": [
+    {
+     "section": "",
+     "label": "Change in mandatory outlays",
+     "values": [0.0, 0.0, -2.3, -2.0, -2.2, -2.8, -3.4, -3.4, -3.0, -2.6],
+     "total_2027_2031": -6.5,
+     "total_2027_2036": -21.7,
+     "printed": ["0", "0", "-2.3", "-2.0", "-2.2", "-2.8", "-3.4", "-3.4", "-3.0", "-2.6", "-6.5", "-21.7"]
+    }
+   ],
+   "budget_function": "Function 350"
+  },
+  {
+   "option": 3,
+   "title": "Raise Fannie Mae’s and Freddie Mac’s Guarantee Fees and Decrease Their Eligible Loan Limits",
+   "effective": "January 2027",
+   "rows": [
+    {
+     "section": "Change in mandatory outlaysa",
+     "label": "Increase guarantee feesb",
+     "values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1.9, -1.9, -2.0, -2.1],
+     "total_2027_2031": 0.0,
+     "total_2027_2036": -8.0,
+     "printed": ["0", "0", "0", "0", "0", "0", "-1.9", "-1.9", "-2.0", "-2.1", "0", "-8.0"]
+    },
+    {
+     "section": "Change in mandatory outlaysa",
+     "label": "Decrease loan limitsc",
+     "values": [0.0, 0.0, -0.6, -0.9, -1.3, -1.7, -2.8, -3.4, -4.2, -4.9],
+     "total_2027_2031": -2.9,
+     "total_2027_2036": -20.0,
+     "printed": ["0", "0", "-0.6", "-0.9", "-1.3", "-1.7", "-2.8", "-3.4", "-4.2", "-4.9", "-2.9", "-20.0"]
+    },
+    {
+     "section": "Change in mandatory outlaysa",
+     "label": "Increase guarantee fees and decrease loan limitsd",
+     "values": [0.0, 0.0, -0.6, -0.9, -1.3, -1.7, -3.8, -4.2, -4.9, -5.6],
+     "total_2027_2031": -2.9,
+     "total_2027_2036": -23.2,
+     "printed": ["0", "0", "-0.6", "-0.9", "-1.3", "-1.7", "-3.8", "-4.2", "-4.9", "-5.6", "-2.9", "-23.2"]
+    }
+   ],
+   "budget_function": "Function 370"
+  },
+  {
+   "option": 4,
+   "title": "Adopt a Voucher Plan and Slow the Growth of Federal Contributions for Federal Employees’ Health Benefits",
+   "effective": "January 2029",
+   "rows": [
+    {
+     "section": "Adopt a voucher plan with growth based on the CPI-U",
+     "label": "Change in mandatory outlays",
+     "values": [0.0, 0.0, -0.5, -1.1, -1.9, -2.6, -3.5, -4.4, -5.4, -6.5],
+     "total_2027_2031": -3.5,
+     "total_2027_2036": -25.9,
+     "printed": ["0", "0", "-0.5", "-1.1", "-1.9", "-2.6", "-3.5", "-4.4", "-5.4", "-6.5", "-3.5", "-25.9"]
+    },
+    {
+     "section": "Adopt a voucher plan with growth based on the CPI-U",
+     "label": "Change in revenuesa",
+     "values": [0.0, 0.0, 0.0, 0.0, 0.1, 0.1, 0.1, 0.2, 0.2, 0.3],
+     "total_2027_2031": 0.1,
+     "total_2027_2036": 1.0,
+     "printed": ["0", "0", "*", "*", "0.1", "0.1", "0.1", "0.2", "0.2", "0.3", "0.1", "1.0"]
+    },
+    {
+     "section": "Adopt a voucher plan with growth based on the CPI-U",
+     "label": "Decrease (-) in the deficit from changes in mandatory outlays and revenuesb",
+     "values": [0.0, 0.0, -0.5, -1.1, -2.0, -2.7, -3.6, -4.6, -5.6, -6.8],
+     "total_2027_2031": -3.6,
+     "total_2027_2036": -26.9,
+     "printed": ["0", "0", "-0.5", "-1.1", "-2.0", "-2.7", "-3.6", "-4.6", "-5.6", "-6.8", "-3.6", "-26.9"]
+    },
+    {
+     "section": "Change in discretionary spending",
+     "label": "Budget authority",
+     "values": [0.0, 0.0, -0.5, -1.1, -1.9, -2.6, -3.5, -4.4, -5.4, -6.4],
+     "total_2027_2031": -3.5,
+     "total_2027_2036": -25.7,
+     "printed": ["0", "0", "-0.5", "-1.1", "-1.9", "-2.6", "-3.5", "-4.4", "-5.4", "-6.4", "-3.5", "-25.7"]
+    },
+    {
+     "section": "Change in discretionary spending",
+     "label": "Outlays",
+     "values": [0.0, 0.0, -0.5, -1.1, -1.9, -2.6, -3.5, -4.4, -5.4, -6.4],
+     "total_2027_2031": -3.5,
+     "total_2027_2036": -25.7,
+     "printed": ["0", "0", "-0.5", "-1.1", "-1.9", "-2.6", "-3.5", "-4.4", "-5.4", "-6.4", "-3.5", "-25.7"]
+    },
+    {
+     "section": "Adopt a voucher plan with growth based on the chained CPI-U",
+     "label": "Change in mandatory outlays",
+     "values": [0.0, 0.0, -0.5, -1.3, -2.1, -2.9, -3.8, -4.8, -5.9, -7.1],
+     "total_2027_2031": -3.9,
+     "total_2027_2036": -28.5,
+     "printed": ["0", "0", "-0.5", "-1.3", "-2.1", "-2.9", "-3.8", "-4.8", "-5.9", "-7.1", "-3.9", "-28.5"]
+    },
+    {
+     "section": "Adopt a voucher plan with growth based on the chained CPI-U",
+     "label": "Change in revenuesa",
+     "values": [0.0, 0.0, 0.0, 0.1, 0.1, 0.1, 0.2, 0.2, 0.2, 0.3],
+     "total_2027_2031": 0.2,
+     "total_2027_2036": 1.2,
+     "printed": ["0", "0", "*", "0.1", "0.1", "0.1", "0.2", "0.2", "0.2", "0.3", "0.2", "1.2"]
+    },
+    {
+     "section": "Adopt a voucher plan with growth based on the chained CPI-U",
+     "label": "Decrease (-) in the deficit from changes in mandatory outlays and revenuesb",
+     "values": [0.0, 0.0, -0.5, -1.4, -2.2, -3.0, -4.0, -5.0, -6.1, -7.4],
+     "total_2027_2031": -4.1,
+     "total_2027_2036": -29.7,
+     "printed": ["0", "0", "-0.5", "-1.4", "-2.2", "-3.0", "-4.0", "-5.0", "-6.1", "-7.4", "-4.1", "-29.7"]
+    },
+    {
+     "section": "Change in discretionary spending",
+     "label": "Budget authority",
+     "values": [0.0, 0.0, -0.5, -1.3, -2.1, -2.9, -3.8, -4.8, -5.9, -7.0],
+     "total_2027_2031": -3.8,
+     "total_2027_2036": -28.3,
+     "printed": ["0", "0", "-0.5", "-1.3", "-2.1", "-2.9", "-3.8", "-4.8", "-5.9", "-7.0", "-3.8", "-28.3"]
+    },
+    {
+     "section": "Change in discretionary spending",
+     "label": "Outlays",
+     "values": [0.0, 0.0, -0.5, -1.3, -2.1, -2.9, -3.8, -4.8, -5.9, -7.0],
+     "total_2027_2031": -3.8,
+     "total_2027_2036": -28.3,
+     "printed": ["0", "0", "-0.5", "-1.3", "-2.1", "-2.9", "-3.8", "-4.8", "-5.9", "-7.0", "-3.8", "-28.3"]
+    }
+   ],
+   "budget_function": "Function 550"
+  },
+  {
+   "option": 5,
+   "title": "Introduce Enrollment Fees in TRICARE for Life",
+   "effective": "January 2029",
+   "rows": [
+    {
+     "section": "Change in mandatory outlays",
+     "label": "MERHCF",
+     "values": [0.0, 0.0, -1.3, -2.0, -2.3, -2.5, -2.7, -2.8, -3.0, -3.1],
+     "total_2027_2031": -5.5,
+     "total_2027_2036": -19.6,
+     "printed": ["0", "0", "-1.3", "-2.0", "-2.3", "-2.5", "-2.7", "-2.8", "-3.0", "-3.1", "-5.5", "-19.6"]
+    },
+    {
+     "section": "Change in mandatory outlays",
+     "label": "Medicare",
+     "values": [0.0, 0.0, 0.1, 0.3, 0.5, 0.6, 0.6, 0.7, 0.7, 0.8],
+     "total_2027_2031": 1.0,
+     "total_2027_2036": 4.3,
+     "printed": ["0", "0", "0.1", "0.3", "0.5", "0.6", "0.6", "0.7", "0.7", "0.8", "1.0", "4.3"]
+    },
+    {
+     "section": "Change in mandatory outlays",
+     "label": "Total",
+     "values": [0.0, 0.0, -1.2, -1.7, -1.8, -1.9, -2.1, -2.1, -2.3, -2.3],
+     "total_2027_2031": -4.6,
+     "total_2027_2036": -15.4,
+     "printed": ["0", "0", "-1.2", "-1.7", "-1.8", "-1.9", "-2.1", "-2.1", "-2.3", "-2.3", "-4.6", "-15.4"]
+    }
+   ],
+   "budget_function": "Functions 550, 570"
+  },
+  {
+   "option": 6,
+   "title": "Establish Caps on Federal Spending for Medicaid",
+   "effective": "October 2029",
+   "rows": [
+    {
+     "section": "Apply caps to all eligibility categories, with growth of caps based on the CPI-U",
+     "label": "Change in mandatory outlays",
+     "values": [0.0, 0.0, 0.0, -9.4, -16.0, -25.1, -40.1, -53.2, -66.6, -82.9],
+     "total_2027_2031": -25.4,
+     "total_2027_2036": -293.2,
+     "printed": ["0", "0", "0", "-9.4", "-16.0", "-25.1", "-40.1", "-53.2", "-66.6", "-82.9", "-25.4", "-293.2"]
+    },
+    {
+     "section": "Apply caps to all eligibility categories, with growth of caps based on the CPI-U",
+     "label": "Change in revenuesa",
+     "values": [0.0, 0.0, 0.0, -0.2, -0.2, -0.4, -0.6, -0.7, -0.9, -1.0],
+     "total_2027_2031": -0.4,
+     "total_2027_2036": -3.9,
+     "printed": ["0", "0", "0", "-0.2", "-0.2", "-0.4", "-0.6", "-0.7", "-0.9", "-1.0", "-0.4", "-3.9"]
+    },
+    {
+     "section": "Apply caps to all eligibility categories, with growth of caps based on the CPI-U",
+     "label": "Decrease (-) in the deficit",
+     "values": [0.0, 0.0, 0.0, -9.3, -15.7, -24.7, -39.5, -52.5, -65.7, -81.9],
+     "total_2027_2031": -25.0,
+     "total_2027_2036": -289.3,
+     "printed": ["0", "0", "0", "-9.3", "-15.7", "-24.7", "-39.5", "-52.5", "-65.7", "-81.9", "-25.0", "-289.3"]
+    },
+    {
+     "section": "Apply caps to all eligibility categories, with growth of caps based on the CPI-U",
+     "label": "Change in mandatory outlays",
+     "values": [0.0, 0.0, 0.0, -64.7, -76.2, -88.2, -103.1, -117.9, -132.8, -150.8],
+     "total_2027_2031": -140.9,
+     "total_2027_2036": -733.7,
+     "printed": ["0", "0", "0", "-64.7", "-76.2", "-88.2", "-103.1", "-117.9", "-132.8", "-150.8", "-140.9", "-733.7"]
+    },
+    {
+     "section": "Apply caps to all eligibility categories, with growth of caps based on the CPI-U",
+     "label": "Change in revenuesa",
+     "values": [0.0, 0.0, 0.0, -0.5, -0.6, -0.6, -0.7, -0.8, -0.9, -1.0],
+     "total_2027_2031": -1.1,
+     "total_2027_2036": -5.1,
+     "printed": ["0", "0", "0", "-0.5", "-0.6", "-0.6", "-0.7", "-0.8", "-0.9", "-1.0", "-1.1", "-5.1"]
+    },
+    {
+     "section": "Apply caps to all eligibility categories, with growth of caps based on the CPI-U",
+     "label": "Decrease (-) in the deficit",
+     "values": [0.0, 0.0, 0.0, -64.2, -75.6, -87.5, -102.4, -117.1, -131.9, -149.9],
+     "total_2027_2031": -139.9,
+     "total_2027_2036": -728.6,
+     "printed": ["0", "0", "0", "-64.2", "-75.6", "-87.5", "-102.4", "-117.1", "-131.9", "-149.9", "-139.9", "-728.6"]
+    },
+    {
+     "section": "Apply caps to all eligibility categories, with growth of caps based on the CPI-U plus 1 percentage point",
+     "label": "Change in mandatory outlays",
+     "values": [0.0, 0.0, 0.0, -31.1, -35.1, -39.2, -45.6, -51.7, -57.5, -66.0],
+     "total_2027_2031": -66.2,
+     "total_2027_2036": -326.1,
+     "printed": ["0", "0", "0", "-31.1", "-35.1", "-39.2", "-45.6", "-51.7", "-57.5", "-66.0", "-66.2", "-326.1"]
+    },
+    {
+     "section": "Apply caps to all eligibility categories, with growth of caps based on the CPI-U plus 1 percentage point",
+     "label": "Change in revenuesa",
+     "values": [0.0, 0.0, 0.0, -0.3, -0.3, -0.3, -0.4, -0.4, -0.4, -0.5],
+     "total_2027_2031": -0.5,
+     "total_2027_2036": -2.6,
+     "printed": ["0", "0", "0", "-0.3", "-0.3", "-0.3", "-0.4", "-0.4", "-0.4", "-0.5", "-0.5", "-2.6"]
+    },
+    {
+     "section": "Apply caps to all eligibility categories, with growth of caps based on the CPI-U plus 1 percentage point",
+     "label": "Decrease (-) in the deficit",
+     "values": [0.0, 0.0, 0.0, -30.8, -34.8, -38.9, -45.3, -51.3, -57.0, -65.5],
+     "total_2027_2031": -65.6,
+     "total_2027_2036": -323.6,
+     "printed": ["0", "0", "0", "-30.8", "-34.8", "-38.9", "-45.3", "-51.3", "-57.0", "-65.5", "-65.6", "-323.6"]
+    }
+   ],
+   "budget_function": "Function 550"
+  },
+  {
+   "option": 7,
+   "title": "Reduce Federal Matching Rates for Medicaid",
+   "effective": "October 2027",
+   "rows": [
+    {
+     "section": "Use the same matching rate for all categories of administrative services",
+     "label": "Change in mandatory outlays",
+     "values": [0.0, -8.4, -8.5, -8.9, -9.3, -9.8, -10.3, -10.8, -11.3, -11.9],
+     "total_2027_2031": -35.0,
+     "total_2027_2036": -89.0,
+     "printed": ["0", "-8.4", "-8.5", "-8.9", "-9.3", "-9.8", "-10.3", "-10.8", "-11.3", "-11.9", "-35.0", "-89.0"]
+    },
+    {
+     "section": "Remove the FMAP floor",
+     "label": "Change in mandatory outlays",
+     "values": [0.0, -61.1, -63.3, -66.0, -69.0, -72.1, -75.3, -78.5, -81.7, -85.2],
+     "total_2027_2031": -259.4,
+     "total_2027_2036": -652.1,
+     "printed": ["0", "-61.1", "-63.3", "-66.0", "-69.0", "-72.1", "-75.3", "-78.5", "-81.7", "-85.2", "-259.4", "-652.1"]
+    },
+    {
+     "section": "Remove the FMAP floor",
+     "label": "Change in revenuesa",
+     "values": [0.0, -0.1, -0.2, -0.2, -0.2, -0.2, -0.2, -0.2, -0.2, -0.2],
+     "total_2027_2031": -0.6,
+     "total_2027_2036": -1.6,
+     "printed": ["0", "-0.1", "-0.2", "-0.2", "-0.2", "-0.2", "-0.2", "-0.2", "-0.2", "-0.2", "-0.6", "-1.6"]
+    },
+    {
+     "section": "Remove the FMAP floor",
+     "label": "Decrease (-) in the deficit",
+     "values": [0.0, -60.9, -63.2, -65.8, -68.9, -71.9, -75.1, -78.3, -81.5, -85.0],
+     "total_2027_2031": -258.8,
+     "total_2027_2036": -650.5,
+     "printed": ["0", "-60.9", "-63.2", "-65.8", "-68.9", "-71.9", "-75.1", "-78.3", "-81.5", "-85.0", "-258.8", "-650.5"]
+    },
+    {
+     "section": "Reduce the matching rate for enrollees made eligible by the ACA",
+     "label": "Change in mandatory outlays",
+     "values": [0.0, -78.2, -71.3, -70.3, -69.8, -70.3, -73.1, -75.1, -77.3, -79.6],
+     "total_2027_2031": -289.6,
+     "total_2027_2036": -665.1,
+     "printed": ["0", "-78.2", "-71.3", "-70.3", "-69.8", "-70.3", "-73.1", "-75.1", "-77.3", "-79.6", "-289.6", "-665.1"]
+    },
+    {
+     "section": "Reduce the matching rate for enrollees made eligible by the ACA",
+     "label": "Change in revenuesa",
+     "values": [0.0, -2.4, -2.3, -2.3, -2.3, -2.3, -2.4, -2.5, -2.6, -2.7],
+     "total_2027_2031": -9.4,
+     "total_2027_2036": -21.9,
+     "printed": ["0", "-2.4", "-2.3", "-2.3", "-2.3", "-2.3", "-2.4", "-2.5", "-2.6", "-2.7", "-9.4", "-21.9"]
+    },
+    {
+     "section": "Reduce the matching rate for enrollees made eligible by the ACA",
+     "label": "Decrease (-) in the deficit",
+     "values": [0.0, -75.7, -69.0, -68.0, -67.5, -68.0, -70.6, -72.6, -74.7, -77.0],
+     "total_2027_2031": -280.3,
+     "total_2027_2036": -643.2,
+     "printed": ["0", "-75.7", "-69.0", "-68.0", "-67.5", "-68.0", "-70.6", "-72.6", "-74.7", "-77.0", "-280.3", "-643.2"]
+    },
+    {
+     "section": "Eliminate the special FMAP rate for the District of Columbia",
+     "label": "Change in mandatory outlays",
+     "values": [0.0, -1.1, -1.2, -1.2, -1.3, -1.3, -1.4, -1.4, -1.5, -1.6],
+     "total_2027_2031": -4.8,
+     "total_2027_2036": -11.9,
+     "printed": ["0", "-1.1", "-1.2", "-1.2", "-1.3", "-1.3", "-1.4", "-1.4", "-1.5", "-1.6", "-4.8", "-11.9"]
+    },
+    {
+     "section": "Eliminate the special FMAP rate for the District of Columbia",
+     "label": "Change in revenuesa",
+     "values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+     "total_2027_2031": 0.0,
+     "total_2027_2036": -0.1,
+     "printed": ["0", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "-0.1"]
+    },
+    {
+     "section": "Eliminate the special FMAP rate for the District of Columbia",
+     "label": "Decrease (-) in the deficit",
+     "values": [0.0, -1.1, -1.2, -1.2, -1.3, -1.3, -1.4, -1.4, -1.5, -1.5],
+     "total_2027_2031": -4.7,
+     "total_2027_2036": -11.9,
+     "printed": ["0", "-1.1", "-1.2", "-1.2", "-1.3", "-1.3", "-1.4", "-1.4", "-1.5", "-1.5", "-4.7", "-11.9"]
+    }
+   ],
+   "budget_function": "Function 550"
+  },
+  {
+   "option": 8,
+   "title": "Reduce Medicare’s Coverage of Bad Debt",
+   "effective": "October 2027",
+   "rows": [
+    {
+     "section": "Change in mandatory outlays",
+     "label": "Reduce the percentage of allowable bad debt to 45 percent",
+     "values": [0.0, -0.6, -1.2, -1.8, -2.0, -2.0, -2.1, -2.0, -1.9, -2.1],
+     "total_2027_2031": -5.6,
+     "total_2027_2036": -15.8,
+     "printed": ["*", "-0.6", "-1.2", "-1.8", "-2.0", "-2.0", "-2.1", "-2.0", "-1.9", "-2.1", "-5.6", "-15.8"]
+    },
+    {
+     "section": "Change in mandatory outlays",
+     "label": "Reduce the percentage of allowable bad debt to 25 percent",
+     "values": [0.0, -1.2, -2.4, -3.7, -3.9, -4.0, -4.3, -4.1, -3.9, -4.2],
+     "total_2027_2031": -11.2,
+     "total_2027_2036": -31.2,
+     "printed": ["*", "-1.2", "-2.4", "-3.7", "-3.9", "-4.0", "-4.3", "-4.1", "-3.9", "-4.2", "-11.2", "-31.2"]
+    },
+    {
+     "section": "Change in mandatory outlays",
+     "label": "Eliminate the coverage of allowable bad debt",
+     "values": [0.0, -2.0, -3.9, -5.9, -6.4, -6.5, -6.9, -6.6, -6.3, -6.8],
+     "total_2027_2031": -18.1,
+     "total_2027_2036": -51.2,
+     "printed": ["*", "-2.0", "-3.9", "-5.9", "-6.4", "-6.5", "-6.9", "-6.6", "-6.3", "-6.8", "-18.1", "-51.2"]
+    }
+   ],
+   "budget_function": "Function 570"
+  },
+  {
+   "option": 9,
+   "title": "Consolidate and Limit Medicare Payments for Graduate Medical Education",
+   "effective": "October 2027",
+   "rows": [
+    {
+     "section": "Change in mandatory outlays",
+     "label": "Establish a grant program, with growth of funding based on the CPI-U",
+     "values": [0.0, -5.0, -7.0, -9.0, -11.0, -14.0, -16.0, -19.0, -22.0, -26.0],
+     "total_2027_2031": -32.0,
+     "total_2027_2036": -129.0,
+     "printed": ["0", "-5.0", "-7.0", "-9.0", "-11.0", "-14.0", "-16.0", "-19.0", "-22.0", "-26.0", "-32.0", "-129.0"]
+    },
+    {
+     "section": "Change in mandatory outlays",
+     "label": "Establish a grant program, with growth of funding based on the CPI-U minus 1 percentage point",
+     "values": [0.0, -5.0, -7.0, -10.0, -12.0, -15.0, -18.0, -21.0, -24.0, -28.0],
+     "total_2027_2031": -34.0,
+     "total_2027_2036": -140.0,
+     "printed": ["0", "-5.0", "-7.0", "-10.0", "-12.0", "-15.0", "-18.0", "-21.0", "-24.0", "-28.0", "-34.0", "-140.0"]
+    }
+   ],
+   "budget_function": "Function 570"
+  },
+  {
+   "option": 10,
+   "title": "Increase the Premiums Paid for Medicare Part B",
+   "effective": "January 2028",
+   "rows": [
+    {
+     "section": "",
+     "label": "Change in mandatory outlays",
+     "values": [0.0, -12.0, -25.0, -40.0, -57.0, -76.0, -82.0, -88.0, -94.0, -101.0],
+     "total_2027_2031": -134.0,
+     "total_2027_2036": -575.0,
+     "printed": ["0", "-12.0", "-25.0", "-40.0", "-57.0", "-76.0", "-82.0", "-88.0", "-94.0", "-101.0", "-134.0", "-575.0"]
+    }
+   ],
+   "budget_function": "Function 570"
+  },
+  {
+   "option": 11,
+   "title": "Modify Add-On Payments for Drugs Covered Under Medicare Part B",
+   "effective": "January 2028",
+   "rows": [
+    {
+     "section": "",
+     "label": "Change in mandatory outlays",
+     "values": [0.0, -0.8, -1.1, -1.3, -1.4, -1.5, -1.8, -1.9, -2.0, -2.3],
+     "total_2027_2031": -4.6,
+     "total_2027_2036": -14.2,
+     "printed": ["0", "-0.8", "-1.1", "-1.3", "-1.4", "-1.5", "-1.8", "-1.9", "-2.0", "-2.3", "-4.6", "-14.2"]
+    }
+   ],
+   "budget_function": "Function 570"
+  },
+  {
+   "option": 12,
+   "title": "Change Payments for Drugs Delivered by 340B Hospitals",
+   "effective": "January 2028",
+   "rows": [
+    {
+     "section": "Change in mandatory outlays",
+     "label": "Change payment rates for 340B hospitals to a drug’s average sales price minus 22.5 percent and end the current-law redistribution of savings",
+     "values": [0.0, -7.0, -9.0, -10.0, -10.0, -11.0, -13.0, -13.0, -13.0, -14.0],
+     "total_2027_2031": -36.0,
+     "total_2027_2036": -101.0,
+     "printed": ["0", "-7.0", "-9.0", "-10.0", "-10.0", "-11.0", "-13.0", "-13.0", "-13.0", "-14.0", "-36.0", "-101.0"]
+    },
+    {
+     "section": "Change in mandatory outlays",
+     "label": "Change payment rates for 340B hospitals to a drug’s average sales price and end the current-law redistribution of savings",
+     "values": [0.0, -1.0, -2.0, -2.0, -2.0, -2.0, -3.0, -3.0, -3.0, -3.0],
+     "total_2027_2031": -7.0,
+     "total_2027_2036": -21.0,
+     "printed": ["0", "-1.0", "-2.0", "-2.0", "-2.0", "-2.0", "-3.0", "-3.0", "-3.0", "-3.0", "-7.0", "-21.0"]
+    }
+   ],
+   "budget_function": "Function 570"
+  },
+  {
+   "option": 13,
+   "title": "Increase Eligibility Requirements for Disproportionate Share Hospitals in the 340B Drug Pricing Program",
+   "effective": "January 2027",
+   "rows": [
+    {
+     "section": "Raise the DSH adjustment percentage required for eligibility from 11.75 percent to 15 percent",
+     "label": "Change in mandatory outlays",
+     "values": [-0.6, -1.3, -1.5, -1.6, -1.7, -1.8, -1.9, -2.0, -2.1, -2.3],
+     "total_2027_2031": -6.5,
+     "total_2027_2036": -16.6,
+     "printed": ["-0.6", "-1.3", "-1.5", "-1.6", "-1.7", "-1.8", "-1.9", "-2.0", "-2.1", "-2.3", "-6.5", "-16.6"]
+    },
+    {
+     "section": "Raise the DSH adjustment percentage required for eligibility from 11.75 percent to 15 percent",
+     "label": "Change in revenues",
+     "values": [0.0, 0.5, 0.8, 1.0, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5],
+     "total_2027_2031": 3.3,
+     "total_2027_2036": 9.8,
+     "printed": ["0", "0.5", "0.8", "1.0", "1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "3.3", "9.8"]
+    },
+    {
+     "section": "Raise the DSH adjustment percentage required for eligibility from 11.75 percent to 15 percent",
+     "label": "Decrease (-) in the deficit",
+     "values": [-0.6, -1.7, -2.3, -2.5, -2.7, -2.9, -3.1, -3.3, -3.5, -3.7],
+     "total_2027_2031": -9.9,
+     "total_2027_2036": -26.4,
+     "printed": ["-0.6", "-1.7", "-2.3", "-2.5", "-2.7", "-2.9", "-3.1", "-3.3", "-3.5", "-3.7", "-9.9", "-26.4"]
+    },
+    {
+     "section": "Raise the DSH adjustment percentage required for eligibility from 11.75 percent to 18 percent",
+     "label": "Change in mandatory outlays",
+     "values": [-0.9, -2.0, -2.3, -2.5, -2.7, -2.8, -3.0, -3.2, -3.4, -3.6],
+     "total_2027_2031": -10.5,
+     "total_2027_2036": -26.5,
+     "printed": ["-0.9", "-2.0", "-2.3", "-2.5", "-2.7", "-2.8", "-3.0", "-3.2", "-3.4", "-3.6", "-10.5", "-26.5"]
+    },
+    {
+     "section": "Raise the DSH adjustment percentage required for eligibility from 11.75 percent to 18 percent",
+     "label": "Change in revenues",
+     "values": [0.0, 0.7, 1.3, 1.6, 1.7, 1.8, 1.9, 2.0, 2.2, 2.3],
+     "total_2027_2031": 5.3,
+     "total_2027_2036": 15.5,
+     "printed": ["0", "0.7", "1.3", "1.6", "1.7", "1.8", "1.9", "2.0", "2.2", "2.3", "5.3", "15.5"]
+    },
+    {
+     "section": "Raise the DSH adjustment percentage required for eligibility from 11.75 percent to 18 percent",
+     "label": "Decrease (-) in the deficit",
+     "values": [-0.9, -2.7, -3.7, -4.0, -4.3, -4.6, -4.9, -5.2, -5.6, -5.9],
+     "total_2027_2031": -15.7,
+     "total_2027_2036": -42.0,
+     "printed": ["-0.9", "-2.7", "-3.7", "-4.0", "-4.3", "-4.6", "-4.9", "-5.2", "-5.6", "-5.9", "-15.7", "-42.0"]
+    }
+   ],
+   "budget_function": "Functions 550, 570"
+  },
+  {
+   "option": 14,
+   "title": "Reduce Payments for Hospital Outpatient Departments",
+   "effective": "January 2028",
+   "rows": [
+    {
+     "section": "",
+     "label": "Change in mandatory outlays",
+     "values": [0.0, -10.0, -14.0, -17.0, -18.0, -20.0, -24.0, -25.0, -25.0, -30.0],
+     "total_2027_2031": -59.0,
+     "total_2027_2036": -183.0,
+     "printed": ["0", "-10.0", "-14.0", "-17.0", "-18.0", "-20.0", "-24.0", "-25.0", "-25.0", "-30.0", "-59.0", "-183.0"]
+    }
+   ],
+   "budget_function": "Function 570"
+  },
+  {
+   "option": 15,
+   "title": "Modify Payments to Medicare Advantage Plans",
+   "effective": "January 2029",
+   "rows": [
+    {
+     "section": "Change in mandatory outlays",
+     "label": "Reduce benchmarks in the Medicare Advantage program by 10.0 percent",
+     "values": [0.0, 0.0, -18.0, -51.0, -63.0, -67.0, -84.0, -79.0, -72.0, -89.0],
+     "total_2027_2031": -132.0,
+     "total_2027_2036": -524.0,
+     "printed": ["0", "0", "-18.0", "-51.0", "-63.0", "-67.0", "-84.0", "-79.0", "-72.0", "-89.0", "-132.0", "-524.0"]
+    },
+    {
+     "section": "Change in mandatory outlays",
+     "label": "Increase the across-the-board reduction in Medicare Advantage payments from 5.9 percent to 8.0 percent",
+     "values": [0.0, 0.0, -9.0, -14.0, -15.0, -17.0, -20.0, -20.0, -18.0, -22.0],
+     "total_2027_2031": -39.0,
+     "total_2027_2036": -136.0,
+     "printed": ["0", "0", "-9.0", "-14.0", "-15.0", "-17.0", "-20.0", "-20.0", "-18.0", "-22.0", "-39.0", "-136.0"]
+    }
+   ],
+   "budget_function": "Function 570"
+  },
+  {
+   "option": 16,
+   "title": "Eliminate Subsidies for Certain Meals in the National School Lunch, School Breakfast, and Child and Adult Care Food Programs",
+   "effective": "July 2027",
+   "rows": [
+    {
+     "section": "",
+     "label": "Change in mandatory outlays",
+     "values": [-0.1, -0.8, -1.0, -1.0, -1.1, -1.1, -1.2, -1.2, -1.3, -1.3],
+     "total_2027_2031": -4.0,
+     "total_2027_2036": -10.1,
+     "printed": ["-0.1", "-0.8", "-1.0", "-1.0", "-1.1", "-1.1", "-1.2", "-1.2", "-1.3", "-1.3", "-4.0", "-10.1"]
+    }
+   ],
+   "budget_function": "Function 600"
+  },
+  {
+   "option": 17,
+   "title": "Reduce Social Security Benefits for High Earners",
+   "effective": "January 2028",
+   "rows": [
+    {
+     "section": "Change in mandatory outlays",
+     "label": "Add a bend point at the 70th percentile of earners and reduce PIA factors over 9 years",
+     "values": [0.0, 0.0, 0.0, -1.0, -2.0, -4.0, -6.0, -9.0, -13.0, -18.0],
+     "total_2027_2031": -3.0,
+     "total_2027_2036": -53.0,
+     "printed": ["0", "*", "*", "-1.0", "-2.0", "-4.0", "-6.0", "-9.0", "-13.0", "-18.0", "-3.0", "-53.0"]
+    },
+    {
+     "section": "Change in mandatory outlays",
+     "label": "Add a bend point at the 50th percentile of earners and reduce PIA factors over 9 years",
+     "values": [0.0, 0.0, -1.0, -2.0, -5.0, -9.0, -14.0, -22.0, -31.0, -44.0],
+     "total_2027_2031": -8.0,
+     "total_2027_2036": -128.0,
+     "printed": ["0", "*", "-1.0", "-2.0", "-5.0", "-9.0", "-14.0", "-22.0", "-31.0", "-44.0", "-8.0", "-128.0"]
+    },
+    {
+     "section": "Change in mandatory outlays",
+     "label": "Add a bend point at the 50th percentile of earners and reduce PIA factors over 5 years",
+     "values": [0.0, 0.0, -2.0, -4.0, -9.0, -16.0, -25.0, -37.0, -51.0, -68.0],
+     "total_2027_2031": -15.0,
+     "total_2027_2036": -212.0,
+     "printed": ["0", "*", "-2.0", "-4.0", "-9.0", "-16.0", "-25.0", "-37.0", "-51.0", "-68.0", "-15.0", "-212.0"]
+    }
+   ],
+   "budget_function": "Function 650"
+  },
+  {
+   "option": 18,
+   "title": "Establish a Uniform Social Security Benefit",
+   "effective": "January 2028",
+   "rows": [
+    {
+     "section": "Change in mandatory outlays",
+     "label": "Set Social Security benefits to 150 percent of the federal poverty guidelines",
+     "values": [0.0, -1.0, -4.0, -9.0, -16.0, -25.0, -38.0, -55.0, -76.0, -100.0],
+     "total_2027_2031": -30.0,
+     "total_2027_2036": -324.0,
+     "printed": ["0", "-1.0", "-4.0", "-9.0", "-16.0", "-25.0", "-38.0", "-55.0", "-76.0", "-100.0", "-30.0", "-324.0"]
+    },
+    {
+     "section": "Change in mandatory outlays",
+     "label": "Set Social Security benefits to 125 percent of the federal poverty guidelines",
+     "values": [0.0, -3.0, -10.0, -22.0, -37.0, -55.0, -80.0, -113.0, -151.0, -193.0],
+     "total_2027_2031": -72.0,
+     "total_2027_2036": -664.0,
+     "printed": ["0", "-3.0", "-10.0", "-22.0", "-37.0", "-55.0", "-80.0", "-113.0", "-151.0", "-193.0", "-72.0", "-664.0"]
+    }
+   ],
+   "budget_function": "Function 650"
+  },
+  {
+   "option": 19,
+   "title": "Raise the Full Retirement Age for Social Security",
+   "effective": "January 2028",
+   "rows": [
+    {
+     "section": "",
+     "label": "Change in mandatory outlays",
+     "values": [0.0, -0.1, -0.3, -1.0, -2.4, -4.8, -12.6, -21.5, -34.4, -50.0],
+     "total_2027_2031": -3.8,
+     "total_2027_2036": -127.1,
+     "printed": ["0", "-0.1", "-0.3", "-1.0", "-2.4", "-4.8", "-12.6", "-21.5", "-34.4", "-50.0", "-3.8", "-127.1"]
+    }
+   ],
+   "budget_function": "Function 650"
+  },
+  {
+   "option": 20,
+   "title": "Require Social Security Disability Insurance Applicants to Have Worked More in Recent Years",
+   "effective": "January 2028",
+   "rows": [
+    {
+     "section": "",
+     "label": "Change in mandatory outlays",
+     "values": [0.0, -0.6, -2.1, -3.7, -5.2, -6.7, -8.1, -9.6, -11.0, -12.3],
+     "total_2027_2031": -11.6,
+     "total_2027_2036": -59.3,
+     "printed": ["0", "-0.6", "-2.1", "-3.7", "-5.2", "-6.7", "-8.1", "-9.6", "-11.0", "-12.3", "-11.6", "-59.3"]
+    }
+   ],
+   "budget_function": "Function 650"
+  },
+  {
+   "option": 21,
+   "title": "Introduce Means-Testing for Eligibility for VA’s Disability Compensation",
+   "effective": "January 2028",
+   "rows": [
+    {
+     "section": "",
+     "label": "Change in mandatory outlays",
+     "values": [0.0, -40.0, -47.0, -54.0, -56.0, -58.0, -65.0, -63.0, -60.0, -68.0],
+     "total_2027_2031": -197.0,
+     "total_2027_2036": -511.0,
+     "printed": ["0", "-40.0", "-47.0", "-54.0", "-56.0", "-58.0", "-65.0", "-63.0", "-60.0", "-68.0", "-197.0", "-511.0"]
+    }
+   ],
+   "budget_function": "Functions 600, 700"
+  },
+  {
+   "option": 22,
+   "title": "Use an Alternative Measure of Inflation to Index Social Security and Other Mandatory Programs",
+   "effective": "January 2028",
+   "rows": [
+    {
+     "section": "Change in mandatory outlays",
+     "label": "Social Security",
+     "values": [0.0, -3.2, -8.0, -13.0, -18.4, -23.9, -29.6, -35.7, -41.6, -47.9],
+     "total_2027_2031": -42.6,
+     "total_2027_2036": -221.3,
+     "printed": ["0", "-3.2", "-8.0", "-13.0", "-18.4", "-23.9", "-29.6", "-35.7", "-41.6", "-47.9", "-42.6", "-221.3"]
+    },
+    {
+     "section": "Change in mandatory outlays",
+     "label": "Other benefit programs with COLAsa",
+     "values": [0.0, -0.9, -2.1, -3.5, -4.9, -6.0, -7.7, -9.0, -10.4, -12.2],
+     "total_2027_2031": -11.4,
+     "total_2027_2036": -56.8,
+     "printed": ["0", "-0.9", "-2.1", "-3.5", "-4.9", "-6.0", "-7.7", "-9.0", "-10.4", "-12.2", "-11.4", "-56.8"]
+    },
+    {
+     "section": "Change in mandatory outlays",
+     "label": "Effects on SNAP from interactions with COLA programsb",
+     "values": [0.0, 0.1, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8],
+     "total_2027_2031": 0.7,
+     "total_2027_2036": 3.8,
+     "printed": ["0", "0.1", "0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7", "0.8", "0.7", "3.8"]
+    },
+    {
+     "section": "Change in mandatory outlays",
+     "label": "Health programsc",
+     "values": [0.0, -0.5, -0.8, -2.1, -2.2, -2.8, -3.6, -4.0, -4.5, -5.2],
+     "total_2027_2031": -5.5,
+     "total_2027_2036": -25.7,
+     "printed": ["0", "-0.5", "-0.8", "-2.1", "-2.2", "-2.8", "-3.6", "-4.0", "-4.5", "-5.2", "-5.5", "-25.7"]
+    },
+    {
+     "section": "Change in mandatory outlays",
+     "label": "Other federal spendingd",
+     "values": [0.0, -0.1, -0.1, -0.2, -0.3, -0.4, -0.5, -0.6, -0.7, -0.8],
+     "total_2027_2031": -0.8,
+     "total_2027_2036": -3.7,
+     "printed": ["0", "-0.1", "-0.1", "-0.2", "-0.3", "-0.4", "-0.5", "-0.6", "-0.7", "-0.8", "-0.8", "-3.7"]
+    },
+    {
+     "section": "Change in mandatory outlays",
+     "label": "Total",
+     "values": [0.0, -4.6, -10.9, -18.6, -25.5, -32.7, -40.8, -48.7, -56.4, -65.3],
+     "total_2027_2031": -59.5,
+     "total_2027_2036": -303.6,
+     "printed": ["0", "-4.6", "-10.9", "-18.6", "-25.5", "-32.7", "-40.8", "-48.7", "-56.4", "-65.3", "-59.5", "-303.6"]
+    },
+    {
+     "section": "Change in mandatory outlays",
+     "label": "Change in revenuese",
+     "values": [0.0, 0.0, 0.0, -0.2, -0.2, -0.3, -0.3, -0.3, -0.4, -0.6],
+     "total_2027_2031": -0.4,
+     "total_2027_2036": -2.3,
+     "printed": ["0", "*", "*", "-0.2", "-0.2", "-0.3", "-0.3", "-0.3", "-0.4", "-0.6", "-0.4", "-2.3"]
+    },
+    {
+     "section": "Change in mandatory outlays",
+     "label": "Decrease (-) in the deficit",
+     "values": [0.0, -4.5, -10.9, -18.4, -25.3, -32.5, -40.5, -48.4, -56.0, -64.7],
+     "total_2027_2031": -59.1,
+     "total_2027_2036": -301.2,
+     "printed": ["0", "-4.5", "-10.9", "-18.4", "-25.3", "-32.5", "-40.5", "-48.4", "-56.0", "-64.7", "-59.1", "-301.2"]
+    }
+   ],
+   "budget_function": "Functions 150, 500, 550, 650, 700"
+  },
+  {
+   "option": 23,
+   "title": "Reduce the Department of Defense’s Annual Budget",
+   "effective": "October 2027",
+   "rows": [
+    {
+     "section": "Change in discretionary spending",
+     "label": "Budget authority",
+     "values": [0.0, -50.0, -105.0, -165.0, -220.0, -280.0, -285.0, -290.0, -300.0, -305.0],
+     "total_2027_2031": -540.0,
+     "total_2027_2036": -2000.0,
+     "printed": ["0", "-50.0", "-105.0", "-165.0", "-220.0", "-280.0", "-285.0", "-290.0", "-300.0", "-305.0", "-540.0", "-2,000.0"]
+    },
+    {
+     "section": "Change in discretionary spending",
+     "label": "Outlaysa",
+     "values": [0.0, -29.0, -73.0, -125.0, -178.0, -234.0, -260.0, -273.0, -285.0, -293.0],
+     "total_2027_2031": -405.0,
+     "total_2027_2036": -1751.0,
+     "printed": ["0", "-29.0", "-73.0", "-125.0", "-178.0", "-234.0", "-260.0", "-273.0", "-285.0", "-293.0", "-405.0", "-1,751.0"]
+    }
+   ],
+   "budget_function": "Function 050"
+  },
+  {
+   "option": 24,
+   "title": "Cap Increases in Basic Pay for Military Service Members",
+   "effective": "January 2028",
+   "rows": [
+    {
+     "section": "Change in discretionary spending",
+     "label": "Budget authority",
+     "values": [0.0, -0.4, -1.1, -1.7, -2.4, -3.1, -3.4, -3.5, -3.6, -3.7],
+     "total_2027_2031": -5.6,
+     "total_2027_2036": -22.7,
+     "printed": ["0", "-0.4", "-1.1", "-1.7", "-2.4", "-3.1", "-3.4", "-3.5", "-3.6", "-3.7", "-5.6", "-22.7"]
+    },
+    {
+     "section": "Change in discretionary spending",
+     "label": "Outlays",
+     "values": [0.0, -0.4, -1.0, -1.7, -2.3, -3.1, -3.3, -3.4, -3.5, -3.6],
+     "total_2027_2031": -5.4,
+     "total_2027_2036": -22.5,
+     "printed": ["0", "-0.4", "-1.0", "-1.7", "-2.3", "-3.1", "-3.3", "-3.4", "-3.5", "-3.6", "-5.4", "-22.5"]
+    },
+    {
+     "section": "Change in discretionary spending",
+     "label": "Change in mandatory outlays",
+     "values": [0.0, 0.1, 0.2, 0.4, 0.5, 0.7, 0.8, 0.8, 0.8, 0.8],
+     "total_2027_2031": 1.2,
+     "total_2027_2036": 5.1,
+     "printed": ["0", "0.1", "0.2", "0.4", "0.5", "0.7", "0.8", "0.8", "0.8", "0.8", "1.2", "5.1"]
+    }
+   ],
+   "budget_function": "Function 050"
+  },
+  {
+   "option": 25,
+   "title": "Replace Some Military Personnel With Civilian Employees",
+   "effective": "October 2027",
+   "rows": [
+    {
+     "section": "Change in discretionary spending",
+     "label": "Budget authority",
+     "values": [0.0, -0.3, -1.0, -1.7, -2.4, -2.9, -3.0, -3.1, -3.3, -3.5],
+     "total_2027_2031": -5.5,
+     "total_2027_2036": -21.2,
+     "printed": ["0", "-0.3", "-1.0", "-1.7", "-2.4", "-2.9", "-3.0", "-3.1", "-3.3", "-3.5", "-5.5", "-21.2"]
+    },
+    {
+     "section": "Change in discretionary spending",
+     "label": "Outlays",
+     "values": [0.0, -0.3, -0.8, -1.5, -2.2, -2.7, -2.9, -3.0, -3.2, -3.3],
+     "total_2027_2031": -4.8,
+     "total_2027_2036": -19.9,
+     "printed": ["0", "-0.3", "-0.8", "-1.5", "-2.2", "-2.7", "-2.9", "-3.0", "-3.2", "-3.3", "-4.8", "-19.9"]
+    },
+    {
+     "section": "Change in discretionary spending",
+     "label": "Change in mandatory outlays",
+     "values": [0.0, 0.2, 0.5, 0.9, 1.3, 1.5, 1.5, 1.5, 1.5, 1.4],
+     "total_2027_2031": 2.9,
+     "total_2027_2036": 10.2,
+     "printed": ["0", "0.2", "0.5", "0.9", "1.3", "1.5", "1.5", "1.5", "1.5", "1.4", "2.9", "10.2"]
+    }
+   ],
+   "budget_function": "Function 050"
+  },
+  {
+   "option": 26,
+   "title": "Replace the Navy’s Battleship With a New Destroyer",
+   "effective": "October 2027",
+   "rows": [
+    {
+     "section": "Change in discretionary spending",
+     "label": "Budget authority",
+     "values": [0.0, -23.5, -2.8, -19.1, -16.0, 4.8, -16.6, 2.6, -17.4, 2.5],
+     "total_2027_2031": -61.4,
+     "total_2027_2036": -85.5,
+     "printed": ["0", "-23.5", "-2.8", "-19.1", "-16.0", "4.8", "-16.6", "2.6", "-17.4", "2.5", "-61.4", "-85.5"]
+    },
+    {
+     "section": "Change in discretionary spending",
+     "label": "Outlays",
+     "values": [0.0, -0.9, -4.8, -6.3, -9.5, -10.6, -8.9, -9.4, -7.5, -8.5],
+     "total_2027_2031": -21.5,
+     "total_2027_2036": -66.4,
+     "printed": ["0", "-0.9", "-4.8", "-6.3", "-9.5", "-10.6", "-8.9", "-9.4", "-7.5", "-8.5", "-21.5", "-66.4"]
+    }
+   ],
+   "budget_function": "Function 050"
+  },
+  {
+   "option": 27,
+   "title": "Stop Building Ford Class Aircraft Carriers",
+   "effective": "October 2027",
+   "rows": [
+    {
+     "section": "Change in discretionary spending",
+     "label": "Budget authority",
+     "values": [0.0, -2.6, -2.7, -3.0, -5.0, -7.0, -6.9, -3.4, -3.4, -3.5],
+     "total_2027_2031": -13.3,
+     "total_2027_2036": -37.5,
+     "printed": ["0", "-2.6", "-2.7", "-3.0", "-5.0", "-7.0", "-6.9", "-3.4", "-3.4", "-3.5", "-13.3", "-37.5"]
+    },
+    {
+     "section": "Change in discretionary spending",
+     "label": "Outlays",
+     "values": [0.0, -0.1, -0.6, -1.2, -1.9, -2.8, -3.9, -4.7, -4.7, -4.5],
+     "total_2027_2031": -3.8,
+     "total_2027_2036": -24.3,
+     "printed": ["0", "-0.1", "-0.6", "-1.2", "-1.9", "-2.8", "-3.9", "-4.7", "-4.7", "-4.5", "-3.8", "-24.3"]
+    }
+   ],
+   "budget_function": "Function 050"
+  },
+  {
+   "option": 28,
+   "title": "Cancel the Long-Range Standoff Weapon",
+   "effective": "October 2027",
+   "rows": [
+    {
+     "section": "Change in discretionary spending",
+     "label": "Budget authority",
+     "values": [0.0, -2.1, -2.7, -2.9, -3.9, -2.4, -1.4, -0.5, 0.0, 0.0],
+     "total_2027_2031": -11.6,
+     "total_2027_2036": -15.8,
+     "printed": ["0", "-2.1", "-2.7", "-2.9", "-3.9", "-2.4", "-1.4", "-0.5", "0", "0", "-11.6", "-15.8"]
+    },
+    {
+     "section": "Change in discretionary spending",
+     "label": "Outlays",
+     "values": [0.0, -0.7, -1.4, -1.9, -2.4, -2.7, -2.5, -1.9, -1.1, -0.6],
+     "total_2027_2031": -6.4,
+     "total_2027_2036": -15.1,
+     "printed": ["0", "-0.7", "-1.4", "-1.9", "-2.4", "-2.7", "-2.5", "-1.9", "-1.1", "-0.6", "-6.4", "-15.1"]
+    }
+   ],
+   "budget_function": "Function 050"
+  },
+  {
+   "option": 29,
+   "title": "Cancel the Army’s MV-75 Assault Aircraft",
+   "effective": "October 2027",
+   "rows": [
+    {
+     "section": "Change in discretionary spending",
+     "label": "Budget authority",
+     "values": [0.0, -2.2, -2.3, -2.4, -2.7, -3.3, -4.1, -3.7, -3.5, -3.4],
+     "total_2027_2031": -9.6,
+     "total_2027_2036": -27.8,
+     "printed": ["0", "-2.2", "-2.3", "-2.4", "-2.7", "-3.3", "-4.1", "-3.7", "-3.5", "-3.4", "-9.6", "-27.8"]
+    },
+    {
+     "section": "Change in discretionary spending",
+     "label": "Outlays",
+     "values": [0.0, -0.6, -1.4, -1.7, -2.0, -2.3, -2.8, -3.3, -3.5, -3.6],
+     "total_2027_2031": -5.7,
+     "total_2027_2036": -21.1,
+     "printed": ["0", "-0.6", "-1.4", "-1.7", "-2.0", "-2.3", "-2.8", "-3.3", "-3.5", "-3.6", "-5.7", "-21.1"]
+    }
+   ],
+   "budget_function": "Function 050"
+  },
+  {
+   "option": 30,
+   "title": "Reduce the Size of the Fighter Force by Retiring the F-22",
+   "effective": "October 2027",
+   "rows": [
+    {
+     "section": "Change in discretionary spending",
+     "label": "Budget authority",
+     "values": [0.0, -5.6, -5.6, -5.6, -5.7, -5.4, -4.8, -4.7, -4.7, -4.8],
+     "total_2027_2031": -22.5,
+     "total_2027_2036": -47.0,
+     "printed": ["0", "-5.6", "-5.6", "-5.6", "-5.7", "-5.4", "-4.8", "-4.7", "-4.7", "-4.8", "-22.5", "-47.0"]
+    },
+    {
+     "section": "Change in discretionary spending",
+     "label": "Outlays",
+     "values": [0.0, -3.0, -4.5, -5.0, -5.3, -5.5, -5.5, -5.3, -5.0, -4.9],
+     "total_2027_2031": -17.9,
+     "total_2027_2036": -44.0,
+     "printed": ["0", "-3.0", "-4.5", "-5.0", "-5.3", "-5.5", "-5.5", "-5.3", "-5.0", "-4.9", "-17.9", "-44.0"]
+    }
+   ],
+   "budget_function": "Function 050"
+  },
+  {
+   "option": 31,
+   "title": "Reduce the Basic Allowance for Housing to 80 Percent of Average Housing Costs",
+   "effective": "January 2028",
+   "rows": [
+    {
+     "section": "Change in discretionary spending",
+     "label": "Budget authority",
+     "values": [0.0, -0.1, -0.3, -0.8, -1.3, -1.8, -2.4, -2.9, -3.6, -4.2],
+     "total_2027_2031": -2.5,
+     "total_2027_2036": -17.4,
+     "printed": ["0", "-0.1", "-0.3", "-0.8", "-1.3", "-1.8", "-2.4", "-2.9", "-3.6", "-4.2", "-2.5", "-17.4"]
+    },
+    {
+     "section": "Change in discretionary spending",
+     "label": "Outlays",
+     "values": [0.0, -0.1, -0.3, -0.8, -1.3, -1.8, -2.4, -2.9, -3.5, -4.1],
+     "total_2027_2031": -2.4,
+     "total_2027_2036": -17.1,
+     "printed": ["0", "-0.1", "-0.3", "-0.8", "-1.3", "-1.8", "-2.4", "-2.9", "-3.5", "-4.1", "-2.4", "-17.1"]
+    },
+    {
+     "section": "Change in discretionary spending",
+     "label": "Change in mandatory outlays",
+     "values": [0.0, 0.0, 0.0, -0.1, -0.3, -0.4, -0.7, -0.7, -0.8, -1.1],
+     "total_2027_2031": -0.5,
+     "total_2027_2036": -4.2,
+     "printed": ["0", "*", "*", "-0.1", "-0.3", "-0.4", "-0.7", "-0.7", "-0.8", "-1.1", "-0.5", "-4.2"]
+    }
+   ],
+   "budget_function": "Function 050"
+  },
+  {
+   "option": 32,
+   "title": "Reduce Funding for International Affairs Programs",
+   "effective": "October 2027",
+   "rows": [
+    {
+     "section": "Change in discretionary spending",
+     "label": "Budget authority",
+     "values": [0.0, -14.0, -14.0, -14.0, -15.0, -15.0, -15.0, -16.0, -16.0, -16.0],
+     "total_2027_2031": -57.0,
+     "total_2027_2036": -135.0,
+     "printed": ["0", "-14.0", "-14.0", "-14.0", "-15.0", "-15.0", "-15.0", "-16.0", "-16.0", "-16.0", "-57.0", "-135.0"]
+    },
+    {
+     "section": "Change in discretionary spending",
+     "label": "Outlays",
+     "values": [0.0, -4.0, -8.0, -11.0, -12.0, -13.0, -14.0, -14.0, -15.0, -15.0],
+     "total_2027_2031": -34.0,
+     "total_2027_2036": -106.0,
+     "printed": ["0", "-4.0", "-8.0", "-11.0", "-12.0", "-13.0", "-14.0", "-14.0", "-15.0", "-15.0", "-34.0", "-106.0"]
+    }
+   ],
+   "budget_function": "Function 150"
+  },
+  {
+   "option": 33,
+   "title": "Eliminate Federal Funding for the Corporation for National and Community Service",
+   "effective": "October 2027",
+   "rows": [
+    {
+     "section": "Change in discretionary spending",
+     "label": "Budget authority",
+     "values": [0.0, -1.3, -1.3, -1.4, -1.4, -1.4, -1.5, -1.5, -1.5, -1.6],
+     "total_2027_2031": -5.4,
+     "total_2027_2036": -12.9,
+     "printed": ["0", "-1.3", "-1.3", "-1.4", "-1.4", "-1.4", "-1.5", "-1.5", "-1.5", "-1.6", "-5.4", "-12.9"]
+    },
+    {
+     "section": "Change in discretionary spending",
+     "label": "Outlays",
+     "values": [0.0, -0.2, -0.8, -1.1, -1.2, -1.3, -1.3, -1.4, -1.5, -1.5],
+     "total_2027_2031": -3.4,
+     "total_2027_2036": -10.4,
+     "printed": ["0", "-0.2", "-0.8", "-1.1", "-1.2", "-1.3", "-1.3", "-1.4", "-1.5", "-1.5", "-3.4", "-10.4"]
+    }
+   ],
+   "budget_function": "Function 500"
+  },
+  {
+   "option": 34,
+   "title": "Tighten Eligibility for Pell Grants",
+   "effective": "October 2027",
+   "rows": [
+    {
+     "section": "Change in discretionary spending",
+     "label": "Budget authority",
+     "values": [0.0, -2.6, -2.7, -2.7, -2.8, -2.9, -2.9, -3.0, -3.0, -3.1],
+     "total_2027_2031": -10.8,
+     "total_2027_2036": -25.7,
+     "printed": ["0", "-2.6", "-2.7", "-2.7", "-2.8", "-2.9", "-2.9", "-3.0", "-3.0", "-3.1", "-10.8", "-25.7"]
+    },
+    {
+     "section": "Change in discretionary spending",
+     "label": "Outlays",
+     "values": [0.0, -0.7, -2.6, -2.7, -2.7, -2.8, -2.9, -2.9, -3.0, -3.0],
+     "total_2027_2031": -8.7,
+     "total_2027_2036": -23.3,
+     "printed": ["0", "-0.7", "-2.6", "-2.7", "-2.7", "-2.8", "-2.9", "-2.9", "-3.0", "-3.0", "-8.7", "-23.3"]
+    },
+    {
+     "section": "Change in discretionary spending",
+     "label": "Change in mandatory outlays",
+     "values": [0.0, -0.3, -1.2, -1.3, -1.3, -1.3, -1.4, -1.4, -1.4, -1.5],
+     "total_2027_2031": -4.1,
+     "total_2027_2036": -11.2,
+     "printed": ["0", "-0.3", "-1.2", "-1.3", "-1.3", "-1.3", "-1.4", "-1.4", "-1.4", "-1.5", "-4.1", "-11.2"]
+    }
+   ],
+   "budget_function": "Function 500"
+  },
+  {
+   "option": 35,
+   "title": "Reduce the Annual Across-the-Board Adjustment for Federal Civilian Employees’ Pay",
+   "effective": "January 2028",
+   "rows": [
+    {
+     "section": "Change in discretionary spending",
+     "label": "Budget authority",
+     "values": [0.0, -1.0, -2.3, -3.8, -5.3, -6.9, -8.5, -10.3, -12.2, -14.1],
+     "total_2027_2031": -12.3,
+     "total_2027_2036": -64.3,
+     "printed": ["0", "-1.0", "-2.3", "-3.8", "-5.3", "-6.9", "-8.5", "-10.3", "-12.2", "-14.1", "-12.3", "-64.3"]
+    },
+    {
+     "section": "Change in discretionary spending",
+     "label": "Outlays",
+     "values": [0.0, -0.9, -2.3, -3.7, -5.2, -6.8, -8.5, -10.2, -12.1, -14.0],
+     "total_2027_2031": -12.1,
+     "total_2027_2036": -63.7,
+     "printed": ["0", "-0.9", "-2.3", "-3.7", "-5.2", "-6.8", "-8.5", "-10.2", "-12.1", "-14.0", "-12.1", "-63.7"]
+    },
+    {
+     "section": "Change in discretionary spending",
+     "label": "Change in mandatory outlays",
+     "values": [0.0, 0.2, 0.6, 0.9, 1.3, 1.7, 2.1, 2.5, 3.0, 3.5],
+     "total_2027_2031": 3.0,
+     "total_2027_2036": 15.8,
+     "printed": ["0", "0.2", "0.6", "0.9", "1.3", "1.7", "2.1", "2.5", "3.0", "3.5", "3.0", "15.8"]
+    },
+    {
+     "section": "Change in discretionary spending",
+     "label": "Budget authority",
+     "values": [0.0, -1.9, -4.6, -7.5, -10.5, -13.6, -16.9, -20.3, -23.9, -27.7],
+     "total_2027_2031": -24.6,
+     "total_2027_2036": -127.0,
+     "printed": ["0", "-1.9", "-4.6", "-7.5", "-10.5", "-13.6", "-16.9", "-20.3", "-23.9", "-27.7", "-24.6", "-127.0"]
+    },
+    {
+     "section": "Change in discretionary spending",
+     "label": "Outlays",
+     "values": [0.0, -1.9, -4.5, -7.4, -10.4, -13.5, -16.8, -20.2, -23.8, -27.5],
+     "total_2027_2031": -24.1,
+     "total_2027_2036": -125.8,
+     "printed": ["0", "-1.9", "-4.5", "-7.4", "-10.4", "-13.5", "-16.8", "-20.2", "-23.8", "-27.5", "-24.1", "-125.8"]
+    },
+    {
+     "section": "Change in discretionary spending",
+     "label": "Change in mandatory outlays",
+     "values": [0.0, 0.5, 1.1, 1.8, 2.6, 3.3, 4.2, 5.0, 5.9, 6.8],
+     "total_2027_2031": 6.0,
+     "total_2027_2036": 31.2,
+     "printed": ["0", "0.5", "1.1", "1.8", "2.6", "3.3", "4.2", "5.0", "5.9", "6.8", "6.0", "31.2"]
+    }
+   ],
+   "budget_function": "Functions 050, 150, 250, 270, 300, 350, 370, 400, 450, 500, 550, 570, 600, 650, 700, 750, 800"
+  },
+  {
+   "option": 36,
+   "title": "Reduce Certain Education and Transportation Grants to State and Local Governments",
+   "effective": "October 2027",
+   "rows": [
+    {
+     "section": "Change in discretionary spending",
+     "label": "Spending authority",
+     "values": [0.0, -44.0, -44.0, -45.0, -46.0, -47.0, -48.0, -49.0, -50.0, -51.0],
+     "total_2027_2031": -180.0,
+     "total_2027_2036": -425.0,
+     "printed": ["0", "-44.0", "-44.0", "-45.0", "-46.0", "-47.0", "-48.0", "-49.0", "-50.0", "-51.0", "-180.0", "-425.0"]
+    },
+    {
+     "section": "Change in discretionary spending",
+     "label": "Outlays",
+     "values": [0.0, -13.0, -31.0, -38.0, -41.0, -43.0, -45.0, -46.0, -48.0, -49.0],
+     "total_2027_2031": -122.0,
+     "total_2027_2036": -353.0,
+     "printed": ["0", "-13.0", "-31.0", "-38.0", "-41.0", "-43.0", "-45.0", "-46.0", "-48.0", "-49.0", "-122.0", "-353.0"]
+    }
+   ],
+   "budget_function": "Functions 400, 500"
+  },
+  {
+   "option": 37,
+   "title": "Increase Individual Income Tax Rates on Ordinary Income",
+   "effective": "January 2027",
+   "rows": [
+    {
+     "section": "Decrease (-) in the deficit",
+     "label": "Raise tax rates on ordinary income in all tax brackets by 2 percentage points",
+     "values": [-174.7, -248.4, -267.4, -282.9, -295.0, -306.9, -319.2, -332.3, -346.0, -360.2],
+     "total_2027_2031": -1268.4,
+     "total_2027_2036": -2933.1,
+     "printed": ["-174.7", "-248.4", "-267.4", "-282.9", "-295.0", "-306.9", "-319.2", "-332.3", "-346.0", "-360.2", "-1,268.4", "-2,933.1"]
+    },
+    {
+     "section": "Decrease (-) in the deficit",
+     "label": "Raise tax rates on ordinary income in the four highest tax brackets by 2 percentage points",
+     "values": [-47.5, -62.3, -68.5, -72.8, -76.4, -79.6, -83.0, -86.9, -91.1, -95.4],
+     "total_2027_2031": -327.5,
+     "total_2027_2036": -763.5,
+     "printed": ["-47.5", "-62.3", "-68.5", "-72.8", "-76.4", "-79.6", "-83.0", "-86.9", "-91.1", "-95.4", "-327.5", "-763.5"]
+    },
+    {
+     "section": "Decrease (-) in the deficit",
+     "label": "Raise tax rates on ordinary income in the two highest tax brackets by 2 percentage points",
+     "values": [-24.5, -29.0, -32.9, -34.0, -35.2, -36.5, -37.8, -39.3, -41.2, -42.9],
+     "total_2027_2031": -155.6,
+     "total_2027_2036": -353.3,
+     "printed": ["-24.5", "-29.0", "-32.9", "-34.0", "-35.2", "-36.5", "-37.8", "-39.3", "-41.2", "-42.9", "-155.6", "-353.3"]
+    }
+   ],
+   "budget_function": null
+  },
+  {
+   "option": 38,
+   "title": "Impose a Surtax on Individuals’ Adjusted Gross Income",
+   "effective": "January 2027",
+   "rows": [
+    {
+     "section": "Decrease (-) in the deficit",
+     "label": "Impose a surtax of 2 percentage points on AGI above $20,000 for single filers and $40,000 for joint filers",
+     "values": [-184.4, -277.5, -289.4, -304.7, -316.6, -329.1, -342.3, -356.3, -371.0, -386.2],
+     "total_2027_2031": -1372.6,
+     "total_2027_2036": -3157.7,
+     "printed": ["-184.4", "-277.5", "-289.4", "-304.7", "-316.6", "-329.1", "-342.3", "-356.3", "-371.0", "-386.2", "-1,372.6", "-3,157.7"]
+    },
+    {
+     "section": "Decrease (-) in the deficit",
+     "label": "Impose a surtax of 2 percentage points on AGI above $100,000 for single filers and $200,000 for joint filers",
+     "values": [-66.3, -102.6, -107.4, -114.6, -119.3, -124.5, -129.8, -135.8, -142.1, -148.7],
+     "total_2027_2031": -510.2,
+     "total_2027_2036": -1191.2,
+     "printed": ["-66.3", "-102.6", "-107.4", "-114.6", "-119.3", "-124.5", "-129.8", "-135.8", "-142.1", "-148.7", "-510.2", "-1,191.2"]
+    },
+    {
+     "section": "Decrease (-) in the deficit",
+     "label": "Impose a surtax of 2 percentage points on AGI above $300,000 for single filers and $600,000 for joint filers",
+     "values": [-24.9, -39.5, -41.2, -44.4, -46.1, -47.8, -49.6, -51.7, -54.0, -56.3],
+     "total_2027_2031": -196.1,
+     "total_2027_2036": -455.4,
+     "printed": ["-24.9", "-39.5", "-41.2", "-44.4", "-46.1", "-47.8", "-49.6", "-51.7", "-54.0", "-56.3", "-196.1", "-455.4"]
+    }
+   ],
+   "budget_function": null
+  },
+  {
+   "option": 39,
+   "title": "Eliminate or Modify Head-of-Household Filing Status",
+   "effective": "January 2027",
+   "rows": [
+    {
+     "section": "Decrease (-) in the deficit",
+     "label": "Eliminate head-of-household filing status",
+     "values": [-17.9, -26.3, -28.5, -30.9, -32.6, -34.2, -35.9, -37.5, -39.3, -41.2],
+     "total_2027_2031": -136.2,
+     "total_2027_2036": -324.1,
+     "printed": ["-17.9", "-26.3", "-28.5", "-30.9", "-32.6", "-34.2", "-35.9", "-37.5", "-39.3", "-41.2", "-136.2", "-324.1"]
+    },
+    {
+     "section": "Decrease (-) in the deficit",
+     "label": "Limit head-of-household filing status to unmarried people with a qualifying child under age 17",
+     "values": [-6.4, -9.5, -10.3, -11.4, -12.2, -12.9, -13.6, -14.3, -15.0, -15.8],
+     "total_2027_2031": -49.8,
+     "total_2027_2036": -121.3,
+     "printed": ["-6.4", "-9.5", "-10.3", "-11.4", "-12.2", "-12.9", "-13.6", "-14.3", "-15.0", "-15.8", "-49.8", "-121.3"]
+    }
+   ],
+   "budget_function": null
+  },
+  {
+   "option": 40,
+   "title": "Eliminate or Limit Itemized Deductions",
+   "effective": "January 2027",
+   "rows": [
+    {
+     "section": "Decrease (-) in the deficit",
+     "label": "Eliminate itemized deductions",
+     "values": [-92.6, -130.1, -133.9, -114.5, -113.8, -120.8, -126.1, -131.1, -136.7, -142.6],
+     "total_2027_2031": -584.9,
+     "total_2027_2036": -1242.1,
+     "printed": ["-92.6", "-130.1", "-133.9", "-114.5", "-113.8", "-120.8", "-126.1", "-131.1", "-136.7", "-142.6", "-584.9", "-1,242.1"]
+    },
+    {
+     "section": "Decrease (-) in the deficit",
+     "label": "Eliminate itemized deductions and close the PTE SALT workaround",
+     "values": [-104.9, -151.0, -156.0, -137.9, -138.2, -146.3, -152.7, -158.7, -165.3, -172.4],
+     "total_2027_2031": -688.0,
+     "total_2027_2036": -1483.5,
+     "printed": ["-104.9", "-151.0", "-156.0", "-137.9", "-138.2", "-146.3", "-152.7", "-158.7", "-165.3", "-172.4", "-688.0", "-1,483.5"]
+    },
+    {
+     "section": "Decrease (-) in the deficit",
+     "label": "Limit the tax benefit of itemized deductions to 22 percent of their total value",
+     "values": [-47.3, -71.9, -73.8, -68.1, -67.8, -70.7, -73.5, -76.4, -79.3, -82.4],
+     "total_2027_2031": -328.9,
+     "total_2027_2036": -711.2,
+     "printed": ["-47.3", "-71.9", "-73.8", "-68.1", "-67.8", "-70.7", "-73.5", "-76.4", "-79.3", "-82.4", "-328.9", "-711.2"]
+    },
+    {
+     "section": "Decrease (-) in the deficit",
+     "label": "Limit the tax benefit of itemized deductions to 22 percent of their total value and close the PTE SALT workaround",
+     "values": [-58.6, -91.1, -94.1, -90.7, -92.2, -96.1, -99.9, -103.9, -108.0, -112.2],
+     "total_2027_2031": -426.7,
+     "total_2027_2036": -946.9,
+     "printed": ["-58.6", "-91.1", "-94.1", "-90.7", "-92.2", "-96.1", "-99.9", "-103.9", "-108.0", "-112.2", "-426.7", "-946.9"]
+    }
+   ],
+   "budget_function": null
+  },
+  {
+   "option": 41,
+   "title": "Limit the Tax Exclusion for Employment-Based Health Benefits",
+   "effective": "January 2030",
+   "rows": [
+    {
+     "section": "Limit the income and payroll tax exclusion for employment-based health insurance to the 50th percentile of premiums",
+     "label": "Change in mandatory outlays",
+     "values": [0.0, 0.0, 0.0, 1.0, 1.6, 2.0, 2.1, 1.8, 2.3, 3.0],
+     "total_2027_2031": 2.6,
+     "total_2027_2036": 13.8,
+     "printed": ["0", "0", "0", "1.0", "1.6", "2.0", "2.1", "1.8", "2.3", "3.0", "2.6", "13.8"]
+    },
+    {
+     "section": "Limit the income and payroll tax exclusion for employment-based health insurance to the 50th percentile of premiums",
+     "label": "Change in revenues",
+     "values": [0.0, 0.0, 0.0, 95.3, 142.7, 158.4, 175.7, 194.5, 215.3, 238.3],
+     "total_2027_2031": 238.0,
+     "total_2027_2036": 1220.2,
+     "printed": ["0", "0", "0", "95.3", "142.7", "158.4", "175.7", "194.5", "215.3", "238.3", "238.0", "1,220.2"]
+    },
+    {
+     "section": "Limit the income and payroll tax exclusion for employment-based health insurance to the 50th percentile of premiums",
+     "label": "Decrease (-) in the deficit",
+     "values": [0.0, 0.0, 0.0, -94.3, -141.1, -156.4, -173.6, -192.7, -213.0, -235.3],
+     "total_2027_2031": -235.4,
+     "total_2027_2036": -1206.4,
+     "printed": ["0", "0", "0", "-94.3", "-141.1", "-156.4", "-173.6", "-192.7", "-213.0", "-235.3", "-235.4", "-1,206.4"]
+    },
+    {
+     "section": "Limit the income and payroll tax exclusion for employment-based health insurance to the 75th percentile of premiums",
+     "label": "Change in mandatory outlays",
+     "values": [0.0, 0.0, 0.0, 0.7, 1.2, 1.4, 1.8, 1.7, 2.1, 2.5],
+     "total_2027_2031": 1.9,
+     "total_2027_2036": 11.4,
+     "printed": ["0", "0", "0", "0.7", "1.2", "1.4", "1.8", "1.7", "2.1", "2.5", "1.9", "11.4"]
+    },
+    {
+     "section": "Limit the income and payroll tax exclusion for employment-based health insurance to the 75th percentile of premiums",
+     "label": "Change in revenues",
+     "values": [0.0, 0.0, 0.0, 49.8, 75.9, 86.2, 97.9, 110.9, 125.6, 142.2],
+     "total_2027_2031": 125.7,
+     "total_2027_2036": 688.5,
+     "printed": ["0", "0", "0", "49.8", "75.9", "86.2", "97.9", "110.9", "125.6", "142.2", "125.7", "688.5"]
+    },
+    {
+     "section": "Limit the income and payroll tax exclusion for employment-based health insurance to the 75th percentile of premiums",
+     "label": "Decrease (-) in the deficit",
+     "values": [0.0, 0.0, 0.0, -49.1, -74.7, -84.8, -96.1, -109.2, -123.5, -139.7],
+     "total_2027_2031": -123.8,
+     "total_2027_2036": -677.1,
+     "printed": ["0", "0", "0", "-49.1", "-74.7", "-84.8", "-96.1", "-109.2", "-123.5", "-139.7", "-123.8", "-677.1"]
+    },
+    {
+     "section": "Limit only the income tax exclusion for employment-based health insurance to the 50th percentile of premiums",
+     "label": "Change in mandatory outlays",
+     "values": [0.0, 0.0, 0.0, -0.3, -0.3, 0.1, 0.1, -0.2, 0.2, 0.9],
+     "total_2027_2031": -0.6,
+     "total_2027_2036": 0.5,
+     "printed": ["0", "0", "0", "-0.3", "-0.3", "0.1", "0.1", "-0.2", "0.2", "0.9", "-0.6", "0.5"]
+    },
+    {
+     "section": "Limit only the income tax exclusion for employment-based health insurance to the 50th percentile of premiums",
+     "label": "Change in revenues",
+     "values": [0.0, 0.0, 0.0, 64.2, 96.2, 107.1, 119.0, 131.8, 146.0, 161.9],
+     "total_2027_2031": 160.4,
+     "total_2027_2036": 826.2,
+     "printed": ["0", "0", "0", "64.2", "96.2", "107.1", "119.0", "131.8", "146.0", "161.9", "160.4", "826.2"]
+    },
+    {
+     "section": "Limit only the income tax exclusion for employment-based health insurance to the 50th percentile of premiums",
+     "label": "Decrease (-) in the deficit",
+     "values": [0.0, 0.0, 0.0, -64.5, -96.5, -107.0, -118.9, -132.0, -145.8, -161.0],
+     "total_2027_2031": -161.0,
+     "total_2027_2036": -825.7,
+     "printed": ["0", "0", "0", "-64.5", "-96.5", "-107.0", "-118.9", "-132.0", "-145.8", "-161.0", "-161.0", "-825.7"]
+    }
+   ],
+   "budget_function": "Functions 550, 600"
+  },
+  {
+   "option": 42,
+   "title": "Eliminate Certain Tax Preferences for Education Expenses",
+   "effective": "January 2027",
+   "rows": [
+    {
+     "section": "Decrease (-) in the deficit",
+     "label": "Eliminate the AOTC and the Lifetime Learning Credit",
+     "values": [-2.6, -12.9, -12.9, -12.7, -12.6, -12.5, -12.3, -12.1, -11.9, -11.7],
+     "total_2027_2031": -53.7,
+     "total_2027_2036": -114.3,
+     "printed": ["-2.6", "-12.9", "-12.9", "-12.7", "-12.6", "-12.5", "-12.3", "-12.1", "-11.9", "-11.7", "-53.7", "-114.3"]
+    },
+    {
+     "section": "Decrease (-) in the deficit",
+     "label": "Phase out the deduction for student loan interest payments and eliminate the AOTC and the Lifetime Learning Credit",
+     "values": [-2.6, -13.1, -13.2, -13.3, -13.4, -13.5, -13.7, -14.0, -14.1, -14.4],
+     "total_2027_2031": -55.6,
+     "total_2027_2036": -125.2,
+     "printed": ["-2.6", "-13.1", "-13.2", "-13.3", "-13.4", "-13.5", "-13.7", "-14.0", "-14.1", "-14.4", "-55.6", "-125.2"]
+    }
+   ],
+   "budget_function": null
+  },
+  {
+   "option": 43,
+   "title": "Further Limit Retirement Contributions and Maximum Pension Benefits",
+   "effective": "January 2027",
+   "rows": [
+    {
+     "section": "",
+     "label": "Decrease (-) in the deficit",
+     "values": [-9.5, -15.2, -17.6, -19.0, -20.3, -21.8, -22.1, -23.5, -25.9, -28.3],
+     "total_2027_2031": -81.6,
+     "total_2027_2036": -203.2,
+     "printed": ["-9.5", "-15.2", "-17.6", "-19.0", "-20.3", "-21.8", "-22.1", "-23.5", "-25.9", "-28.3", "-81.6", "-203.2"]
+    }
+   ],
+   "budget_function": null
+  },
+  {
+   "option": 44,
+   "title": "Impose a Surtax on Certain Tax-Preferred Retirement Account Balances",
+   "effective": "January 2027",
+   "rows": [
+    {
+     "section": "",
+     "label": "Decrease (-) in the deficit",
+     "values": [-2.8, -4.2, -4.8, -5.4, -6.2, -7.0, -8.0, -9.4, -10.9, -12.5],
+     "total_2027_2031": -23.4,
+     "total_2027_2036": -71.2,
+     "printed": ["-2.8", "-4.2", "-4.8", "-5.4", "-6.2", "-7.0", "-8.0", "-9.4", "-10.9", "-12.5", "-23.4", "-71.2"]
+    }
+   ],
+   "budget_function": null
+  },
+  {
+   "option": 45,
+   "title": "Increase the Tax Rates on Long-Term Capital Gains and Qualified Dividends",
+   "effective": "January 2027",
+   "rows": [
+    {
+     "section": "",
+     "label": "Decrease (-) in the deficit",
+     "values": [-2.6, -9.2, -10.2, -13.4, -14.1, -14.6, -15.2, -15.9, -16.5, -17.2],
+     "total_2027_2031": -49.5,
+     "total_2027_2036": -129.0,
+     "printed": ["-2.6", "-9.2", "-10.2", "-13.4", "-14.1", "-14.6", "-15.2", "-15.9", "-16.5", "-17.2", "-49.5", "-129.0"]
+    }
+   ],
+   "budget_function": null
+  },
+  {
+   "option": 46,
+   "title": "Tax Profit Allocations Such as Carried Interest as Ordinary Compensation",
+   "effective": "January 2027",
+   "rows": [
+    {
+     "section": "",
+     "label": "Decrease (-) in the deficit",
+     "values": [-13.4, -18.1, -18.5, -19.1, -19.6, -20.2, -20.8, -21.5, -22.2, -22.9],
+     "total_2027_2031": -88.7,
+     "total_2027_2036": -196.5,
+     "printed": ["-13.4", "-18.1", "-18.5", "-19.1", "-19.6", "-20.2", "-20.8", "-21.5", "-22.2", "-22.9", "-88.7", "-196.5"]
+    }
+   ],
+   "budget_function": null
+  },
+  {
+   "option": 47,
+   "title": "Change the Taxation of Assets Transferred at Death",
+   "effective": "January 2027",
+   "rows": [
+    {
+     "section": "Decrease (-) in the deficit",
+     "label": "Enact carryover basis for assets held until death",
+     "values": [-3.5, -10.8, -16.2, -21.2, -26.3, -30.3, -35.0, -40.1, -45.5, -51.5],
+     "total_2027_2031": -78.0,
+     "total_2027_2036": -280.4,
+     "printed": ["-3.5", "-10.8", "-16.2", "-21.2", "-26.3", "-30.3", "-35.0", "-40.1", "-45.5", "-51.5", "-78.0", "-280.4"]
+    },
+    {
+     "section": "Decrease (-) in the deficit",
+     "label": "Include accrued capital gains in the last income tax return of decedents",
+     "values": [-12.4, -63.9, -65.3, -68.3, -72.8, -78.5, -85.3, -93.4, -103.3, -114.5],
+     "total_2027_2031": -282.7,
+     "total_2027_2036": -757.5,
+     "printed": ["-12.4", "-63.9", "-65.3", "-68.3", "-72.8", "-78.5", "-85.3", "-93.4", "-103.3", "-114.5", "-282.7", "-757.5"]
+    }
+   ],
+   "budget_function": null
+  },
+  {
+   "option": 48,
+   "title": "Impose a New Payroll Tax",
+   "effective": "January 2027",
+   "rows": [
+    {
+     "section": "Decrease (-) in the deficit",
+     "label": "Impose a payroll tax of 2 percent on all earnings",
+     "values": [-121.0, -252.2, -261.2, -270.4, -279.8, -289.4, -299.2, -309.2, -319.7, -330.3],
+     "total_2027_2031": -1184.6,
+     "total_2027_2036": -2732.6,
+     "printed": ["-121.0", "-252.2", "-261.2", "-270.4", "-279.8", "-289.4", "-299.2", "-309.2", "-319.7", "-330.3", "-1,184.6", "-2,732.6"]
+    },
+    {
+     "section": "Decrease (-) in the deficit",
+     "label": "Impose a payroll tax of 2 percent on all compensation",
+     "values": [-176.8, -336.2, -349.0, -361.9, -375.2, -389.0, -403.1, -417.6, -432.8, -448.3],
+     "total_2027_2031": -1599.1,
+     "total_2027_2036": -3689.9,
+     "printed": ["-176.8", "-336.2", "-349.0", "-361.9", "-375.2", "-389.0", "-403.1", "-417.6", "-432.8", "-448.3", "-1,599.1", "-3,689.9"]
+    }
+   ],
+   "budget_function": null
+  },
+  {
+   "option": 49,
+   "title": "Subject All Earnings to the Social Security Payroll Tax",
+   "effective": "January 2027",
+   "rows": [
+    {
+     "section": "Decrease (-) in the deficit",
+     "label": "Do not provide additional benefits on earnings above the taxable maximum",
+     "values": [-54.4, -184.3, -190.1, -194.9, -199.2, -203.7, -208.4, -213.4, -219.4, -225.6],
+     "total_2027_2031": -822.9,
+     "total_2027_2036": -1893.3,
+     "printed": ["-54.4", "-184.3", "-190.1", "-194.9", "-199.2", "-203.7", "-208.4", "-213.4", "-219.4", "-225.6", "-822.9", "-1,893.3"]
+    },
+    {
+     "section": "Decrease (-) in the deficit",
+     "label": "Provide benefits on all taxed earningsa",
+     "values": [-54.4, -183.6, -188.3, -191.8, -194.6, -197.4, -200.0, -202.6, -205.8, -208.7],
+     "total_2027_2031": -812.7,
+     "total_2027_2036": -1827.2,
+     "printed": ["-54.4", "-183.6", "-188.3", "-191.8", "-194.6", "-197.4", "-200.0", "-202.6", "-205.8", "-208.7", "-812.7", "-1,827.2"]
+    }
+   ],
+   "budget_function": null
+  },
+  {
+   "option": 50,
+   "title": "Expand Social Security Coverage to Include Newly Hired State and Local Government Employees",
+   "effective": "January 2027",
+   "rows": [
+    {
+     "section": "",
+     "label": "Decrease (-) in the deficit",
+     "values": [-1.4, -4.7, -8.1, -10.8, -14.3, -17.5, -20.6, -24.0, -26.7, -30.1],
+     "total_2027_2031": -39.3,
+     "total_2027_2036": -158.3,
+     "printed": ["-1.4", "-4.7", "-8.1", "-10.8", "-14.3", "-17.5", "-20.6", "-24.0", "-26.7", "-30.1", "-39.3", "-158.3"]
+    }
+   ],
+   "budget_function": null
+  },
+  {
+   "option": 51,
+   "title": "Increase the Corporate Income Tax Rate",
+   "effective": "January 2027",
+   "rows": [
+    {
+     "section": "",
+     "label": "Decrease (-) in the deficit",
+     "values": [-18.1, -30.6, -32.6, -31.9, -31.9, -32.8, -32.9, -32.9, -33.0, -33.0],
+     "total_2027_2031": -145.1,
+     "total_2027_2036": -309.8,
+     "printed": ["-18.1", "-30.6", "-32.6", "-31.9", "-31.9", "-32.8", "-32.9", "-32.9", "-33.0", "-33.0", "-145.1", "-309.8"]
+    }
+   ],
+   "budget_function": null
+  },
+  {
+   "option": 52,
+   "title": "Tax Different Types of Foreign Income of U.S. Corporations More Uniformly",
+   "effective": "January 2027",
+   "rows": [
+    {
+     "section": "",
+     "label": "Decrease (-) in the deficit",
+     "values": [-22.6, -45.5, -46.3, -46.9, -47.7, -49.1, -50.6, -51.9, -53.0, -54.1],
+     "total_2027_2031": -209.0,
+     "total_2027_2036": -467.6,
+     "printed": ["-22.6", "-45.5", "-46.3", "-46.9", "-47.7", "-49.1", "-50.6", "-51.9", "-53.0", "-54.1", "-209.0", "-467.6"]
+    }
+   ],
+   "budget_function": null
+  },
+  {
+   "option": 53,
+   "title": "Eliminate the Low-Income Housing Tax Credit",
+   "effective": "January 2027",
+   "rows": [
+    {
+     "section": "",
+     "label": "Decrease (-) in the deficit",
+     "values": [-0.2, -1.0, -2.6, -4.9, -7.3, -9.9, -12.7, -15.6, -18.6, -21.8],
+     "total_2027_2031": -16.0,
+     "total_2027_2036": -94.5,
+     "printed": ["-0.2", "-1.0", "-2.6", "-4.9", "-7.3", "-9.9", "-12.7", "-15.6", "-18.6", "-21.8", "-16.0", "-94.5"]
+    }
+   ],
+   "budget_function": null
+  },
+  {
+   "option": 54,
+   "title": "Eliminate the “Last In, First Out” Approach to Inventory Identification and the “Lower of Cost or Market” and “Subnormal Goods” Methods of Inventory Valuation",
+   "effective": "January 2027",
+   "rows": [
+    {
+     "section": "",
+     "label": "Decrease (-) in the deficit",
+     "values": [-10.1, -20.6, -21.0, -21.0, -11.8, -2.3, -1.9, -2.0, -2.0, -2.1],
+     "total_2027_2031": -84.5,
+     "total_2027_2036": -94.8,
+     "printed": ["-10.1", "-20.6", "-21.0", "-21.0", "-11.8", "-2.3", "-1.9", "-2.0", "-2.0", "-2.1", "-84.5", "-94.8"]
+    }
+   ],
+   "budget_function": null
+  },
+  {
+   "option": 55,
+   "title": "Eliminate the Tax Exemption for New Qualified Private Activity Bonds",
+   "effective": "January 2027",
+   "rows": [
+    {
+     "section": "",
+     "label": "Decrease (-) in the deficit",
+     "values": [-0.2, -0.8, -1.9, -2.9, -3.9, -5.0, -6.1, -7.1, -8.2, -9.3],
+     "total_2027_2031": -9.7,
+     "total_2027_2036": -45.4,
+     "printed": ["-0.2", "-0.8", "-1.9", "-2.9", "-3.9", "-5.0", "-6.1", "-7.1", "-8.2", "-9.3", "-9.7", "-45.4"]
+    }
+   ],
+   "budget_function": null
+  },
+  {
+   "option": 56,
+   "title": "Expand the Base of the Net Investment Income Tax to Include the Income of Active Participants in S Corporations and Limited Partnerships",
+   "effective": "January 2027",
+   "rows": [
+    {
+     "section": "",
+     "label": "Decrease (-) in the deficit",
+     "values": [-17.9, -33.7, -33.5, -33.6, -33.5, -34.6, -36.0, -37.8, -39.7, -41.9],
+     "total_2027_2031": -152.2,
+     "total_2027_2036": -342.2,
+     "printed": ["-17.9", "-33.7", "-33.5", "-33.6", "-33.5", "-34.6", "-36.0", "-37.8", "-39.7", "-41.9", "-152.2", "-342.2"]
+    }
+   ],
+   "budget_function": null
+  },
+  {
+   "option": 57,
+   "title": "Increase Excise Taxes on Alcoholic Beverages",
+   "effective": "January 2027",
+   "rows": [
+    {
+     "section": "Increase tax",
+     "label": "Change in mandatory outlays",
+     "values": [0.0, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, 0.0, 0.0],
+     "total_2027_2031": -0.3,
+     "total_2027_2036": -0.5,
+     "printed": ["*", "-0.1", "-0.1", "-0.1", "-0.1", "-0.1", "-0.1", "-0.1", "*", "*", "-0.3", "-0.5"]
+    },
+    {
+     "section": "Increase tax",
+     "label": "Change in revenues",
+     "values": [6.0, 8.0, 8.1, 8.2, 8.2, 8.3, 8.3, 8.3, 8.3, 8.3],
+     "total_2027_2031": 38.5,
+     "total_2027_2036": 80.0,
+     "printed": ["6.0", "8.0", "8.1", "8.2", "8.2", "8.3", "8.3", "8.3", "8.3", "8.3", "38.5", "80.0"]
+    },
+    {
+     "section": "Increase tax",
+     "label": "Decrease (-) in the deficit",
+     "values": [-6.0, -8.1, -8.2, -8.3, -8.3, -8.4, -8.4, -8.4, -8.3, -8.3],
+     "total_2027_2031": -38.8,
+     "total_2027_2036": -80.5,
+     "printed": ["-6.0", "-8.1", "-8.2", "-8.3", "-8.3", "-8.4", "-8.4", "-8.4", "-8.3", "-8.3", "-38.8", "-80.5"]
+    },
+    {
+     "section": "Increase tax and adjust each year for inflation",
+     "label": "Change in mandatory outlays",
+     "values": [0.0, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1],
+     "total_2027_2031": -0.3,
+     "total_2027_2036": -0.7,
+     "printed": ["*", "-0.1", "-0.1", "-0.1", "-0.1", "-0.1", "-0.1", "-0.1", "-0.1", "-0.1", "-0.3", "-0.7"]
+    },
+    {
+     "section": "Increase tax and adjust each year for inflation",
+     "label": "Change in revenues",
+     "values": [6.0, 8.3, 8.7, 9.1, 9.4, 9.8, 10.2, 10.5, 10.9, 11.3],
+     "total_2027_2031": 41.4,
+     "total_2027_2036": 94.0,
+     "printed": ["6.0", "8.3", "8.7", "9.1", "9.4", "9.8", "10.2", "10.5", "10.9", "11.3", "41.4", "94.0"]
+    },
+    {
+     "section": "Increase tax and adjust each year for inflation",
+     "label": "Decrease (-) in the deficit",
+     "values": [-6.0, -8.4, -8.8, -9.2, -9.5, -9.9, -10.3, -10.6, -11.0, -11.4],
+     "total_2027_2031": -41.7,
+     "total_2027_2036": -94.7,
+     "printed": ["-6.0", "-8.4", "-8.8", "-9.2", "-9.5", "-9.9", "-10.3", "-10.6", "-11.0", "-11.4", "-41.7", "-94.7"]
+    }
+   ],
+   "budget_function": "Functions 550, 650"
+  },
+  {
+   "option": 58,
+   "title": "Increase Excise Taxes on Tobacco Products",
+   "effective": "January 2027",
+   "rows": [
+    {
+     "section": "Increase tax",
+     "label": "Change in mandatory outlays",
+     "values": [0.0, 0.0, 0.0, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1],
+     "total_2027_2031": -0.2,
+     "total_2027_2036": -0.7,
+     "printed": ["*", "*", "*", "-0.1", "-0.1", "-0.1", "-0.1", "-0.1", "-0.1", "-0.1", "-0.2", "-0.7"]
+    },
+    {
+     "section": "Increase tax",
+     "label": "Change in revenues",
+     "values": [3.2, 4.5, 4.6, 4.6, 4.5, 4.5, 4.3, 4.2, 4.1, 3.9],
+     "total_2027_2031": 21.4,
+     "total_2027_2036": 42.4,
+     "printed": ["3.2", "4.5", "4.6", "4.6", "4.5", "4.5", "4.3", "4.2", "4.1", "3.9", "21.4", "42.4"]
+    },
+    {
+     "section": "Increase tax",
+     "label": "Decrease (-) in the deficit",
+     "values": [-3.2, -4.5, -4.6, -4.7, -4.6, -4.6, -4.4, -4.3, -4.2, -4.0],
+     "total_2027_2031": -21.6,
+     "total_2027_2036": -43.1,
+     "printed": ["-3.2", "-4.5", "-4.6", "-4.7", "-4.6", "-4.6", "-4.4", "-4.3", "-4.2", "-4.0", "-21.6", "-43.1"]
+    },
+    {
+     "section": "Increase tax and adjust each year for inflation",
+     "label": "Change in mandatory outlays",
+     "values": [0.0, 0.0, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1, -0.1],
+     "total_2027_2031": -0.3,
+     "total_2027_2036": -0.8,
+     "printed": ["*", "*", "-0.1", "-0.1", "-0.1", "-0.1", "-0.1", "-0.1", "-0.1", "-0.1", "-0.3", "-0.8"]
+    },
+    {
+     "section": "Increase tax and adjust each year for inflation",
+     "label": "Change in revenues",
+     "values": [3.2, 4.7, 5.0, 5.1, 5.2, 5.2, 5.2, 5.2, 5.2, 5.1],
+     "total_2027_2031": 23.2,
+     "total_2027_2036": 49.1,
+     "printed": ["3.2", "4.7", "5.0", "5.1", "5.2", "5.2", "5.2", "5.2", "5.2", "5.1", "23.2", "49.1"]
+    },
+    {
+     "section": "Increase tax and adjust each year for inflation",
+     "label": "Decrease (-) in the deficit",
+     "values": [-3.2, -4.7, -5.1, -5.2, -5.3, -5.3, -5.3, -5.3, -5.3, -5.2],
+     "total_2027_2031": -23.5,
+     "total_2027_2036": -49.9,
+     "printed": ["-3.2", "-4.7", "-5.1", "-5.2", "-5.3", "-5.3", "-5.3", "-5.3", "-5.3", "-5.2", "-23.5", "-49.9"]
+    }
+   ],
+   "budget_function": "Functions 550, 650"
+  },
+  {
+   "option": 59,
+   "title": "Increase Excise Taxes on Motor Fuels and Adjust Them for Inflation",
+   "effective": "January 2027",
+   "rows": [
+    {
+     "section": "Decrease (-) in the deficit",
+     "label": "Increase the tax rate on gasoline by 15 cents per gallon and on diesel fuel by 20 cents per gallon",
+     "values": [-16.9, -24.6, -25.8, -27.1, -28.3, -29.6, -30.9, -32.2, -33.5, -34.8],
+     "total_2027_2031": -122.7,
+     "total_2027_2036": -283.7,
+     "printed": ["-16.9", "-24.6", "-25.8", "-27.1", "-28.3", "-29.6", "-30.9", "-32.2", "-33.5", "-34.8", "-122.7", "-283.7"]
+    },
+    {
+     "section": "Decrease (-) in the deficit",
+     "label": "Increase the tax rate on gasoline by 30 cents per gallon and on diesel fuel by 40 cents per gallon",
+     "values": [-33.5, -48.4, -50.2, -52.0, -53.8, -55.6, -57.5, -59.3, -61.1, -62.9],
+     "total_2027_2031": -237.9,
+     "total_2027_2036": -534.4,
+     "printed": ["-33.5", "-48.4", "-50.2", "-52.0", "-53.8", "-55.6", "-57.5", "-59.3", "-61.1", "-62.9", "-237.9", "-534.4"]
+    }
+   ],
+   "budget_function": null
+  },
+  {
+   "option": 60,
+   "title": "Impose a Value-Added Tax",
+   "effective": "January 2028",
+   "rows": [
+    {
+     "section": "Decrease (-) in the deficit",
+     "label": "Apply a 5 percent VAT to a broad base",
+     "values": [0.0, -290.0, -450.0, -470.0, -490.0, -500.0, -520.0, -540.0, -560.0, -580.0],
+     "total_2027_2031": -1700.0,
+     "total_2027_2036": -4400.0,
+     "printed": ["0", "-290.0", "-450.0", "-470.0", "-490.0", "-500.0", "-520.0", "-540.0", "-560.0", "-580.0", "-1,700.0", "-4,400.0"]
+    },
+    {
+     "section": "Decrease (-) in the deficit",
+     "label": "Apply a 5 percent VAT to a narrow base",
+     "values": [0.0, -180.0, -280.0, -290.0, -300.0, -310.0, -330.0, -340.0, -350.0, -370.0],
+     "total_2027_2031": -1050.0,
+     "total_2027_2036": -2750.0,
+     "printed": ["0", "-180.0", "-280.0", "-290.0", "-300.0", "-310.0", "-330.0", "-340.0", "-350.0", "-370.0", "-1,050.0", "-2,750.0"]
+    }
+   ],
+   "budget_function": null
+  },
+  {
+   "option": 61,
+   "title": "Impose a Tax on Emissions of Greenhouse Gases",
+   "effective": "January 2027",
+   "rows": [
+    {
+     "section": "Decrease (-) in the deficit",
+     "label": "Apply a $25 tax per metric ton of emissions and increase that tax annually by 5 percent",
+     "values": [-53.2, -84.1, -88.2, -93.0, -97.6, -100.8, -105.4, -111.8, -119.1, -127.3],
+     "total_2027_2031": -416.1,
+     "total_2027_2036": -980.6,
+     "printed": ["-53.2", "-84.1", "-88.2", "-93.0", "-97.6", "-100.8", "-105.4", "-111.8", "-119.1", "-127.3", "-416.1", "-980.6"]
+    },
+    {
+     "section": "Decrease (-) in the deficit",
+     "label": "Apply a $25 tax per metric ton of emissions and increase that tax annually by 2 percent",
+     "values": [-53.2, -82.6, -84.3, -86.5, -88.5, -88.9, -90.4, -93.4, -96.9, -100.8],
+     "total_2027_2031": -395.1,
+     "total_2027_2036": -865.5,
+     "printed": ["-53.2", "-82.6", "-84.3", "-86.5", "-88.5", "-88.9", "-90.4", "-93.4", "-96.9", "-100.8", "-395.1", "-865.5"]
+    },
+    {
+     "section": "Decrease (-) in the deficit",
+     "label": "Apply a $15 tax per metric ton of emissions and increase that tax annually by 8 percent",
+     "values": [-32.6, -52.6, -56.9, -61.7, -66.6, -70.6, -75.7, -82.6, -90.5, -99.3],
+     "total_2027_2031": -270.4,
+     "total_2027_2036": -689.2,
+     "printed": ["-32.6", "-52.6", "-56.9", "-61.7", "-66.6", "-70.6", "-75.7", "-82.6", "-90.5", "-99.3", "-270.4", "-689.2"]
+    },
+    {
+     "section": "Decrease (-) in the deficit",
+     "label": "Apply a $25 tax per metric ton of emissions, excluding gasoline, and increase that tax annually by 5 percent",
+     "values": [-41.9, -65.9, -68.9, -72.5, -76.0, -78.0, -81.2, -86.2, -91.8, -98.4],
+     "total_2027_2031": -325.2,
+     "total_2027_2036": -760.9,
+     "printed": ["-41.9", "-65.9", "-68.9", "-72.5", "-76.0", "-78.0", "-81.2", "-86.2", "-91.8", "-98.4", "-325.2", "-760.9"]
+    }
+   ],
+   "budget_function": null
+  },
+  {
+   "option": 62,
+   "title": "Impose a Tax on Financial Transactions",
+   "effective": "January 2028",
+   "rows": [
+    {
+     "section": "",
+     "label": "Increase or decrease (-) in the deficit",
+     "values": [11.9, -16.0, -34.0, -38.1, -39.9, -41.5, -43.2, -44.8, -46.4, -48.0],
+     "total_2027_2031": -116.1,
+     "total_2027_2036": -339.9,
+     "printed": ["11.9", "-16.0", "-34.0", "-38.1", "-39.9", "-41.5", "-43.2", "-44.8", "-46.4", "-48.0", "-116.1", "-339.9"]
+    }
+   ],
+   "budget_function": null
+  },
+  {
+   "option": 63,
+   "title": "Increase Tariff Rates",
+   "effective": "January 2027",
+   "rows": [
+    {
+     "section": "",
+     "label": "Change in mandatory outlays",
+     "values": [0.0, 0.1, 0.1, 0.1, 0.1, 0.0, 0.0, 0.0, 0.0, 0.0],
+     "total_2027_2031": 0.4,
+     "total_2027_2036": 0.4,
+     "printed": ["*", "0.1", "0.1", "0.1", "0.1", "*", "0", "0", "0", "0", "0.4", "0.4"]
+    },
+    {
+     "section": "",
+     "label": "Change in revenues",
+     "values": [24.5, 42.8, 46.4, 48.1, 49.2, 50.0, 50.9, 51.7, 53.0, 54.5],
+     "total_2027_2031": 211.0,
+     "total_2027_2036": 471.1,
+     "printed": ["24.5", "42.8", "46.4", "48.1", "49.2", "50.0", "50.9", "51.7", "53.0", "54.5", "211.0", "471.1"]
+    },
+    {
+     "section": "",
+     "label": "Decrease (-) in the deficit",
+     "values": [-24.5, -42.7, -46.3, -48.0, -49.1, -50.0, -50.9, -51.7, -53.0, -54.5],
+     "total_2027_2031": -210.6,
+     "total_2027_2036": -470.7,
+     "printed": ["-24.5", "-42.7", "-46.3", "-48.0", "-49.1", "-50.0", "-50.9", "-51.7", "-53.0", "-54.5", "-210.6", "-470.7"]
+    }
+   ],
+   "budget_function": null
+  },
+  {
+   "option": 64,
+   "title": "Increase Federal Civilian Employees’ Contributions to the Federal Employees Retirement System",
+   "effective": "January 2027",
+   "rows": [
+    {
+     "section": "",
+     "label": "Decrease (-) in the deficit",
+     "values": [-1.2, -2.4, -3.5, -4.5, -4.4, -4.2, -4.0, -3.9, -3.7, -3.5],
+     "total_2027_2031": -16.0,
+     "total_2027_2036": -35.3,
+     "printed": ["-1.2", "-2.4", "-3.5", "-4.5", "-4.4", "-4.2", "-4.0", "-3.9", "-3.7", "-3.5", "-16.0", "-35.3"]
+    }
+   ],
+   "budget_function": null
+  }
+ ]
+}

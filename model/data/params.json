@@ -1,0 +1,130 @@
+{
+ "note": "Fitted by calibrate.py. passthrough = share of a lasting rate change (from October 2026) that has reached the average rate on existing debt.",
+ "structural": {
+  "bill_share": 0.24056,
+  "turnover": 0.1229,
+  "ten_year_weight": 1.0,
+  "opening_coupon_rate": 0.0319
+ },
+ "marginal_rate": [
+  0.03762,
+  0.03768,
+  0.03774,
+  0.0378,
+  0.03785,
+  0.03791,
+  0.03797,
+  0.03803,
+  0.03809,
+  0.03814,
+  0.0382
+ ],
+ "rate_passthrough": [
+  0.0,
+  0.3078,
+  0.4275,
+  0.5256,
+  0.6061,
+  0.673,
+  0.7284,
+  0.775,
+  0.8136,
+  0.8452,
+  0.8713
+ ],
+ "higher_rates": {
+  "existing_debt": [
+   0.0,
+   0.002643,
+   0.003491,
+   0.003553,
+   0.003682,
+   0.003859,
+   0.004005,
+   0.004128,
+   0.00423,
+   0.004313,
+   0.004382
+  ],
+  "new_debt": [
+   0.0,
+   0.00818,
+   0.006342,
+   0.005222,
+   0.004722,
+   0.004722,
+   0.004722,
+   0.004722,
+   0.004722,
+   0.004722,
+   0.004722
+  ]
+ },
+ "report": {
+  "structural_vs_cbo": {
+   "interest_error_by_year": [
+    -10.9,
+    13.8,
+    10.2,
+    11.8,
+    0.6,
+    -7.9,
+    -17.7,
+    -20.5,
+    -13.7,
+    -3.7,
+    1.0
+   ],
+   "interest_10yr_error_pct": -0.16,
+   "largest_interest_error_pct": 1.25,
+   "debt_2036_error": -39.0,
+   "debt_2036_error_pct_gdp": -0.08
+  },
+  "debt_service_examples": {
+   "gdp_growth_funding": {
+    "used_to_fit": false,
+    "ours_2036": 58.1,
+    "cbo_2036": 58,
+    "ours_10yr": 202.0,
+    "cbo_10yr": 201
+   },
+   "frozen_funding": {
+    "used_to_fit": true,
+    "ours_2036": -84.0,
+    "cbo_2036": -84,
+    "ours_10yr": -297.2,
+    "cbo_10yr": -297
+   },
+   "iija_ends": {
+    "used_to_fit": false,
+    "ours_2036": -15.3,
+    "cbo_2036": -15,
+    "ours_10yr": -53.5,
+    "cbo_10yr": -54
+   },
+   "emergency_added": {
+    "used_to_fit": false,
+    "ours_2036": 30.3,
+    "cbo_2036": 30,
+    "ours_10yr": 141.2,
+    "cbo_10yr": 139
+   }
+  },
+  "rate_scenarios": {
+   "plus_150bp": {
+    "used_to_fit": true,
+    "ours_2036": 1029.9,
+    "cbo_2036": 979.0,
+    "ours_10yr": 5910.4,
+    "cbo_10yr": 5943.9
+   },
+   "plus_50bp": {
+    "used_to_fit": false,
+    "ours_2036": 321.6,
+    "cbo_2036": 311.3,
+    "ours_10yr": 1883.2,
+    "cbo_10yr": 1917.0
+   }
+  }
+ }
+}

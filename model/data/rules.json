@@ -1,0 +1,2252 @@
+{
+ "note": "Exclusivity and overlap sizes are our assumptions, except where a reason cites CBO. An overlap loses the given share of the smaller option's savings each year.",
+ "stackable": {
+  "7": "CBO's four Medicaid matching-rate alternatives change different rates, so we let them be combined, with overlaps."
+ },
+ "exclusive": [
+  {
+   "ids": ["3a", "3b", "3c"],
+   "reason": "Alternatives within Option 3 are different versions of the same change; choose one."
+  },
+  {
+   "ids": ["4a", "4b"],
+   "reason": "Alternatives within Option 4 are different versions of the same change; choose one."
+  },
+  {
+   "ids": ["6a", "6b", "6c"],
+   "reason": "Alternatives within Option 6 are different versions of the same change; choose one."
+  },
+  {
+   "ids": ["8a", "8b", "8c"],
+   "reason": "Alternatives within Option 8 are different versions of the same change; choose one."
+  },
+  {
+   "ids": ["9a", "9b"],
+   "reason": "Alternatives within Option 9 are different versions of the same change; choose one."
+  },
+  {
+   "ids": ["12a", "12b"],
+   "reason": "Alternatives within Option 12 are different versions of the same change; choose one."
+  },
+  {
+   "ids": ["13a", "13b"],
+   "reason": "Alternatives within Option 13 are different versions of the same change; choose one."
+  },
+  {
+   "ids": ["15a", "15b"],
+   "reason": "Alternatives within Option 15 are different versions of the same change; choose one."
+  },
+  {
+   "ids": ["17a", "17b", "17c"],
+   "reason": "Alternatives within Option 17 are different versions of the same change; choose one."
+  },
+  {
+   "ids": ["18a", "18b"],
+   "reason": "Alternatives within Option 18 are different versions of the same change; choose one."
+  },
+  {
+   "ids": ["35a", "35b"],
+   "reason": "Alternatives within Option 35 are different versions of the same change; choose one."
+  },
+  {
+   "ids": ["37a", "37b", "37c"],
+   "reason": "Alternatives within Option 37 are different versions of the same change; choose one."
+  },
+  {
+   "ids": ["38a", "38b", "38c"],
+   "reason": "Alternatives within Option 38 are different versions of the same change; choose one."
+  },
+  {
+   "ids": ["39a", "39b"],
+   "reason": "Alternatives within Option 39 are different versions of the same change; choose one."
+  },
+  {
+   "ids": ["40a", "40b", "40c", "40d"],
+   "reason": "Alternatives within Option 40 are different versions of the same change; choose one."
+  },
+  {
+   "ids": ["41a", "41b", "41c"],
+   "reason": "Alternatives within Option 41 are different versions of the same change; choose one."
+  },
+  {
+   "ids": ["42a", "42b"],
+   "reason": "Alternatives within Option 42 are different versions of the same change; choose one."
+  },
+  {
+   "ids": ["47a", "47b"],
+   "reason": "Alternatives within Option 47 are different versions of the same change; choose one."
+  },
+  {
+   "ids": ["48a", "48b"],
+   "reason": "Alternatives within Option 48 are different versions of the same change; choose one."
+  },
+  {
+   "ids": ["49a", "49b"],
+   "reason": "Alternatives within Option 49 are different versions of the same change; choose one."
+  },
+  {
+   "ids": ["57a", "57b"],
+   "reason": "Alternatives within Option 57 are different versions of the same change; choose one."
+  },
+  {
+   "ids": ["58a", "58b"],
+   "reason": "Alternatives within Option 58 are different versions of the same change; choose one."
+  },
+  {
+   "ids": ["59a", "59b"],
+   "reason": "Alternatives within Option 59 are different versions of the same change; choose one."
+  },
+  {
+   "ids": ["60a", "60b"],
+   "reason": "Alternatives within Option 60 are different versions of the same change; choose one."
+  },
+  {
+   "ids": ["61a", "61b", "61c", "61d"],
+   "reason": "Alternatives within Option 61 are different versions of the same change; choose one."
+  },
+  {
+   "ids": ["23", "24"],
+   "reason": "The DoD-wide cut does not say what is cut, so a specific DoD saving is one way to reach it, not an addition. Counting both would double count."
+  },
+  {
+   "ids": ["23", "25"],
+   "reason": "The DoD-wide cut does not say what is cut, so a specific DoD saving is one way to reach it, not an addition. Counting both would double count."
+  },
+  {
+   "ids": ["23", "26"],
+   "reason": "The DoD-wide cut does not say what is cut, so a specific DoD saving is one way to reach it, not an addition. Counting both would double count."
+  },
+  {
+   "ids": ["23", "27"],
+   "reason": "The DoD-wide cut does not say what is cut, so a specific DoD saving is one way to reach it, not an addition. Counting both would double count."
+  },
+  {
+   "ids": ["23", "28"],
+   "reason": "The DoD-wide cut does not say what is cut, so a specific DoD saving is one way to reach it, not an addition. Counting both would double count."
+  },
+  {
+   "ids": ["23", "29"],
+   "reason": "The DoD-wide cut does not say what is cut, so a specific DoD saving is one way to reach it, not an addition. Counting both would double count."
+  },
+  {
+   "ids": ["23", "30"],
+   "reason": "The DoD-wide cut does not say what is cut, so a specific DoD saving is one way to reach it, not an addition. Counting both would double count."
+  },
+  {
+   "ids": ["23", "31"],
+   "reason": "The DoD-wide cut does not say what is cut, so a specific DoD saving is one way to reach it, not an addition. Counting both would double count."
+  },
+  {
+   "ids": ["6a", "7a"],
+   "reason": "Both lower the same federal Medicaid payments. Once total or per-person payments are capped, a lower matching rate saves little more."
+  },
+  {
+   "ids": ["6b", "7a"],
+   "reason": "Both lower the same federal Medicaid payments. Once total or per-person payments are capped, a lower matching rate saves little more."
+  },
+  {
+   "ids": ["6c", "7a"],
+   "reason": "Both lower the same federal Medicaid payments. Once total or per-person payments are capped, a lower matching rate saves little more."
+  },
+  {
+   "ids": ["6a", "7b"],
+   "reason": "Both lower the same federal Medicaid payments. Once total or per-person payments are capped, a lower matching rate saves little more."
+  },
+  {
+   "ids": ["6b", "7b"],
+   "reason": "Both lower the same federal Medicaid payments. Once total or per-person payments are capped, a lower matching rate saves little more."
+  },
+  {
+   "ids": ["6c", "7b"],
+   "reason": "Both lower the same federal Medicaid payments. Once total or per-person payments are capped, a lower matching rate saves little more."
+  },
+  {
+   "ids": ["6a", "7c"],
+   "reason": "Both lower the same federal Medicaid payments. Once total or per-person payments are capped, a lower matching rate saves little more."
+  },
+  {
+   "ids": ["6b", "7c"],
+   "reason": "Both lower the same federal Medicaid payments. Once total or per-person payments are capped, a lower matching rate saves little more."
+  },
+  {
+   "ids": ["6c", "7c"],
+   "reason": "Both lower the same federal Medicaid payments. Once total or per-person payments are capped, a lower matching rate saves little more."
+  },
+  {
+   "ids": ["6a", "7d"],
+   "reason": "Both lower the same federal Medicaid payments. Once total or per-person payments are capped, a lower matching rate saves little more."
+  },
+  {
+   "ids": ["6b", "7d"],
+   "reason": "Both lower the same federal Medicaid payments. Once total or per-person payments are capped, a lower matching rate saves little more."
+  },
+  {
+   "ids": ["6c", "7d"],
+   "reason": "Both lower the same federal Medicaid payments. Once total or per-person payments are capped, a lower matching rate saves little more."
+  },
+  {
+   "ids": ["1", "2"],
+   "reason": "Option 1 ends the programs that Option 2 would change."
+  },
+  {
+   "ids": ["17a", "18a"],
+   "reason": "A flat benefit replaces the formula that Option 17 would change."
+  },
+  {
+   "ids": ["17a", "18b"],
+   "reason": "A flat benefit replaces the formula that Option 17 would change."
+  },
+  {
+   "ids": ["17b", "18a"],
+   "reason": "A flat benefit replaces the formula that Option 17 would change."
+  },
+  {
+   "ids": ["17b", "18b"],
+   "reason": "A flat benefit replaces the formula that Option 17 would change."
+  },
+  {
+   "ids": ["17c", "18a"],
+   "reason": "A flat benefit replaces the formula that Option 17 would change."
+  },
+  {
+   "ids": ["17c", "18b"],
+   "reason": "A flat benefit replaces the formula that Option 17 would change."
+  },
+  {
+   "ids": ["18a", "49b"],
+   "reason": "A flat benefit cannot also pay more for higher taxed earnings."
+  },
+  {
+   "ids": ["18b", "49b"],
+   "reason": "A flat benefit cannot also pay more for higher taxed earnings."
+  }
+ ],
+ "overlaps": [
+  {
+   "a": "23",
+   "b": "35",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "Part of the civilian pay saving is DoD payroll, already inside the DoD-wide cut."
+  },
+  {
+   "a": "24",
+   "b": "25",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "Fewer or cheaper service members shrink the base for the other military pay saving."
+  },
+  {
+   "a": "24",
+   "b": "31",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "Fewer or cheaper service members shrink the base for the other military pay saving."
+  },
+  {
+   "a": "25",
+   "b": "31",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "Changing how many people are military or civilian changes the pay base."
+  },
+  {
+   "a": "25",
+   "b": "35",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "Changing how many people are military or civilian changes the pay base."
+  },
+  {
+   "a": "35",
+   "b": "64",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "Retirement contributions are a share of pay, so lower pay brings in less."
+  },
+  {
+   "a": "7b",
+   "b": "7c",
+   "low": 0.1,
+   "central": 0.3,
+   "high": 0.55,
+   "reason": "Both cut federal Medicaid support to many of the same states, and states that drop coverage remove the base for the other."
+  },
+  {
+   "a": "7d",
+   "b": "7b",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "All three change the matching rate the District of Columbia gets."
+  },
+  {
+   "a": "7d",
+   "b": "7c",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "All three change the matching rate the District of Columbia gets."
+  },
+  {
+   "a": "7a",
+   "b": "7b",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "States that shrink Medicaid also have lower administrative costs."
+  },
+  {
+   "a": "7a",
+   "b": "7c",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "States that shrink Medicaid also have lower administrative costs."
+  },
+  {
+   "a": "22",
+   "b": "6",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "CBO's inflation-index option also lowers some health program spending."
+  },
+  {
+   "a": "8",
+   "b": "14",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both lower Medicare payments to the same hospitals."
+  },
+  {
+   "a": "11",
+   "b": "12",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "Both cut Medicare payments for some of the same outpatient drugs."
+  },
+  {
+   "a": "12",
+   "b": "13",
+   "low": 0.1,
+   "central": 0.3,
+   "high": 0.55,
+   "reason": "A hospital that loses 340B status is no longer subject to the lower 340B payment rate."
+  },
+  {
+   "a": "11",
+   "b": "13",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "Both change what hospitals receive for outpatient drugs."
+  },
+  {
+   "a": "14",
+   "b": "11",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "All change payments for hospital outpatient care, including drugs."
+  },
+  {
+   "a": "14",
+   "b": "12",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "All change payments for hospital outpatient care, including drugs."
+  },
+  {
+   "a": "15",
+   "b": "8",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "Medicare Advantage benchmarks follow traditional Medicare costs, so CBO's estimates share some savings."
+  },
+  {
+   "a": "15",
+   "b": "9",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "Medicare Advantage benchmarks follow traditional Medicare costs, so CBO's estimates share some savings."
+  },
+  {
+   "a": "15",
+   "b": "14",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "Medicare Advantage benchmarks follow traditional Medicare costs, so CBO's estimates share some savings."
+  },
+  {
+   "a": "10",
+   "b": "11",
+   "low": 0.05,
+   "central": 0.1,
+   "high": 0.15,
+   "reason": "Part B premiums are a share of Part B costs. If costs fall, a higher premium share brings in less."
+  },
+  {
+   "a": "10",
+   "b": "12",
+   "low": 0.05,
+   "central": 0.1,
+   "high": 0.15,
+   "reason": "Part B premiums are a share of Part B costs. If costs fall, a higher premium share brings in less."
+  },
+  {
+   "a": "10",
+   "b": "14",
+   "low": 0.05,
+   "central": 0.1,
+   "high": 0.15,
+   "reason": "Part B premiums are a share of Part B costs. If costs fall, a higher premium share brings in less."
+  },
+  {
+   "a": "10",
+   "b": "15",
+   "low": 0.05,
+   "central": 0.1,
+   "high": 0.15,
+   "reason": "Part B premiums are a share of Part B costs. If costs fall, a higher premium share brings in less."
+  },
+  {
+   "a": "17",
+   "b": "19",
+   "low": 0.05,
+   "central": 0.1,
+   "high": 0.25,
+   "reason": "Each cuts a percentage of the same benefits, so the second cut applies to smaller checks."
+  },
+  {
+   "a": "18",
+   "b": "19",
+   "low": 0.1,
+   "central": 0.3,
+   "high": 0.55,
+   "reason": "A flat benefit replaces the formula that a higher retirement age would reduce."
+  },
+  {
+   "a": "20",
+   "b": "17",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "Fewer disability beneficiaries leaves a smaller base for other benefit cuts."
+  },
+  {
+   "a": "20",
+   "b": "18",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "Fewer disability beneficiaries leaves a smaller base for other benefit cuts."
+  },
+  {
+   "a": "20",
+   "b": "19",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "Fewer disability beneficiaries leaves a smaller base for other benefit cuts."
+  },
+  {
+   "a": "20",
+   "b": "22",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "Fewer disability beneficiaries leaves a smaller base for other benefit cuts."
+  },
+  {
+   "a": "22",
+   "b": "17",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "Slower cost-of-living growth applies to checks that the other option already made smaller."
+  },
+  {
+   "a": "22",
+   "b": "18",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "Slower cost-of-living growth applies to checks that the other option already made smaller."
+  },
+  {
+   "a": "22",
+   "b": "19",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "Slower cost-of-living growth applies to checks that the other option already made smaller."
+  },
+  {
+   "a": "22",
+   "b": "21",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "Slower cost-of-living growth applies to checks that the other option already made smaller."
+  },
+  {
+   "a": "34",
+   "b": "42",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "Students who lose Pell grants could claim more of the tax credits, and the reverse."
+  },
+  {
+   "a": "35",
+   "b": "4",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "Both change pay and benefits for the same federal workforce."
+  },
+  {
+   "a": "37",
+   "b": "38",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "Both tax most of the same income. Each lowers reported income a little, which shrinks the other."
+  },
+  {
+   "a": "43",
+   "b": "44",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "Lower contribution limits lead to fewer very large retirement balances."
+  },
+  {
+   "a": "45",
+   "b": "46",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "Carried interest taxed as pay would no longer be taxed as a capital gain."
+  },
+  {
+   "a": "45",
+   "b": "47",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "Both tax the same capital gains; owners would time sales around both."
+  },
+  {
+   "a": "46",
+   "b": "56",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "Both raise taxes on partners who work in the business."
+  },
+  {
+   "a": "48",
+   "b": "49",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "Both tax the same high earnings."
+  },
+  {
+   "a": "49",
+   "b": "50",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "Both extend the Social Security payroll tax."
+  },
+  {
+   "a": "41",
+   "b": "48",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "Limiting the health exclusion moves pay between benefits and wages, which changes the payroll tax base."
+  },
+  {
+   "a": "37",
+   "b": "39",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "37",
+   "b": "40",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "37",
+   "b": "41",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "37",
+   "b": "42",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "37",
+   "b": "43",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "37",
+   "b": "44",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "37",
+   "b": "45",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "37",
+   "b": "46",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "37",
+   "b": "47",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "37",
+   "b": "56",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "37",
+   "b": "48",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "37",
+   "b": "49",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "37",
+   "b": "50",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "38",
+   "b": "39",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "38",
+   "b": "40",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "38",
+   "b": "41",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "38",
+   "b": "42",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "38",
+   "b": "43",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "38",
+   "b": "44",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "38",
+   "b": "45",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "38",
+   "b": "46",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "38",
+   "b": "47",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "38",
+   "b": "56",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "38",
+   "b": "48",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "38",
+   "b": "49",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "38",
+   "b": "50",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "39",
+   "b": "40",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "39",
+   "b": "41",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "39",
+   "b": "42",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "39",
+   "b": "43",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "39",
+   "b": "44",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "39",
+   "b": "45",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "39",
+   "b": "46",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "39",
+   "b": "47",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "39",
+   "b": "56",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "39",
+   "b": "48",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "39",
+   "b": "49",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "39",
+   "b": "50",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "40",
+   "b": "41",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "40",
+   "b": "42",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "40",
+   "b": "43",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "40",
+   "b": "44",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "40",
+   "b": "45",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "40",
+   "b": "46",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "40",
+   "b": "47",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "40",
+   "b": "56",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "40",
+   "b": "48",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "40",
+   "b": "49",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "40",
+   "b": "50",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "41",
+   "b": "42",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "41",
+   "b": "43",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "41",
+   "b": "44",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "41",
+   "b": "45",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "41",
+   "b": "46",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "41",
+   "b": "47",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "41",
+   "b": "56",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "41",
+   "b": "49",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "41",
+   "b": "50",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "42",
+   "b": "43",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "42",
+   "b": "44",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "42",
+   "b": "45",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "42",
+   "b": "46",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "42",
+   "b": "47",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "42",
+   "b": "56",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "42",
+   "b": "48",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "42",
+   "b": "49",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "42",
+   "b": "50",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "43",
+   "b": "45",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "43",
+   "b": "46",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "43",
+   "b": "47",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "43",
+   "b": "56",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "43",
+   "b": "48",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "43",
+   "b": "49",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "43",
+   "b": "50",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "44",
+   "b": "45",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "44",
+   "b": "46",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "44",
+   "b": "47",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "44",
+   "b": "56",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "44",
+   "b": "48",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "44",
+   "b": "49",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "44",
+   "b": "50",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "45",
+   "b": "56",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "45",
+   "b": "48",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "45",
+   "b": "49",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "45",
+   "b": "50",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "46",
+   "b": "47",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "46",
+   "b": "48",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "46",
+   "b": "49",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "46",
+   "b": "50",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "47",
+   "b": "56",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "47",
+   "b": "48",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "47",
+   "b": "49",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "47",
+   "b": "50",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "56",
+   "b": "48",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "56",
+   "b": "49",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "56",
+   "b": "50",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "48",
+   "b": "50",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both draw on household income. A tax increase lowers reported income slightly, which trims the other."
+  },
+  {
+   "a": "60",
+   "b": "37",
+   "low": 0.0,
+   "central": 0.03,
+   "high": 0.08,
+   "reason": "A value-added tax lowers wages and profits measured before tax, which are the base for income and payroll taxes."
+  },
+  {
+   "a": "60",
+   "b": "38",
+   "low": 0.0,
+   "central": 0.03,
+   "high": 0.08,
+   "reason": "A value-added tax lowers wages and profits measured before tax, which are the base for income and payroll taxes."
+  },
+  {
+   "a": "60",
+   "b": "39",
+   "low": 0.0,
+   "central": 0.03,
+   "high": 0.08,
+   "reason": "A value-added tax lowers wages and profits measured before tax, which are the base for income and payroll taxes."
+  },
+  {
+   "a": "60",
+   "b": "40",
+   "low": 0.0,
+   "central": 0.03,
+   "high": 0.08,
+   "reason": "A value-added tax lowers wages and profits measured before tax, which are the base for income and payroll taxes."
+  },
+  {
+   "a": "60",
+   "b": "41",
+   "low": 0.0,
+   "central": 0.03,
+   "high": 0.08,
+   "reason": "A value-added tax lowers wages and profits measured before tax, which are the base for income and payroll taxes."
+  },
+  {
+   "a": "60",
+   "b": "42",
+   "low": 0.0,
+   "central": 0.03,
+   "high": 0.08,
+   "reason": "A value-added tax lowers wages and profits measured before tax, which are the base for income and payroll taxes."
+  },
+  {
+   "a": "60",
+   "b": "43",
+   "low": 0.0,
+   "central": 0.03,
+   "high": 0.08,
+   "reason": "A value-added tax lowers wages and profits measured before tax, which are the base for income and payroll taxes."
+  },
+  {
+   "a": "60",
+   "b": "44",
+   "low": 0.0,
+   "central": 0.03,
+   "high": 0.08,
+   "reason": "A value-added tax lowers wages and profits measured before tax, which are the base for income and payroll taxes."
+  },
+  {
+   "a": "60",
+   "b": "45",
+   "low": 0.0,
+   "central": 0.03,
+   "high": 0.08,
+   "reason": "A value-added tax lowers wages and profits measured before tax, which are the base for income and payroll taxes."
+  },
+  {
+   "a": "60",
+   "b": "46",
+   "low": 0.0,
+   "central": 0.03,
+   "high": 0.08,
+   "reason": "A value-added tax lowers wages and profits measured before tax, which are the base for income and payroll taxes."
+  },
+  {
+   "a": "60",
+   "b": "47",
+   "low": 0.0,
+   "central": 0.03,
+   "high": 0.08,
+   "reason": "A value-added tax lowers wages and profits measured before tax, which are the base for income and payroll taxes."
+  },
+  {
+   "a": "60",
+   "b": "56",
+   "low": 0.0,
+   "central": 0.03,
+   "high": 0.08,
+   "reason": "A value-added tax lowers wages and profits measured before tax, which are the base for income and payroll taxes."
+  },
+  {
+   "a": "60",
+   "b": "48",
+   "low": 0.0,
+   "central": 0.03,
+   "high": 0.08,
+   "reason": "A value-added tax lowers wages and profits measured before tax, which are the base for income and payroll taxes."
+  },
+  {
+   "a": "60",
+   "b": "49",
+   "low": 0.0,
+   "central": 0.03,
+   "high": 0.08,
+   "reason": "A value-added tax lowers wages and profits measured before tax, which are the base for income and payroll taxes."
+  },
+  {
+   "a": "60",
+   "b": "50",
+   "low": 0.0,
+   "central": 0.03,
+   "high": 0.08,
+   "reason": "A value-added tax lowers wages and profits measured before tax, which are the base for income and payroll taxes."
+  },
+  {
+   "a": "60",
+   "b": "57",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "All tax spending on some of the same goods, so buyers cut back once for both."
+  },
+  {
+   "a": "60",
+   "b": "58",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "All tax spending on some of the same goods, so buyers cut back once for both."
+  },
+  {
+   "a": "60",
+   "b": "59",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "All tax spending on some of the same goods, so buyers cut back once for both."
+  },
+  {
+   "a": "60",
+   "b": "61",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "All tax spending on some of the same goods, so buyers cut back once for both."
+  },
+  {
+   "a": "60",
+   "b": "63",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "All tax spending on some of the same goods, so buyers cut back once for both."
+  },
+  {
+   "a": "59",
+   "b": "61",
+   "low": 0.0,
+   "central": 0.1,
+   "high": 0.25,
+   "reason": "Both raise fuel prices. Fuel not bought because of one is not taxed by the other."
+  },
+  {
+   "a": "61",
+   "b": "37",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Taxes on goods lower real wages and profits, the base for income and payroll taxes."
+  },
+  {
+   "a": "61",
+   "b": "38",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Taxes on goods lower real wages and profits, the base for income and payroll taxes."
+  },
+  {
+   "a": "61",
+   "b": "48",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Taxes on goods lower real wages and profits, the base for income and payroll taxes."
+  },
+  {
+   "a": "61",
+   "b": "49",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Taxes on goods lower real wages and profits, the base for income and payroll taxes."
+  },
+  {
+   "a": "63",
+   "b": "37",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Taxes on goods lower real wages and profits, the base for income and payroll taxes."
+  },
+  {
+   "a": "63",
+   "b": "38",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Taxes on goods lower real wages and profits, the base for income and payroll taxes."
+  },
+  {
+   "a": "63",
+   "b": "48",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Taxes on goods lower real wages and profits, the base for income and payroll taxes."
+  },
+  {
+   "a": "63",
+   "b": "49",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Taxes on goods lower real wages and profits, the base for income and payroll taxes."
+  },
+  {
+   "a": "57",
+   "b": "58",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Some of the same buyers, and both estimates count health savings."
+  },
+  {
+   "a": "51",
+   "b": "52",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "Both raise tax on the same companies, which could shift income in response."
+  },
+  {
+   "a": "51",
+   "b": "54",
+   "low": 0.0,
+   "central": 0.015,
+   "high": 0.03,
+   "reason": "Both raise taxable corporate income or its rate."
+  },
+  {
+   "a": "53",
+   "b": "55",
+   "low": 0.1,
+   "central": 0.3,
+   "high": 0.55,
+   "reason": "Many low-income housing projects need private activity bonds to get credits. CBO says its estimate leaves this out."
+  },
+  {
+   "a": "62",
+   "b": "45",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "A trading tax lowers asset prices and trading, which lowers taxable gains."
+  },
+  {
+   "a": "62",
+   "b": "47",
+   "low": 0.0,
+   "central": 0.05,
+   "high": 0.15,
+   "reason": "A trading tax lowers asset prices and trading, which lowers taxable gains."
+  }
+ ],
+ "pairs": [
+  ["35a", "4a", 0.0, 0.05, 0.15],
+  ["35b", "4a", 0.0, 0.05, 0.15],
+  ["35a", "4b", 0.0, 0.05, 0.15],
+  ["35b", "4b", 0.0, 0.05, 0.15],
+  ["22", "6a", 0.0, 0.05, 0.15],
+  ["22", "6b", 0.0, 0.05, 0.15],
+  ["22", "6c", 0.0, 0.05, 0.15],
+  ["7a", "7b", 0.0, 0.05, 0.15],
+  ["7a", "7c", 0.0, 0.05, 0.15],
+  ["7b", "7c", 0.1, 0.3, 0.55],
+  ["7d", "7b", 0.0, 0.05, 0.15],
+  ["7d", "7c", 0.0, 0.05, 0.15],
+  ["8a", "14", 0.0, 0.015, 0.03],
+  ["15a", "8a", 0.0, 0.05, 0.15],
+  ["15b", "8a", 0.0, 0.05, 0.15],
+  ["8b", "14", 0.0, 0.015, 0.03],
+  ["15a", "8b", 0.0, 0.05, 0.15],
+  ["15b", "8b", 0.0, 0.05, 0.15],
+  ["8c", "14", 0.0, 0.015, 0.03],
+  ["15a", "8c", 0.0, 0.05, 0.15],
+  ["15b", "8c", 0.0, 0.05, 0.15],
+  ["15a", "9a", 0.0, 0.05, 0.15],
+  ["15b", "9a", 0.0, 0.05, 0.15],
+  ["15a", "9b", 0.0, 0.05, 0.15],
+  ["15b", "9b", 0.0, 0.05, 0.15],
+  ["10", "11", 0.05, 0.1, 0.15],
+  ["10", "12a", 0.05, 0.1, 0.15],
+  ["10", "12b", 0.05, 0.1, 0.15],
+  ["10", "14", 0.05, 0.1, 0.15],
+  ["10", "15a", 0.05, 0.1, 0.15],
+  ["10", "15b", 0.05, 0.1, 0.15],
+  ["11", "12a", 0.0, 0.05, 0.15],
+  ["11", "12b", 0.0, 0.05, 0.15],
+  ["11", "13a", 0.0, 0.05, 0.15],
+  ["11", "13b", 0.0, 0.05, 0.15],
+  ["14", "11", 0.0, 0.05, 0.15],
+  ["12a", "13a", 0.1, 0.3, 0.55],
+  ["12a", "13b", 0.1, 0.3, 0.55],
+  ["14", "12a", 0.0, 0.05, 0.15],
+  ["12b", "13a", 0.1, 0.3, 0.55],
+  ["12b", "13b", 0.1, 0.3, 0.55],
+  ["14", "12b", 0.0, 0.05, 0.15],
+  ["15a", "14", 0.0, 0.05, 0.15],
+  ["15b", "14", 0.0, 0.05, 0.15],
+  ["17a", "19", 0.05, 0.1, 0.25],
+  ["20", "17a", 0.0, 0.05, 0.15],
+  ["22", "17a", 0.0, 0.05, 0.15],
+  ["17b", "19", 0.05, 0.1, 0.25],
+  ["20", "17b", 0.0, 0.05, 0.15],
+  ["22", "17b", 0.0, 0.05, 0.15],
+  ["17c", "19", 0.05, 0.1, 0.25],
+  ["20", "17c", 0.0, 0.05, 0.15],
+  ["22", "17c", 0.0, 0.05, 0.15],
+  ["18a", "19", 0.1, 0.3, 0.55],
+  ["20", "18a", 0.0, 0.05, 0.15],
+  ["22", "18a", 0.0, 0.05, 0.15],
+  ["18b", "19", 0.1, 0.3, 0.55],
+  ["20", "18b", 0.0, 0.05, 0.15],
+  ["22", "18b", 0.0, 0.05, 0.15],
+  ["20", "19", 0.0, 0.05, 0.15],
+  ["22", "19", 0.0, 0.05, 0.15],
+  ["20", "22", 0.0, 0.05, 0.15],
+  ["22", "21", 0.0, 0.05, 0.15],
+  ["23", "35a", 0.0, 0.05, 0.15],
+  ["23", "35b", 0.0, 0.05, 0.15],
+  ["24", "25", 0.0, 0.05, 0.15],
+  ["24", "31", 0.0, 0.05, 0.15],
+  ["25", "31", 0.0, 0.05, 0.15],
+  ["25", "35a", 0.0, 0.05, 0.15],
+  ["25", "35b", 0.0, 0.05, 0.15],
+  ["34", "42a", 0.0, 0.05, 0.15],
+  ["34", "42b", 0.0, 0.05, 0.15],
+  ["35a", "64", 0.0, 0.05, 0.15],
+  ["35b", "64", 0.0, 0.05, 0.15],
+  ["37a", "38a", 0.0, 0.05, 0.15],
+  ["37a", "38b", 0.0, 0.05, 0.15],
+  ["37a", "38c", 0.0, 0.05, 0.15],
+  ["37a", "39a", 0.0, 0.015, 0.03],
+  ["37a", "39b", 0.0, 0.015, 0.03],
+  ["37a", "40a", 0.0, 0.015, 0.03],
+  ["37a", "40b", 0.0, 0.015, 0.03],
+  ["37a", "40c", 0.0, 0.015, 0.03],
+  ["37a", "40d", 0.0, 0.015, 0.03],
+  ["37a", "41a", 0.0, 0.015, 0.03],
+  ["37a", "41b", 0.0, 0.015, 0.03],
+  ["37a", "41c", 0.0, 0.015, 0.03],
+  ["37a", "42a", 0.0, 0.015, 0.03],
+  ["37a", "42b", 0.0, 0.015, 0.03],
+  ["37a", "43", 0.0, 0.015, 0.03],
+  ["37a", "44", 0.0, 0.015, 0.03],
+  ["37a", "45", 0.0, 0.015, 0.03],
+  ["37a", "46", 0.0, 0.015, 0.03],
+  ["37a", "47a", 0.0, 0.015, 0.03],
+  ["37a", "47b", 0.0, 0.015, 0.03],
+  ["37a", "48a", 0.0, 0.015, 0.03],
+  ["37a", "48b", 0.0, 0.015, 0.03],
+  ["37a", "49a", 0.0, 0.015, 0.03],
+  ["37a", "49b", 0.0, 0.015, 0.03],
+  ["37a", "50", 0.0, 0.015, 0.03],
+  ["37a", "56", 0.0, 0.015, 0.03],
+  ["60a", "37a", 0.0, 0.03, 0.08],
+  ["60b", "37a", 0.0, 0.03, 0.08],
+  ["61a", "37a", 0.0, 0.015, 0.03],
+  ["61b", "37a", 0.0, 0.015, 0.03],
+  ["61c", "37a", 0.0, 0.015, 0.03],
+  ["61d", "37a", 0.0, 0.015, 0.03],
+  ["63", "37a", 0.0, 0.015, 0.03],
+  ["37b", "38a", 0.0, 0.05, 0.15],
+  ["37b", "38b", 0.0, 0.05, 0.15],
+  ["37b", "38c", 0.0, 0.05, 0.15],
+  ["37b", "39a", 0.0, 0.015, 0.03],
+  ["37b", "39b", 0.0, 0.015, 0.03],
+  ["37b", "40a", 0.0, 0.015, 0.03],
+  ["37b", "40b", 0.0, 0.015, 0.03],
+  ["37b", "40c", 0.0, 0.015, 0.03],
+  ["37b", "40d", 0.0, 0.015, 0.03],
+  ["37b", "41a", 0.0, 0.015, 0.03],
+  ["37b", "41b", 0.0, 0.015, 0.03],
+  ["37b", "41c", 0.0, 0.015, 0.03],
+  ["37b", "42a", 0.0, 0.015, 0.03],
+  ["37b", "42b", 0.0, 0.015, 0.03],
+  ["37b", "43", 0.0, 0.015, 0.03],
+  ["37b", "44", 0.0, 0.015, 0.03],
+  ["37b", "45", 0.0, 0.015, 0.03],
+  ["37b", "46", 0.0, 0.015, 0.03],
+  ["37b", "47a", 0.0, 0.015, 0.03],
+  ["37b", "47b", 0.0, 0.015, 0.03],
+  ["37b", "48a", 0.0, 0.015, 0.03],
+  ["37b", "48b", 0.0, 0.015, 0.03],
+  ["37b", "49a", 0.0, 0.015, 0.03],
+  ["37b", "49b", 0.0, 0.015, 0.03],
+  ["37b", "50", 0.0, 0.015, 0.03],
+  ["37b", "56", 0.0, 0.015, 0.03],
+  ["60a", "37b", 0.0, 0.03, 0.08],
+  ["60b", "37b", 0.0, 0.03, 0.08],
+  ["61a", "37b", 0.0, 0.015, 0.03],
+  ["61b", "37b", 0.0, 0.015, 0.03],
+  ["61c", "37b", 0.0, 0.015, 0.03],
+  ["61d", "37b", 0.0, 0.015, 0.03],
+  ["63", "37b", 0.0, 0.015, 0.03],
+  ["37c", "38a", 0.0, 0.05, 0.15],
+  ["37c", "38b", 0.0, 0.05, 0.15],
+  ["37c", "38c", 0.0, 0.05, 0.15],
+  ["37c", "39a", 0.0, 0.015, 0.03],
+  ["37c", "39b", 0.0, 0.015, 0.03],
+  ["37c", "40a", 0.0, 0.015, 0.03],
+  ["37c", "40b", 0.0, 0.015, 0.03],
+  ["37c", "40c", 0.0, 0.015, 0.03],
+  ["37c", "40d", 0.0, 0.015, 0.03],
+  ["37c", "41a", 0.0, 0.015, 0.03],
+  ["37c", "41b", 0.0, 0.015, 0.03],
+  ["37c", "41c", 0.0, 0.015, 0.03],
+  ["37c", "42a", 0.0, 0.015, 0.03],
+  ["37c", "42b", 0.0, 0.015, 0.03],
+  ["37c", "43", 0.0, 0.015, 0.03],
+  ["37c", "44", 0.0, 0.015, 0.03],
+  ["37c", "45", 0.0, 0.015, 0.03],
+  ["37c", "46", 0.0, 0.015, 0.03],
+  ["37c", "47a", 0.0, 0.015, 0.03],
+  ["37c", "47b", 0.0, 0.015, 0.03],
+  ["37c", "48a", 0.0, 0.015, 0.03],
+  ["37c", "48b", 0.0, 0.015, 0.03],
+  ["37c", "49a", 0.0, 0.015, 0.03],
+  ["37c", "49b", 0.0, 0.015, 0.03],
+  ["37c", "50", 0.0, 0.015, 0.03],
+  ["37c", "56", 0.0, 0.015, 0.03],
+  ["60a", "37c", 0.0, 0.03, 0.08],
+  ["60b", "37c", 0.0, 0.03, 0.08],
+  ["61a", "37c", 0.0, 0.015, 0.03],
+  ["61b", "37c", 0.0, 0.015, 0.03],
+  ["61c", "37c", 0.0, 0.015, 0.03],
+  ["61d", "37c", 0.0, 0.015, 0.03],
+  ["63", "37c", 0.0, 0.015, 0.03],
+  ["38a", "39a", 0.0, 0.015, 0.03],
+  ["38a", "39b", 0.0, 0.015, 0.03],
+  ["38a", "40a", 0.0, 0.015, 0.03],
+  ["38a", "40b", 0.0, 0.015, 0.03],
+  ["38a", "40c", 0.0, 0.015, 0.03],
+  ["38a", "40d", 0.0, 0.015, 0.03],
+  ["38a", "41a", 0.0, 0.015, 0.03],
+  ["38a", "41b", 0.0, 0.015, 0.03],
+  ["38a", "41c", 0.0, 0.015, 0.03],
+  ["38a", "42a", 0.0, 0.015, 0.03],
+  ["38a", "42b", 0.0, 0.015, 0.03],
+  ["38a", "43", 0.0, 0.015, 0.03],
+  ["38a", "44", 0.0, 0.015, 0.03],
+  ["38a", "45", 0.0, 0.015, 0.03],
+  ["38a", "46", 0.0, 0.015, 0.03],
+  ["38a", "47a", 0.0, 0.015, 0.03],
+  ["38a", "47b", 0.0, 0.015, 0.03],
+  ["38a", "48a", 0.0, 0.015, 0.03],
+  ["38a", "48b", 0.0, 0.015, 0.03],
+  ["38a", "49a", 0.0, 0.015, 0.03],
+  ["38a", "49b", 0.0, 0.015, 0.03],
+  ["38a", "50", 0.0, 0.015, 0.03],
+  ["38a", "56", 0.0, 0.015, 0.03],
+  ["60a", "38a", 0.0, 0.03, 0.08],
+  ["60b", "38a", 0.0, 0.03, 0.08],
+  ["61a", "38a", 0.0, 0.015, 0.03],
+  ["61b", "38a", 0.0, 0.015, 0.03],
+  ["61c", "38a", 0.0, 0.015, 0.03],
+  ["61d", "38a", 0.0, 0.015, 0.03],
+  ["63", "38a", 0.0, 0.015, 0.03],
+  ["38b", "39a", 0.0, 0.015, 0.03],
+  ["38b", "39b", 0.0, 0.015, 0.03],
+  ["38b", "40a", 0.0, 0.015, 0.03],
+  ["38b", "40b", 0.0, 0.015, 0.03],
+  ["38b", "40c", 0.0, 0.015, 0.03],
+  ["38b", "40d", 0.0, 0.015, 0.03],
+  ["38b", "41a", 0.0, 0.015, 0.03],
+  ["38b", "41b", 0.0, 0.015, 0.03],
+  ["38b", "41c", 0.0, 0.015, 0.03],
+  ["38b", "42a", 0.0, 0.015, 0.03],
+  ["38b", "42b", 0.0, 0.015, 0.03],
+  ["38b", "43", 0.0, 0.015, 0.03],
+  ["38b", "44", 0.0, 0.015, 0.03],
+  ["38b", "45", 0.0, 0.015, 0.03],
+  ["38b", "46", 0.0, 0.015, 0.03],
+  ["38b", "47a", 0.0, 0.015, 0.03],
+  ["38b", "47b", 0.0, 0.015, 0.03],
+  ["38b", "48a", 0.0, 0.015, 0.03],
+  ["38b", "48b", 0.0, 0.015, 0.03],
+  ["38b", "49a", 0.0, 0.015, 0.03],
+  ["38b", "49b", 0.0, 0.015, 0.03],
+  ["38b", "50", 0.0, 0.015, 0.03],
+  ["38b", "56", 0.0, 0.015, 0.03],
+  ["60a", "38b", 0.0, 0.03, 0.08],
+  ["60b", "38b", 0.0, 0.03, 0.08],
+  ["61a", "38b", 0.0, 0.015, 0.03],
+  ["61b", "38b", 0.0, 0.015, 0.03],
+  ["61c", "38b", 0.0, 0.015, 0.03],
+  ["61d", "38b", 0.0, 0.015, 0.03],
+  ["63", "38b", 0.0, 0.015, 0.03],
+  ["38c", "39a", 0.0, 0.015, 0.03],
+  ["38c", "39b", 0.0, 0.015, 0.03],
+  ["38c", "40a", 0.0, 0.015, 0.03],
+  ["38c", "40b", 0.0, 0.015, 0.03],
+  ["38c", "40c", 0.0, 0.015, 0.03],
+  ["38c", "40d", 0.0, 0.015, 0.03],
+  ["38c", "41a", 0.0, 0.015, 0.03],
+  ["38c", "41b", 0.0, 0.015, 0.03],
+  ["38c", "41c", 0.0, 0.015, 0.03],
+  ["38c", "42a", 0.0, 0.015, 0.03],
+  ["38c", "42b", 0.0, 0.015, 0.03],
+  ["38c", "43", 0.0, 0.015, 0.03],
+  ["38c", "44", 0.0, 0.015, 0.03],
+  ["38c", "45", 0.0, 0.015, 0.03],
+  ["38c", "46", 0.0, 0.015, 0.03],
+  ["38c", "47a", 0.0, 0.015, 0.03],
+  ["38c", "47b", 0.0, 0.015, 0.03],
+  ["38c", "48a", 0.0, 0.015, 0.03],
+  ["38c", "48b", 0.0, 0.015, 0.03],
+  ["38c", "49a", 0.0, 0.015, 0.03],
+  ["38c", "49b", 0.0, 0.015, 0.03],
+  ["38c", "50", 0.0, 0.015, 0.03],
+  ["38c", "56", 0.0, 0.015, 0.03],
+  ["60a", "38c", 0.0, 0.03, 0.08],
+  ["60b", "38c", 0.0, 0.03, 0.08],
+  ["61a", "38c", 0.0, 0.015, 0.03],
+  ["61b", "38c", 0.0, 0.015, 0.03],
+  ["61c", "38c", 0.0, 0.015, 0.03],
+  ["61d", "38c", 0.0, 0.015, 0.03],
+  ["63", "38c", 0.0, 0.015, 0.03],
+  ["39a", "40a", 0.0, 0.015, 0.03],
+  ["39a", "40b", 0.0, 0.015, 0.03],
+  ["39a", "40c", 0.0, 0.015, 0.03],
+  ["39a", "40d", 0.0, 0.015, 0.03],
+  ["39a", "41a", 0.0, 0.015, 0.03],
+  ["39a", "41b", 0.0, 0.015, 0.03],
+  ["39a", "41c", 0.0, 0.015, 0.03],
+  ["39a", "42a", 0.0, 0.015, 0.03],
+  ["39a", "42b", 0.0, 0.015, 0.03],
+  ["39a", "43", 0.0, 0.015, 0.03],
+  ["39a", "44", 0.0, 0.015, 0.03],
+  ["39a", "45", 0.0, 0.015, 0.03],
+  ["39a", "46", 0.0, 0.015, 0.03],
+  ["39a", "47a", 0.0, 0.015, 0.03],
+  ["39a", "47b", 0.0, 0.015, 0.03],
+  ["39a", "48a", 0.0, 0.015, 0.03],
+  ["39a", "48b", 0.0, 0.015, 0.03],
+  ["39a", "49a", 0.0, 0.015, 0.03],
+  ["39a", "49b", 0.0, 0.015, 0.03],
+  ["39a", "50", 0.0, 0.015, 0.03],
+  ["39a", "56", 0.0, 0.015, 0.03],
+  ["60a", "39a", 0.0, 0.03, 0.08],
+  ["60b", "39a", 0.0, 0.03, 0.08],
+  ["39b", "40a", 0.0, 0.015, 0.03],
+  ["39b", "40b", 0.0, 0.015, 0.03],
+  ["39b", "40c", 0.0, 0.015, 0.03],
+  ["39b", "40d", 0.0, 0.015, 0.03],
+  ["39b", "41a", 0.0, 0.015, 0.03],
+  ["39b", "41b", 0.0, 0.015, 0.03],
+  ["39b", "41c", 0.0, 0.015, 0.03],
+  ["39b", "42a", 0.0, 0.015, 0.03],
+  ["39b", "42b", 0.0, 0.015, 0.03],
+  ["39b", "43", 0.0, 0.015, 0.03],
+  ["39b", "44", 0.0, 0.015, 0.03],
+  ["39b", "45", 0.0, 0.015, 0.03],
+  ["39b", "46", 0.0, 0.015, 0.03],
+  ["39b", "47a", 0.0, 0.015, 0.03],
+  ["39b", "47b", 0.0, 0.015, 0.03],
+  ["39b", "48a", 0.0, 0.015, 0.03],
+  ["39b", "48b", 0.0, 0.015, 0.03],
+  ["39b", "49a", 0.0, 0.015, 0.03],
+  ["39b", "49b", 0.0, 0.015, 0.03],
+  ["39b", "50", 0.0, 0.015, 0.03],
+  ["39b", "56", 0.0, 0.015, 0.03],
+  ["60a", "39b", 0.0, 0.03, 0.08],
+  ["60b", "39b", 0.0, 0.03, 0.08],
+  ["40a", "41a", 0.0, 0.015, 0.03],
+  ["40a", "41b", 0.0, 0.015, 0.03],
+  ["40a", "41c", 0.0, 0.015, 0.03],
+  ["40a", "42a", 0.0, 0.015, 0.03],
+  ["40a", "42b", 0.0, 0.015, 0.03],
+  ["40a", "43", 0.0, 0.015, 0.03],
+  ["40a", "44", 0.0, 0.015, 0.03],
+  ["40a", "45", 0.0, 0.015, 0.03],
+  ["40a", "46", 0.0, 0.015, 0.03],
+  ["40a", "47a", 0.0, 0.015, 0.03],
+  ["40a", "47b", 0.0, 0.015, 0.03],
+  ["40a", "48a", 0.0, 0.015, 0.03],
+  ["40a", "48b", 0.0, 0.015, 0.03],
+  ["40a", "49a", 0.0, 0.015, 0.03],
+  ["40a", "49b", 0.0, 0.015, 0.03],
+  ["40a", "50", 0.0, 0.015, 0.03],
+  ["40a", "56", 0.0, 0.015, 0.03],
+  ["60a", "40a", 0.0, 0.03, 0.08],
+  ["60b", "40a", 0.0, 0.03, 0.08],
+  ["40b", "41a", 0.0, 0.015, 0.03],
+  ["40b", "41b", 0.0, 0.015, 0.03],
+  ["40b", "41c", 0.0, 0.015, 0.03],
+  ["40b", "42a", 0.0, 0.015, 0.03],
+  ["40b", "42b", 0.0, 0.015, 0.03],
+  ["40b", "43", 0.0, 0.015, 0.03],
+  ["40b", "44", 0.0, 0.015, 0.03],
+  ["40b", "45", 0.0, 0.015, 0.03],
+  ["40b", "46", 0.0, 0.015, 0.03],
+  ["40b", "47a", 0.0, 0.015, 0.03],
+  ["40b", "47b", 0.0, 0.015, 0.03],
+  ["40b", "48a", 0.0, 0.015, 0.03],
+  ["40b", "48b", 0.0, 0.015, 0.03],
+  ["40b", "49a", 0.0, 0.015, 0.03],
+  ["40b", "49b", 0.0, 0.015, 0.03],
+  ["40b", "50", 0.0, 0.015, 0.03],
+  ["40b", "56", 0.0, 0.015, 0.03],
+  ["60a", "40b", 0.0, 0.03, 0.08],
+  ["60b", "40b", 0.0, 0.03, 0.08],
+  ["40c", "41a", 0.0, 0.015, 0.03],
+  ["40c", "41b", 0.0, 0.015, 0.03],
+  ["40c", "41c", 0.0, 0.015, 0.03],
+  ["40c", "42a", 0.0, 0.015, 0.03],
+  ["40c", "42b", 0.0, 0.015, 0.03],
+  ["40c", "43", 0.0, 0.015, 0.03],
+  ["40c", "44", 0.0, 0.015, 0.03],
+  ["40c", "45", 0.0, 0.015, 0.03],
+  ["40c", "46", 0.0, 0.015, 0.03],
+  ["40c", "47a", 0.0, 0.015, 0.03],
+  ["40c", "47b", 0.0, 0.015, 0.03],
+  ["40c", "48a", 0.0, 0.015, 0.03],
+  ["40c", "48b", 0.0, 0.015, 0.03],
+  ["40c", "49a", 0.0, 0.015, 0.03],
+  ["40c", "49b", 0.0, 0.015, 0.03],
+  ["40c", "50", 0.0, 0.015, 0.03],
+  ["40c", "56", 0.0, 0.015, 0.03],
+  ["60a", "40c", 0.0, 0.03, 0.08],
+  ["60b", "40c", 0.0, 0.03, 0.08],
+  ["40d", "41a", 0.0, 0.015, 0.03],
+  ["40d", "41b", 0.0, 0.015, 0.03],
+  ["40d", "41c", 0.0, 0.015, 0.03],
+  ["40d", "42a", 0.0, 0.015, 0.03],
+  ["40d", "42b", 0.0, 0.015, 0.03],
+  ["40d", "43", 0.0, 0.015, 0.03],
+  ["40d", "44", 0.0, 0.015, 0.03],
+  ["40d", "45", 0.0, 0.015, 0.03],
+  ["40d", "46", 0.0, 0.015, 0.03],
+  ["40d", "47a", 0.0, 0.015, 0.03],
+  ["40d", "47b", 0.0, 0.015, 0.03],
+  ["40d", "48a", 0.0, 0.015, 0.03],
+  ["40d", "48b", 0.0, 0.015, 0.03],
+  ["40d", "49a", 0.0, 0.015, 0.03],
+  ["40d", "49b", 0.0, 0.015, 0.03],
+  ["40d", "50", 0.0, 0.015, 0.03],
+  ["40d", "56", 0.0, 0.015, 0.03],
+  ["60a", "40d", 0.0, 0.03, 0.08],
+  ["60b", "40d", 0.0, 0.03, 0.08],
+  ["41a", "42a", 0.0, 0.015, 0.03],
+  ["41a", "42b", 0.0, 0.015, 0.03],
+  ["41a", "43", 0.0, 0.015, 0.03],
+  ["41a", "44", 0.0, 0.015, 0.03],
+  ["41a", "45", 0.0, 0.015, 0.03],
+  ["41a", "46", 0.0, 0.015, 0.03],
+  ["41a", "47a", 0.0, 0.015, 0.03],
+  ["41a", "47b", 0.0, 0.015, 0.03],
+  ["41a", "48a", 0.0, 0.05, 0.15],
+  ["41a", "48b", 0.0, 0.05, 0.15],
+  ["41a", "49a", 0.0, 0.015, 0.03],
+  ["41a", "49b", 0.0, 0.015, 0.03],
+  ["41a", "50", 0.0, 0.015, 0.03],
+  ["41a", "56", 0.0, 0.015, 0.03],
+  ["60a", "41a", 0.0, 0.03, 0.08],
+  ["60b", "41a", 0.0, 0.03, 0.08],
+  ["41b", "42a", 0.0, 0.015, 0.03],
+  ["41b", "42b", 0.0, 0.015, 0.03],
+  ["41b", "43", 0.0, 0.015, 0.03],
+  ["41b", "44", 0.0, 0.015, 0.03],
+  ["41b", "45", 0.0, 0.015, 0.03],
+  ["41b", "46", 0.0, 0.015, 0.03],
+  ["41b", "47a", 0.0, 0.015, 0.03],
+  ["41b", "47b", 0.0, 0.015, 0.03],
+  ["41b", "48a", 0.0, 0.05, 0.15],
+  ["41b", "48b", 0.0, 0.05, 0.15],
+  ["41b", "49a", 0.0, 0.015, 0.03],
+  ["41b", "49b", 0.0, 0.015, 0.03],
+  ["41b", "50", 0.0, 0.015, 0.03],
+  ["41b", "56", 0.0, 0.015, 0.03],
+  ["60a", "41b", 0.0, 0.03, 0.08],
+  ["60b", "41b", 0.0, 0.03, 0.08],
+  ["41c", "42a", 0.0, 0.015, 0.03],
+  ["41c", "42b", 0.0, 0.015, 0.03],
+  ["41c", "43", 0.0, 0.015, 0.03],
+  ["41c", "44", 0.0, 0.015, 0.03],
+  ["41c", "45", 0.0, 0.015, 0.03],
+  ["41c", "46", 0.0, 0.015, 0.03],
+  ["41c", "47a", 0.0, 0.015, 0.03],
+  ["41c", "47b", 0.0, 0.015, 0.03],
+  ["41c", "48a", 0.0, 0.05, 0.15],
+  ["41c", "48b", 0.0, 0.05, 0.15],
+  ["41c", "49a", 0.0, 0.015, 0.03],
+  ["41c", "49b", 0.0, 0.015, 0.03],
+  ["41c", "50", 0.0, 0.015, 0.03],
+  ["41c", "56", 0.0, 0.015, 0.03],
+  ["60a", "41c", 0.0, 0.03, 0.08],
+  ["60b", "41c", 0.0, 0.03, 0.08],
+  ["42a", "43", 0.0, 0.015, 0.03],
+  ["42a", "44", 0.0, 0.015, 0.03],
+  ["42a", "45", 0.0, 0.015, 0.03],
+  ["42a", "46", 0.0, 0.015, 0.03],
+  ["42a", "47a", 0.0, 0.015, 0.03],
+  ["42a", "47b", 0.0, 0.015, 0.03],
+  ["42a", "48a", 0.0, 0.015, 0.03],
+  ["42a", "48b", 0.0, 0.015, 0.03],
+  ["42a", "49a", 0.0, 0.015, 0.03],
+  ["42a", "49b", 0.0, 0.015, 0.03],
+  ["42a", "50", 0.0, 0.015, 0.03],
+  ["42a", "56", 0.0, 0.015, 0.03],
+  ["60a", "42a", 0.0, 0.03, 0.08],
+  ["60b", "42a", 0.0, 0.03, 0.08],
+  ["42b", "43", 0.0, 0.015, 0.03],
+  ["42b", "44", 0.0, 0.015, 0.03],
+  ["42b", "45", 0.0, 0.015, 0.03],
+  ["42b", "46", 0.0, 0.015, 0.03],
+  ["42b", "47a", 0.0, 0.015, 0.03],
+  ["42b", "47b", 0.0, 0.015, 0.03],
+  ["42b", "48a", 0.0, 0.015, 0.03],
+  ["42b", "48b", 0.0, 0.015, 0.03],
+  ["42b", "49a", 0.0, 0.015, 0.03],
+  ["42b", "49b", 0.0, 0.015, 0.03],
+  ["42b", "50", 0.0, 0.015, 0.03],
+  ["42b", "56", 0.0, 0.015, 0.03],
+  ["60a", "42b", 0.0, 0.03, 0.08],
+  ["60b", "42b", 0.0, 0.03, 0.08],
+  ["43", "44", 0.0, 0.05, 0.15],
+  ["43", "45", 0.0, 0.015, 0.03],
+  ["43", "46", 0.0, 0.015, 0.03],
+  ["43", "47a", 0.0, 0.015, 0.03],
+  ["43", "47b", 0.0, 0.015, 0.03],
+  ["43", "48a", 0.0, 0.015, 0.03],
+  ["43", "48b", 0.0, 0.015, 0.03],
+  ["43", "49a", 0.0, 0.015, 0.03],
+  ["43", "49b", 0.0, 0.015, 0.03],
+  ["43", "50", 0.0, 0.015, 0.03],
+  ["43", "56", 0.0, 0.015, 0.03],
+  ["60a", "43", 0.0, 0.03, 0.08],
+  ["60b", "43", 0.0, 0.03, 0.08],
+  ["44", "45", 0.0, 0.015, 0.03],
+  ["44", "46", 0.0, 0.015, 0.03],
+  ["44", "47a", 0.0, 0.015, 0.03],
+  ["44", "47b", 0.0, 0.015, 0.03],
+  ["44", "48a", 0.0, 0.015, 0.03],
+  ["44", "48b", 0.0, 0.015, 0.03],
+  ["44", "49a", 0.0, 0.015, 0.03],
+  ["44", "49b", 0.0, 0.015, 0.03],
+  ["44", "50", 0.0, 0.015, 0.03],
+  ["44", "56", 0.0, 0.015, 0.03],
+  ["60a", "44", 0.0, 0.03, 0.08],
+  ["60b", "44", 0.0, 0.03, 0.08],
+  ["45", "46", 0.0, 0.05, 0.15],
+  ["45", "47a", 0.0, 0.05, 0.15],
+  ["45", "47b", 0.0, 0.05, 0.15],
+  ["45", "48a", 0.0, 0.015, 0.03],
+  ["45", "48b", 0.0, 0.015, 0.03],
+  ["45", "49a", 0.0, 0.015, 0.03],
+  ["45", "49b", 0.0, 0.015, 0.03],
+  ["45", "50", 0.0, 0.015, 0.03],
+  ["45", "56", 0.0, 0.015, 0.03],
+  ["60a", "45", 0.0, 0.03, 0.08],
+  ["60b", "45", 0.0, 0.03, 0.08],
+  ["62", "45", 0.0, 0.05, 0.15],
+  ["46", "47a", 0.0, 0.015, 0.03],
+  ["46", "47b", 0.0, 0.015, 0.03],
+  ["46", "48a", 0.0, 0.015, 0.03],
+  ["46", "48b", 0.0, 0.015, 0.03],
+  ["46", "49a", 0.0, 0.015, 0.03],
+  ["46", "49b", 0.0, 0.015, 0.03],
+  ["46", "50", 0.0, 0.015, 0.03],
+  ["46", "56", 0.0, 0.05, 0.15],
+  ["60a", "46", 0.0, 0.03, 0.08],
+  ["60b", "46", 0.0, 0.03, 0.08],
+  ["47a", "48a", 0.0, 0.015, 0.03],
+  ["47a", "48b", 0.0, 0.015, 0.03],
+  ["47a", "49a", 0.0, 0.015, 0.03],
+  ["47a", "49b", 0.0, 0.015, 0.03],
+  ["47a", "50", 0.0, 0.015, 0.03],
+  ["47a", "56", 0.0, 0.015, 0.03],
+  ["60a", "47a", 0.0, 0.03, 0.08],
+  ["60b", "47a", 0.0, 0.03, 0.08],
+  ["62", "47a", 0.0, 0.05, 0.15],
+  ["47b", "48a", 0.0, 0.015, 0.03],
+  ["47b", "48b", 0.0, 0.015, 0.03],
+  ["47b", "49a", 0.0, 0.015, 0.03],
+  ["47b", "49b", 0.0, 0.015, 0.03],
+  ["47b", "50", 0.0, 0.015, 0.03],
+  ["47b", "56", 0.0, 0.015, 0.03],
+  ["60a", "47b", 0.0, 0.03, 0.08],
+  ["60b", "47b", 0.0, 0.03, 0.08],
+  ["62", "47b", 0.0, 0.05, 0.15],
+  ["48a", "49a", 0.0, 0.05, 0.15],
+  ["48a", "49b", 0.0, 0.05, 0.15],
+  ["48a", "50", 0.0, 0.015, 0.03],
+  ["56", "48a", 0.0, 0.015, 0.03],
+  ["60a", "48a", 0.0, 0.03, 0.08],
+  ["60b", "48a", 0.0, 0.03, 0.08],
+  ["61a", "48a", 0.0, 0.015, 0.03],
+  ["61b", "48a", 0.0, 0.015, 0.03],
+  ["61c", "48a", 0.0, 0.015, 0.03],
+  ["61d", "48a", 0.0, 0.015, 0.03],
+  ["63", "48a", 0.0, 0.015, 0.03],
+  ["48b", "49a", 0.0, 0.05, 0.15],
+  ["48b", "49b", 0.0, 0.05, 0.15],
+  ["48b", "50", 0.0, 0.015, 0.03],
+  ["56", "48b", 0.0, 0.015, 0.03],
+  ["60a", "48b", 0.0, 0.03, 0.08],
+  ["60b", "48b", 0.0, 0.03, 0.08],
+  ["61a", "48b", 0.0, 0.015, 0.03],
+  ["61b", "48b", 0.0, 0.015, 0.03],
+  ["61c", "48b", 0.0, 0.015, 0.03],
+  ["61d", "48b", 0.0, 0.015, 0.03],
+  ["63", "48b", 0.0, 0.015, 0.03],
+  ["49a", "50", 0.0, 0.05, 0.15],
+  ["56", "49a", 0.0, 0.015, 0.03],
+  ["60a", "49a", 0.0, 0.03, 0.08],
+  ["60b", "49a", 0.0, 0.03, 0.08],
+  ["61a", "49a", 0.0, 0.015, 0.03],
+  ["61b", "49a", 0.0, 0.015, 0.03],
+  ["61c", "49a", 0.0, 0.015, 0.03],
+  ["61d", "49a", 0.0, 0.015, 0.03],
+  ["63", "49a", 0.0, 0.015, 0.03],
+  ["49b", "50", 0.0, 0.05, 0.15],
+  ["56", "49b", 0.0, 0.015, 0.03],
+  ["60a", "49b", 0.0, 0.03, 0.08],
+  ["60b", "49b", 0.0, 0.03, 0.08],
+  ["61a", "49b", 0.0, 0.015, 0.03],
+  ["61b", "49b", 0.0, 0.015, 0.03],
+  ["61c", "49b", 0.0, 0.015, 0.03],
+  ["61d", "49b", 0.0, 0.015, 0.03],
+  ["63", "49b", 0.0, 0.015, 0.03],
+  ["56", "50", 0.0, 0.015, 0.03],
+  ["60a", "50", 0.0, 0.03, 0.08],
+  ["60b", "50", 0.0, 0.03, 0.08],
+  ["51", "52", 0.0, 0.05, 0.15],
+  ["51", "54", 0.0, 0.015, 0.03],
+  ["53", "55", 0.1, 0.3, 0.55],
+  ["60a", "56", 0.0, 0.03, 0.08],
+  ["60b", "56", 0.0, 0.03, 0.08],
+  ["57a", "58a", 0.0, 0.015, 0.03],
+  ["57a", "58b", 0.0, 0.015, 0.03],
+  ["60a", "57a", 0.0, 0.05, 0.15],
+  ["60b", "57a", 0.0, 0.05, 0.15],
+  ["57b", "58a", 0.0, 0.015, 0.03],
+  ["57b", "58b", 0.0, 0.015, 0.03],
+  ["60a", "57b", 0.0, 0.05, 0.15],
+  ["60b", "57b", 0.0, 0.05, 0.15],
+  ["60a", "58a", 0.0, 0.05, 0.15],
+  ["60b", "58a", 0.0, 0.05, 0.15],
+  ["60a", "58b", 0.0, 0.05, 0.15],
+  ["60b", "58b", 0.0, 0.05, 0.15],
+  ["60a", "59a", 0.0, 0.05, 0.15],
+  ["60b", "59a", 0.0, 0.05, 0.15],
+  ["59a", "61a", 0.0, 0.1, 0.25],
+  ["59a", "61b", 0.0, 0.1, 0.25],
+  ["59a", "61c", 0.0, 0.1, 0.25],
+  ["59a", "61d", 0.0, 0.1, 0.25],
+  ["60a", "59b", 0.0, 0.05, 0.15],
+  ["60b", "59b", 0.0, 0.05, 0.15],
+  ["59b", "61a", 0.0, 0.1, 0.25],
+  ["59b", "61b", 0.0, 0.1, 0.25],
+  ["59b", "61c", 0.0, 0.1, 0.25],
+  ["59b", "61d", 0.0, 0.1, 0.25],
+  ["60a", "61a", 0.0, 0.05, 0.15],
+  ["60a", "61b", 0.0, 0.05, 0.15],
+  ["60a", "61c", 0.0, 0.05, 0.15],
+  ["60a", "61d", 0.0, 0.05, 0.15],
+  ["60a", "63", 0.0, 0.05, 0.15],
+  ["60b", "61a", 0.0, 0.05, 0.15],
+  ["60b", "61b", 0.0, 0.05, 0.15],
+  ["60b", "61c", 0.0, 0.05, 0.15],
+  ["60b", "61d", 0.0, 0.05, 0.15],
+  ["60b", "63", 0.0, 0.05, 0.15]
+ ]
+}

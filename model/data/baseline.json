@@ -1,0 +1,77 @@
+{
+ "unit": "billions of nominal dollars, federal fiscal years, unless a key says pct",
+ "sources": {
+  "cbo_10yr": "https://www.cbo.gov/system/files/2026-02/51118-2026-02-Budget-Projections.xlsx",
+  "cbo_long_term": "https://www.cbo.gov/system/files/2026-02/51119-2026-02-25-LTBO-Budget.xlsx",
+  "cbo_long_term_economics": "https://www.cbo.gov/system/files/2026-02/57054-2026-02-LTBO-econ.xlsx",
+  "treasury_fy2026": "https://fiscaldata.treasury.gov/static-data/published-reports/mts/MonthlyTreasuryStatement_202609.pdf",
+  "cbo_fy2026_accuracy": "https://www.cbo.gov/publication/62933",
+  "cbo_tariff_update": "https://www.cbo.gov/publication/62704",
+  "cbo_rate_scenarios": "https://www.cbo.gov/publication/62809",
+  "cbo_rules_of_thumb": "https://www.cbo.gov/publication/62257",
+  "cbo_december_economy": "https://www.cbo.gov/publication/62934",
+  "cbo_deficit_errors": "https://www.cbo.gov/publication/60664",
+  "cbo_forecast_errors": "https://www.cbo.gov/publication/61334",
+  "cbo_gdp_uncertainty": "https://www.cbo.gov/publication/62184",
+  "cbo_debt_and_rates": "https://www.cbo.gov/system/files/2025-03/61230-Federal_Borrowing.pdf"
+ },
+ "years": [2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035, 2036],
+ "debt_2025": 30172.4,
+ "cbo": {
+  "revenues": [5596, 5885, 6071, 6320, 6595, 6869, 7130, 7391, 7669, 7972, 8301],
+  "outlays": [7449, 7772, 8151, 8340, 8796, 9155, 9569, 10172, 10487, 10751, 11416],
+  "deficit": [1853, 1887, 2080, 2020, 2201, 2286, 2439, 2781, 2819, 2779, 3115],
+  "primary_deficit": [814, 779, 862, 695, 769, 737, 769, 996, 915, 760, 971],
+  "net_interest": [1039, 1108, 1218, 1324, 1432, 1548, 1670, 1784, 1904, 2019, 2144],
+  "other_financing": [70, 22, 9, -10, -24, -37, -45, -59, -69, -70, -66],
+  "debt": [32095.2, 34004.5, 36092.7, 38102.8, 40279.6, 42528.3, 44922.5, 47644.2, 50393.9, 53103.2, 56152.4],
+  "gdp": [31902.0, 33315.2, 34665.8, 36010.0, 37390.7, 38812.8, 40276.5, 41795.9, 43373.3, 45011.5, 46712.1],
+  "customs_duties": [418, 421, 424, 417, 412, 405, 389, 382, 382, 390, 402],
+  "ten_year_note_pct": [4.1, 4.2, 4.3, 4.3, 4.3, 4.3, 4.4, 4.4, 4.4, 4.4, 4.4],
+  "three_month_bill_pct": [3.4, 3.3, 3.3, 3.3, 3.2, 3.2, 3.2, 3.1, 3.1, 3.1, 3.1],
+  "average_rate_pct": [3.4, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 3.9, 3.9, 3.9, 3.9],
+  "defense_discretionary_outlays": [885, 901, 928, 938, 966, 986, 1006, 1034, 1051, 1068, 1100],
+  "payment_timing_shift": [0, 0, -124, 124, 0, 0, 0, -166, -12, 178, 0]
+ },
+ "fy2026_actual": {
+  "receipts": 5403, "outlays": 7396, "deficit": 1992, "net_interest": 1052, "debt": 32245.4,
+  "note": "Treasury's final September 2026 statement. CBO's December report rounds outlays to 7,398 and the deficit to 1,995."
+ },
+ "tariff_change": {
+  "primary_10yr": 700, "debt_service_10yr": 200, "total_10yr": 900,
+  "note": "CBO published only these rounded 10-year totals. We spread the $700B across 2027-2036 in proportion to CBO's February customs duty path."
+ },
+ "long_term": {
+  "years": [2036, 2037, 2038, 2039, 2040, 2041, 2042, 2043, 2044, 2045, 2046, 2047, 2048, 2049, 2050, 2051, 2052, 2053, 2054, 2055, 2056],
+  "primary_deficit_pct": [2.1, 2.0, 2.0, 2.0, 2.0, 1.9, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.1, 2.1, 2.1, 2.1, 2.2, 2.1, 2.2, 2.2, 2.2],
+  "net_interest_pct": [4.6, 4.7, 4.8, 4.9, 5.0, 5.1, 5.2, 5.3, 5.4, 5.6, 5.7, 5.8, 5.9, 6.0, 6.1, 6.3, 6.4, 6.5, 6.7, 6.8, 6.9],
+  "debt_pct": [120.2, 122.4, 124.7, 127.1, 129.4, 131.7, 134.2, 136.6, 139.2, 141.8, 144.5, 147.3, 150.1, 153.0, 156.0, 159.0, 162.2, 165.3, 168.5, 171.8, 175.1],
+  "gdp_trillions": [46.7, 48.5, 50.3, 52.2, 54.2, 56.2, 58.3, 60.5, 62.8, 65.1, 67.5, 69.9, 72.4, 75.0, 77.7, 80.5, 83.3, 86.3, 89.3, 92.4, 95.7]
+ },
+ "checks": {
+  "debt_service_examples": {
+   "gdp_growth_funding": {"primary": [0, 17, 40, 67, 96, 128, 162, 198, 235, 275, 317], "interest": [0, 0, 1, 3, 7, 11, 17, 25, 34, 45, 58]},
+   "frozen_funding": {"primary": [0, -14, -65, -108, -148, -193, -239, -287, -334, -382, -434], "interest": [0, 0, -2, -5, -10, -17, -26, -37, -50, -66, -84]},
+   "iija_ends": {"primary": [0, -2, -7, -16, -28, -39, -49, -57, -63, -66, -69], "interest": [0, 0, 0, -1, -2, -3, -5, -7, -9, -12, -15]},
+   "emergency_added": {"primary": [18, 39, 53, 63, 70, 76, 77, 79, 81, 83, 85], "interest": [0, 1, 3, 5, 8, 11, 15, 18, 22, 26, 30]}
+  },
+  "rate_scenarios": {
+   "plus_150bp": {"on_baseline_debt": [82.9, 201.1, 279.5, 347.9, 409.8, 470.9, 526.3, 579.1, 629.5, 680.4, 731.0], "debt_service": [1.6, 9.2, 22.1, 38.5, 58.9, 82.6, 110.3, 139.2, 172.0, 207.6, 248.0], "debt_pct_2036": 133.1},
+   "plus_50bp": {"on_baseline_debt": [27.8, 67.3, 93.4, 116.1, 136.8, 157.1, 175.6, 193.3, 210.1, 227.0, 243.8], "debt_service": [0.4, 2.5, 6.0, 10.5, 16.0, 22.5, 30.1, 37.9, 46.9, 56.6, 67.5], "debt_pct_2036": 124.4}
+  },
+  "rules_of_thumb": {
+   "rates_plus_0.1pp": [8, 16, 21, 26, 31, 35, 40, 45, 50, 55, 60],
+   "productivity_minus_0.1pp": {"total": [4, 8, 12, 15, 20, 26, 31, 38, 46, 55, 65], "revenue": [-5, -13, -21, -31, -41, -52, -64, -76, -90, -105, -122], "mandatory": [0, -1, -2, -2, -3, -4, -5, -6, -8, -9, -11], "lower_rates": [-1, -4, -9, -14, -19, -25, -31, -37, -43, -49, -56]}
+  },
+  "forecast_errors_pct_gdp": {
+   "deficit_rmse": {"budget_year": 1.5, "sixth_year": 2.6, "eleventh_year": 3.2},
+   "debt_rmse": {"budget_year": 2.6, "sixth_year": 8.5, "eleventh_year": 16.1},
+   "primary_deficit_error_sd": {"sixth_year": 2.2, "eleventh_year": 2.6},
+   "ten_year_rate_5yr_rmse": 1.2, "ten_year_rate_5yr_mean_error": 0.9
+  },
+  "december_2026_rates": {
+   "note": "Fourth-quarter averages, CBO December 2026. February figures are the fiscal-year baseline above. 10-year yield was 5.02% on Dec 21, 2026 (FRED DGS10).",
+   "ten_year": {"2027": 4.9, "2028": 4.8, "2029": 4.7}, "fed_funds": {"2027": 4.4, "2028": 4.2, "2029": 4.1}, "fed_funds_february": 3.4
+  }
+ }
+}
