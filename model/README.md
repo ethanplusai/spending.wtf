@@ -17,6 +17,7 @@ Combines CBO's published options for reducing the deficit and tests whether they
 | `montecarlo.py` | 40,000 simulated futures |
 | `optimize.py` | Exact search. Writes `results/plans.json` |
 | `make_briefing.py` | Writes `briefing.md`, a summary for someone choosing a plan |
+| `make_page.py`, `page_text.json` | Builds the data file for spending.wtf/balance, with its wording |
 | `tests/` | Checks against CBO, and a second calculation of the main results |
 
 ## Sources

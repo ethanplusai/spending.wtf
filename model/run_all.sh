@@ -12,5 +12,6 @@ PY="$VENV/bin/python"
 "$PY" make_golden.py
 "$PY" make_briefing.py
 "$PY" optimize.py
+"$PY" make_page.py
 "$PY" -m pytest -q -p no:cacheprovider -n auto tests
 node --test tests/port.mjs
