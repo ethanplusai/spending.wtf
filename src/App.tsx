@@ -1,7 +1,8 @@
-import { useContext, useEffect, useState } from "react";
+import { lazy, Suspense, useContext, useEffect, useState } from "react";
 import { Analytics } from "@vercel/analytics/react";
 import { ArrowUpRight, Search, Menu, X, Bookmark, Check } from "lucide-react";
 import type { Award, Data, Page } from "./data";
+import type { BalanceProps } from "./pages/Balance";
 
 import { EnvironmentContext, type Environment } from "./environment";
 import { pageFromURL, pageURL } from "./routes";
@@ -17,9 +18,14 @@ import Atlas from "./pages/Atlas";
 import Places from "./pages/Places";
 import Methodology from "./pages/Methodology";
 
+// Only visitors to /balance download it. The server passes the finished page in instead.
+const LazyBalance = lazy(() => import("./pages/Balance"));
+type BalancePage = React.ComponentType<BalanceProps>;
+
 const nav: [Page, string][] = [
   ["overview", "Overview"],
   ["budget", "The budget"],
+  ["balance", "Balance it"],
   ["taxes", "Who pays"],
   ["contracts", "Awards"],
   ["atlas", "Funding atlas"],
@@ -27,7 +33,7 @@ const nav: [Page, string][] = [
   ["places", "State & local"],
 ];
 
-function AppContent() {
+function AppContent({ BalancePage }: { BalancePage: BalancePage }) {
   const environment = useContext(EnvironmentContext);
   const [page, setPage] = useState<Page>(() => pageFromURL(environment.url)),
     [data, setData] = useState<Data | null>(
@@ -73,6 +79,8 @@ function AppContent() {
   }, [toast]);
   function go(p: Page, extra: Record<string, string> = {}) {
     history.pushState({}, "", pageURL(p, extra));
+    // Tells a page with its own addresses, such as /balance/run-1, that its address changed.
+    if (p === page) window.dispatchEvent(new PopStateEvent("popstate"));
     setPage(p);
     setMobile(false);
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -180,6 +188,16 @@ function AppContent() {
           />
         ) : page === "taxes" ? (
           <Taxes />
+        ) : page === "balance" ? (
+          <Suspense
+            fallback={
+              <div className="loading">
+                <p>Opening the budget…</p>
+              </div>
+            }
+          >
+            <BalancePage notify={setToast} />
+          </Suspense>
         ) : page === "budget" ? (
           <Budget go={go} data={data} />
         ) : page === "organizations" ? (
@@ -243,14 +261,20 @@ function AppContent() {
   );
 }
 
-export default function App({ environment }: { environment?: Environment }) {
+export default function App({
+  environment,
+  BalancePage = LazyBalance,
+}: {
+  environment?: Environment;
+  BalancePage?: BalancePage;
+}) {
   const value = environment ?? {
     url: typeof location === "undefined" ? "/" : location.href,
     snapshots: {},
   };
   return (
     <EnvironmentContext.Provider value={value}>
-      <AppContent />
+      <AppContent BalancePage={BalancePage} />
       <Analytics />
     </EnvironmentContext.Provider>
   );

@@ -59,7 +59,7 @@ export function installPages(app, root) {
   );
   app.get("/{*path}", async (req, res, next) => {
     try {
-      const { render, pageInfo, routes } = await load();
+      const { render, infoFor, routes } = await load();
       const url = new URL(req.originalUrl, origin),
         legacy = url.searchParams.get("view");
       if (legacy && Object.hasOwn(routes, legacy)) {
@@ -71,7 +71,7 @@ export function installPages(app, root) {
       }
       if (url.pathname.length > 1 && url.pathname.endsWith("/"))
         return res.redirect(308, url.pathname.slice(0, -1) + url.search);
-      const info = pageInfo[url.pathname];
+      const info = infoFor(url);
       if (!info)
         return res
           .status(404)
@@ -99,6 +99,7 @@ export function installPages(app, root) {
         );
       if (url.pathname.startsWith("/taxes"))
         names.push("taxes", "corporate-taxes");
+      if (url.pathname.startsWith("/balance")) names.push("balance");
       for (const name of names)
         snapshots[name] = JSON.parse(
           fs.readFileSync(path.join(root, "dist/data", name + ".json"), "utf8"),
@@ -205,7 +206,11 @@ export function installPages(app, root) {
           measurementTechnique:
             "Source-linked public data normalization; methods and limitations appear on the page.",
         });
-      const metadata = `<meta name="description" content="${escape(info.description)}"/><link rel="canonical" href="${escape(canonical)}"/><meta name="robots" content="${noindex ? "noindex,follow" : "index,follow,max-image-preview:large"}"/><meta property="og:type" content="website"/><meta property="og:site_name" content="spending.wtf"/><meta property="og:title" content="${escape(info.title)}"/><meta property="og:description" content="${escape(info.description)}"/><meta property="og:url" content="${escape(canonical)}"/><meta property="og:image" content="${origin}/social-card.png"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="${escape(info.title)}"/><meta name="twitter:description" content="${escape(info.description)}"/><meta name="twitter:image" content="${origin}/social-card.png"/><script type="application/ld+json">${json({ "@context": "https://schema.org", "@graph": graph })}</script>`;
+      const image = origin + (info.image?.path ?? "/social-card.png");
+      const imageDetails = info.image
+        ? `<meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="${escape(info.image.alt)}"/><meta name="twitter:image:alt" content="${escape(info.image.alt)}"/>`
+        : "";
+      const metadata = `<meta name="description" content="${escape(info.description)}"/><link rel="canonical" href="${escape(canonical)}"/><meta name="robots" content="${noindex ? "noindex,follow" : "index,follow,max-image-preview:large"}"/><meta property="og:type" content="website"/><meta property="og:site_name" content="spending.wtf"/><meta property="og:title" content="${escape(info.title)}"/><meta property="og:description" content="${escape(info.description)}"/><meta property="og:url" content="${escape(canonical + (info.sharesQuery ? url.search : ""))}"/><meta property="og:image" content="${escape(image)}"/>${imageDetails}<meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="${escape(info.title)}"/><meta name="twitter:description" content="${escape(info.description)}"/><meta name="twitter:image" content="${escape(image)}"/><script type="application/ld+json">${json({ "@context": "https://schema.org", "@graph": graph })}</script>`;
       let html = fs
         .readFileSync(
           fs.existsSync(path.join(root, "dist/server/page-template.html"))

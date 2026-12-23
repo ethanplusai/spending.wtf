@@ -15,6 +15,7 @@
     "data:refresh": "python3 scripts/refresh-data.py && python3 scripts/normalize-data.py",
     "format": "prettier --write src server scripts/*.mjs tests vite.config.ts playwright.config.ts package.json",
     "mcp": "node server/mcp.mjs",
+    "balance:images": "node scripts/make-balance-images.mjs",
     "data:taxes": "python3 scripts/refresh-tax-data.py",
     "test:seo": "node --test tests/seo.production.mjs",
     "data:corporations": "python3 scripts/expand-corporate-data.py",

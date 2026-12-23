@@ -86,6 +86,23 @@ function Overview({
   return (
     <>
       <DebtExperience data={data} go={go} />
+      <a
+        className="bal-teaser"
+        href="/balance"
+        onClick={(e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          go("balance");
+        }}
+      >
+        <span>
+          <strong>
+            We asked Claude to balance the budget. <em>Five times.</em>
+          </strong>
+          <span>See what it chose, then try to beat it.</span>
+        </span>
+        <ArrowUpRight size={44} aria-hidden="true" />
+      </a>
       <Discovery go={go} />
       <section className="section" id="national-picture">
         <div className="section-heading">

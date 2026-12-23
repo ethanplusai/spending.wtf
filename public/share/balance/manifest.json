@@ -1,0 +1,15 @@
+{
+  "default": "1 We asked Claude to balance the federal budget. Five times. | 32 changes. 82% of savings from taxes. | 3223 | -95.6 | 2036, with every change at least 3 of 5 tries picked",
+  "custom": "1 Balance the federal budget yourself. | Pick from the 64 options CBO priced. | 3223 |  | ",
+  "no-changes": "1 The federal budget if nothing changes. | Debt would reach 123% of the economy. | 3223 |  | 2036, with this plan",
+  "claude": "1 Claude’s shared plan. | 32 changes. 82% of savings from taxes. | 3223 | -95.6 | 2036, with every change at least 3 of 5 tries picked",
+  "run-1": "1 Claude, run 1. | 29 changes. 79% of savings from taxes. | 3223 | -382 | 2036, with this plan",
+  "run-2": "1 Claude, run 2. | 34 changes. 85% of savings from taxes. | 3223 | -66.2 | 2036, with this plan",
+  "run-3": "1 Claude, run 3. | 30 changes. 86% of savings from taxes. | 3223 | -240.2 | 2036, with this plan",
+  "run-4": "1 Claude, run 4. | 33 changes. 86% of savings from taxes. | 3223 | -191.6 | 2036, with this plan",
+  "run-5": "1 Claude, run 5. | 34 changes. 82% of savings from taxes. | 3223 | -144.1 | 2036, with this plan",
+  "claude-free": "1 Claude’s free choice. | 24 changes. 79% of savings from taxes. | 3223 | 1366.9 | 2036, with this plan",
+  "spending-only": "1 Most from spending alone. | 28 changes. 0% of savings from taxes. | 3223 | 1767.6 | 2036, with this plan",
+  "no-broad-tax": "1 Most without a broad tax. | 46 changes. 53% of savings from taxes. | 3223 | 475.4 | 2036, with this plan",
+  "fewest": "1 Fewest changes to zero. | 8 changes. 88% of savings from taxes. | 3223 | -144.7 | 2036, with this plan"
+}

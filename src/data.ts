@@ -85,6 +85,7 @@ export type Page = "taxes"
   | "methodology"
   | "saved"
   | "budget"
+  | "balance"
   | "atlas"
   | "organizations";
 export const sources = {

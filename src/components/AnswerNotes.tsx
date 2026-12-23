@@ -1,6 +1,6 @@
 import { useContext, useEffect, useState } from "react";
 import { EnvironmentContext } from "../environment";
-import { pageInfo } from "../seo";
+import { infoFor, pageInfo } from "../seo";
 import { pageURL, pageFromURL } from "../routes";
 export default function AnswerNotes({ route }: { route: string }) {
   const env = useContext(EnvironmentContext);
@@ -12,7 +12,7 @@ export default function AnswerNotes({ route }: { route: string }) {
     return () => window.removeEventListener("popstate", update);
   }, [route]);
   const u = new URL(url, "https://spending.wtf");
-  const info = pageInfo[u.pathname] ?? pageInfo[pageURL(pageFromURL(url))];
+  const info = infoFor(u) ?? pageInfo[pageURL(pageFromURL(url))];
   useEffect(() => {
     document.title = info.title + " | spending.wtf";
     const canonical = document.querySelector('link[rel="canonical"]');
