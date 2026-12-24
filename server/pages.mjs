@@ -220,14 +220,16 @@ export function installPages(app, root) {
         )
         .replace(
           /<title>.*?<\/title>/,
-          `<title>${escape(info.title)} | spending.wtf</title>`,
+          () => `<title>${escape(info.title)} | spending.wtf</title>`,
         )
         .replace(/<meta name="description"[^>]*\/>/, "");
+      // Functions, because "$" patterns in a replacement string would be expanded.
       html = html
-        .replace("</head>", metadata + "</head>")
+        .replace("</head>", () => metadata + "</head>")
         .replace(
           '<div id="root"></div>',
-          `<div id="root">${render(environment)}</div><script id="ledger-bootstrap" type="application/json">${json(environment)}</script>`,
+          () =>
+            `<div id="root">${render(environment)}</div><script id="ledger-bootstrap" type="application/json">${json(environment)}</script>`,
         );
       if (noindex) res.set("X-Robots-Tag", "noindex, follow");
       res.type("html").send(html);

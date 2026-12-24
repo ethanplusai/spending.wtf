@@ -149,3 +149,26 @@ test("Bootstrap escapes query text rather than creating script elements", async 
     attack,
   );
 });
+test("Replacement patterns in a link stay plain text", async () => {
+  for (const path of ["/balance?plan=1.7a", "/debt?x=1"])
+    for (const pattern of ["$`", "$&", "$$", "$'"]) {
+      const response = await fetch(base + path + pattern + "END");
+      const html = await response.text();
+      const label = path + pattern;
+      assert.equal(html.split("</head>").length, 2, label);
+      assert.equal(html.match(/<!doctype/gi).length, 1, label);
+      const sent = new URL(path + pattern + "END", "https://spending.wtf");
+      const env = JSON.parse(
+        html.match(
+          /id="ledger-bootstrap" type="application\/json">(.*?)<\/script>/s,
+        )[1],
+      );
+      assert.equal(env.url, sent.pathname + sent.search, label);
+      if (sent.pathname === "/balance")
+        assert.equal(
+          html.match(/property="og:url" content="([^"]*)"/)[1],
+          sent.href.replaceAll("&", "&amp;"),
+          label,
+        );
+    }
+});
