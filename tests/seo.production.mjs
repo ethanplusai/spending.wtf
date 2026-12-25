@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import http from "node:http";
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
@@ -21,6 +22,9 @@ async function fetch(url, options = {}) {
     req.on("error", reject);
   });
 }
+const { data: contracts } = JSON.parse(
+  fs.readFileSync("public/data/lifetime-contracts.json", "utf8"),
+);
 let server, base;
 before(async () => {
   server = await new Promise((resolve) => {
@@ -45,6 +49,8 @@ test("All canonical pages contain server HTML, unique metadata and parseable str
     "/taxes/corporations",
     "/balance",
     ...presets.map((p) => "/balance/" + p.slug),
+    "/lifetime",
+    ...contracts.map((c) => "/lifetime/" + c.slug),
   ];
   const titles = new Set();
   for (const path of routes) {
@@ -82,9 +88,43 @@ test("All canonical pages contain server HTML, unique metadata and parseable str
       assert.ok(!titles.has(description), path);
       titles.add(description);
     }
+    if (path === "/lifetime") {
+      assert.match(body, /40 years of work\./);
+      assert.match(body, /\$306,800/);
+      assert.match(body, /\/share\/lifetime\/default\.png/);
+    }
     if (path === "/taxes/corporations") assert.match(body, /Microsoft/);
     if (path === "/awards") assert.match(body, /Starter selection/);
   }
+});
+test("Each shared contract renders its own words, record link and image", async () => {
+  const attribute = (s) =>
+    s
+      .replaceAll("&", "&amp;")
+      .replaceAll("'", "&#39;")
+      .replaceAll('"', "&quot;");
+  for (const c of contracts) {
+    const html = await (
+      await fetch(base + "/lifetime/" + c.slug, {
+        headers: { host: "spending.wtf" },
+      })
+    ).text();
+    const body = html.split('<script id="ledger-bootstrap"')[0];
+    const line = attribute(`A lifetime of taxes. ${c.headline}.`);
+    assert.ok(html.includes(`<title>${line} | spending.wtf</title>`), c.slug);
+    assert.ok(html.includes(`property="og:title" content="${line}"`), c.slug);
+    const image = `/share/lifetime/${c.slug}.png`;
+    for (const tag of ['property="og:image"', 'name="twitter:image"'])
+      assert.ok(html.includes(`${tag} content="https://spending.wtf${image}"`));
+    assert.ok(body.includes(`href="${c.url}"`), c.slug);
+    assert.ok(
+      body.includes("$" + Math.floor(c.amount).toLocaleString("en-US")),
+    );
+    const picture = await fetch(base + image);
+    assert.equal(picture.status, 200, image);
+    assert.equal(picture.headers.get("content-type"), "image/png");
+  }
+  assert.equal((await fetch(base + "/lifetime/not-a-contract")).status, 404);
 });
 test("Legacy redirects preserve filters; unknown pages and server bundle do not become soft 404s", async () => {
   const r = await fetch(base + "/?view=contracts&state=NY", {
@@ -105,7 +145,10 @@ test("Private state, staging and filtered URLs are noindex; sitemap omits them",
     /noindex/,
   );
   const xml = await (await fetch(base + "/sitemap.xml")).text();
-  assert.equal((xml.match(/<loc>/g) || []).length, 13 + presets.length);
+  assert.equal(
+    (xml.match(/<loc>/g) || []).length,
+    14 + presets.length + contracts.length,
+  );
   assert.doesNotMatch(xml, /notebook|\?view/);
   assert.match(xml, /taxes\/corporations/);
   assert.match(

@@ -1,6 +1,7 @@
-import { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useMemo, useState } from "react";
 import { EnvironmentContext } from "../environment";
-import { infoFor, pageInfo } from "../seo";
+import { useContracts } from "../lifetime-contracts";
+import { contractInfo, findContract, infoFor, pageInfo } from "../seo";
 import { pageURL, pageFromURL } from "../routes";
 export default function AnswerNotes({ route }: { route: string }) {
   const env = useContext(EnvironmentContext);
@@ -11,8 +12,15 @@ export default function AnswerNotes({ route }: { route: string }) {
     window.addEventListener("popstate", update);
     return () => window.removeEventListener("popstate", update);
   }, [route]);
-  const u = new URL(url, "https://spending.wtf");
-  const info = infoFor(u) ?? pageInfo[pageURL(pageFromURL(url))];
+  const path = new URL(url, "https://spending.wtf").pathname;
+  const { contracts } = useContracts(path.startsWith("/lifetime/"));
+  const info = useMemo(() => {
+    const contract = findContract(contracts, path);
+    return contract
+      ? contractInfo(contract)
+      : (infoFor(new URL(url, "https://spending.wtf")) ??
+          pageInfo[pageURL(pageFromURL(url))]);
+  }, [url, path, contracts]);
   useEffect(() => {
     document.title = info.title + " | spending.wtf";
     const canonical = document.querySelector('link[rel="canonical"]');

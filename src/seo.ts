@@ -7,6 +7,7 @@ import {
   presetTitle,
   type Preset,
 } from "../shared/balance-words.mjs";
+import type { Contract } from "../shared/lifetime-tax.mjs";
 
 export type PageInfo = {
   title: string;
@@ -106,6 +107,20 @@ export const pageInfo: Record<string, PageInfo> = {
       "Saved awards are stored in your browser. They are not a public or shared research account.",
     source: "https://github.com/ethanplusai/spending.wtf",
   },
+  "/lifetime": {
+    title: "What could your lifetime of taxes pay for?",
+    description:
+      "Enter a salary. See the federal income tax you’d pay over a working life, and one real federal contract it would be enough to pay for.",
+    question: "Did my taxes pay for this contract?",
+    answer:
+      "Not as far as anyone can say. Income tax goes into the Treasury’s general fund with other money, and nobody tracks which taxpayer’s dollars reach which contract. This page compares two amounts: an estimate of your tax and the recorded cost of one real purchase.",
+    source: "https://fiscaldata.treasury.gov/americas-finance-guide/",
+    dataset: "lifetime-contracts",
+    image: {
+      path: "/share/lifetime/default.png",
+      alt: "A lifetime of taxes. One what? Find out at spending.wtf/lifetime.",
+    },
+  },
   "/taxes": {
     title: "Who pays federal taxes? Income, geography & companies",
     description:
@@ -190,4 +205,28 @@ export function infoFor(url: URL): PageInfo | undefined {
   return url.pathname === "/balance" && url.searchParams.has("plan")
     ? customPlanInfo
     : pageInfo[url.pathname];
+}
+
+export const shareLine = (contract: Contract) =>
+  `A lifetime of taxes. ${contract.headline}.`;
+export const dollars = (n: number) =>
+  "$" + Math.floor(n).toLocaleString("en-US");
+/** Metadata for a shared result, such as /lifetime/lobster-tails. */
+export function contractInfo(contract: Contract): PageInfo {
+  return {
+    title: shareLine(contract),
+    description: `${contract.plain} The government committed ${dollars(contract.amount)}. That’s about what some people pay in federal income tax over a whole career. What could yours pay for?`,
+    question: "Did someone’s taxes pay for this contract?",
+    answer: pageInfo["/lifetime"].answer,
+    source: contract.url,
+    image: {
+      path: `/share/lifetime/${contract.slug}.png`,
+      alt: `${shareLine(contract)} ${dollars(contract.amount)}, ${contract.agencyName}.`,
+    },
+  };
+}
+export function findContract(contracts: Contract[] | undefined, path: string) {
+  return path.startsWith("/lifetime/")
+    ? contracts?.find((c) => path === "/lifetime/" + c.slug)
+    : undefined;
 }

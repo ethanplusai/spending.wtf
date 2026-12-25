@@ -25,6 +25,10 @@ export function installPages(app, root) {
     (bundle ??= import(
       pathToFileURL(path.join(root, "dist/server/entry-server.js")).href
     ));
+  const readData = (name) =>
+    JSON.parse(
+      fs.readFileSync(path.join(root, "dist/data", name + ".json"), "utf8"),
+    );
   app.get("/robots.txt", (req, res) =>
     res
       .type("text/plain")
@@ -35,14 +39,20 @@ export function installPages(app, root) {
   app.get("/sitemap.xml", async (req, res, next) => {
     try {
       const { pageInfo } = await load();
-      res.type("application/xml").send(
-        '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-          Object.keys(pageInfo)
-            .filter((p) => p != "/notebook")
-            .map((p) => `<url><loc>${escape(origin + p)}</loc></url>`)
-            .join("") +
-          "</urlset>",
-      );
+      res
+        .type("application/xml")
+        .send(
+          '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+            [
+              ...Object.keys(pageInfo).filter((p) => p != "/notebook"),
+              ...readData("lifetime-contracts").data.map(
+                (c) => "/lifetime/" + c.slug,
+              ),
+            ]
+              .map((p) => `<url><loc>${escape(origin + p)}</loc></url>`)
+              .join("") +
+            "</urlset>",
+        );
     } catch (e) {
       next(e);
     }
@@ -59,7 +69,8 @@ export function installPages(app, root) {
   );
   app.get("/{*path}", async (req, res, next) => {
     try {
-      const { render, infoFor, routes } = await load();
+      const { render, infoFor, contractInfo, findContract, routes } =
+        await load();
       const url = new URL(req.originalUrl, origin),
         legacy = url.searchParams.get("view");
       if (legacy && Object.hasOwn(routes, legacy)) {
@@ -71,7 +82,10 @@ export function installPages(app, root) {
       }
       if (url.pathname.length > 1 && url.pathname.endsWith("/"))
         return res.redirect(308, url.pathname.slice(0, -1) + url.search);
-      const info = infoFor(url);
+      const contract = url.pathname.startsWith("/lifetime/")
+        ? findContract(readData("lifetime-contracts").data, url.pathname)
+        : null;
+      const info = contract ? contractInfo(contract) : infoFor(url);
       if (!info)
         return res
           .status(404)
@@ -100,10 +114,9 @@ export function installPages(app, root) {
       if (url.pathname.startsWith("/taxes"))
         names.push("taxes", "corporate-taxes");
       if (url.pathname.startsWith("/balance")) names.push("balance");
-      for (const name of names)
-        snapshots[name] = JSON.parse(
-          fs.readFileSync(path.join(root, "dist/data", name + ".json"), "utf8"),
-        );
+      if (url.pathname.startsWith("/lifetime"))
+        names.push("lifetime-contracts");
+      for (const name of names) snapshots[name] = readData(name);
       if (url.pathname === "/" || url.pathname === "/awards") {
         const kinds = ["grants", "contracts", "direct", "other"];
         if (url.pathname === "/") {

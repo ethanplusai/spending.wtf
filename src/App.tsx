@@ -7,6 +7,7 @@ import type { BalanceProps } from "./pages/Balance";
 import { EnvironmentContext, type Environment } from "./environment";
 import { pageFromURL, pageURL } from "./routes";
 import Taxes from "./pages/Taxes";
+import Lifetime from "./pages/Lifetime";
 import AnswerNotes from "./components/AnswerNotes";
 import Motion from "./components/Motion";
 import Overview from "./pages/Overview";
@@ -27,6 +28,7 @@ const nav: [Page, string][] = [
   ["budget", "The budget"],
   ["balance", "Balance it"],
   ["taxes", "Who pays"],
+  ["lifetime", "Your lifetime"],
   ["contracts", "Awards"],
   ["atlas", "Funding atlas"],
   ["history", "Debt & the dollar"],
@@ -40,6 +42,8 @@ function AppContent({ BalancePage }: { BalancePage: BalancePage }) {
       (environment.snapshots.normalized as Data) ?? null,
     ),
     [failure, setFailure] = useState(""),
+    // Counts navigations, so a move between two addresses of one page still resets it.
+    [visit, setVisit] = useState(0),
     [mobile, setMobile] = useState(false),
     [toast, setToast] = useState(""),
     [saved, setSaved] = useState<Award[]>([]);
@@ -67,7 +71,10 @@ function AppContent({ BalancePage }: { BalancePage: BalancePage }) {
       })
       .then(setData)
       .catch((e) => setFailure(e.message));
-    const fn = () => setPage(pageFromURL(location.href));
+    const fn = () => {
+      setPage(pageFromURL(location.href));
+      setVisit((n) => n + 1);
+    };
     window.addEventListener("popstate", fn);
     return () => window.removeEventListener("popstate", fn);
   }, []);
@@ -82,6 +89,7 @@ function AppContent({ BalancePage }: { BalancePage: BalancePage }) {
     // Tells a page with its own addresses, such as /balance/run-1, that its address changed.
     if (p === page) window.dispatchEvent(new PopStateEvent("popstate"));
     setPage(p);
+    setVisit((n) => n + 1);
     setMobile(false);
     window.scrollTo({ top: 0, behavior: "instant" });
   }
@@ -198,6 +206,8 @@ function AppContent({ BalancePage }: { BalancePage: BalancePage }) {
           >
             <BalancePage notify={setToast} />
           </Suspense>
+        ) : page === "lifetime" ? (
+          <Lifetime key={visit} notify={setToast} />
         ) : page === "budget" ? (
           <Budget go={go} data={data} />
         ) : page === "organizations" ? (
@@ -211,7 +221,7 @@ function AppContent({ BalancePage }: { BalancePage: BalancePage }) {
         ) : (
           <Methodology />
         )}
-        <AnswerNotes route={page} />
+        <AnswerNotes route={`${page} ${visit}`} />
       </main>
       <footer>
         <div>

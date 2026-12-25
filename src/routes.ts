@@ -11,6 +11,7 @@ export const routes: Record<Page, string> = {
   organizations: "/nonprofits",
   saved: "/notebook",
   taxes: "/taxes",
+  lifetime: "/lifetime",
 };
 export function pageFromURL(url: string): Page {
   const u = new URL(url, "https://spending.wtf");
@@ -20,7 +21,12 @@ export function pageFromURL(url: string): Page {
   return (
     (Object.entries(routes).find(
       ([, path]) => path === u.pathname,
-    )?.[0] as Page) || (u.pathname.startsWith("/taxes/") ? "taxes" : "overview")
+    )?.[0] as Page) ||
+    (u.pathname.startsWith("/taxes/")
+      ? "taxes"
+      : u.pathname.startsWith("/lifetime/")
+        ? "lifetime"
+        : "overview")
   );
 }
 export function pageURL(page: Page, extra: Record<string, string> = {}) {

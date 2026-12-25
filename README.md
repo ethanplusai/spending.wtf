@@ -140,6 +140,14 @@ Use `rank_corporate_taxes` / `GET /api/v1/corporations` and `estimate_employee_t
 - `python make_page.py`, run in `model/`, rebuilds `public/data/balance.json` and `shared/balance-presets.json`. The page's wording for options is in `model/page_text.json`.
 - `npm run balance:images` then redraws the share images. Tests fail if either step was skipped.
 
+### What a lifetime of taxes could pay for
+
+`/lifetime` estimates one salary's federal income tax over a working life and shows one real federal contract of about that size. All the arithmetic runs in the browser, in `shared/lifetime-tax.mjs`; the salary is never stored, sent or put in a URL. Each contract also has its own page, such as `/lifetime/lobster-tails`, with its own title and share image.
+
+- `shared/federal-tax-2026.json` holds the IRS brackets, standard deduction and payroll rates. Replace it when moving to a new tax year.
+- `public/data/lifetime-contracts.json` holds the hand-picked contracts. Amounts are the total obligated so far, which can change. `npm run data:lifetime:check` compares every entry with its live USAspending record and fails on a mismatch; add `-- --refresh` to rewrite the recorded facts, then reread the wording.
+- `npm run lifetime:images` redraws the share images after a headline, amount or agency changes. It needs Playwright's Chromium. A unit test fails if any image is out of date.
+
 ## Release operations
 
 Vercel uses `vercel.json` and `npm run build:vercel` to deploy CDN assets and a Node function for server-rendered pages, API and MCP. Weekly validated refreshes open a data pull request. Hourly and post-production-deployment smoke checks exercise the live site and upstream providers. See [the release runbook](docs/release-runbook.md) for limitations, settings and rollback.
