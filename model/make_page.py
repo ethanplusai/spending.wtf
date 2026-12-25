@@ -2,8 +2,9 @@
 
   python make_page.py
 
-Writes three files, which are checked in so the site builds without Python:
-  public/data/balance.json      the options, the rules and Claude's reasons, loaded only on the page
+Writes four files, which are checked in so the site builds without Python:
+  public/data/balance.json      the options, the rules and the models' reasons, loaded only on the page
+  public/data/balance-models.json   every run by every model, for the comparison at /balance/models
   shared/balance-presets.json   the ready-made plans and their results, also used for titles and share images
   model/tests/page_golden.json  this scorer's full answers, which the JavaScript scorer must match
 """
@@ -12,18 +13,28 @@ import json
 from collections import Counter
 
 from build_options import compact
+from collect_runs import KINDS, MODELS, agreed, load, majority
 from model import BASE, HERE, OPTIONS, RULES, YEARS, baseline, score, violations
 from montecarlo import DRAWS, chances, draw_world
 
 ROOT = HERE.parent
 INPUTS = ["data/baseline.json", "data/options.json", "data/params.json", "data/rules.json", "results/plans.json",
-          *[f"results/runs/run-{n}.json" for n in range(1, 6)], "page_text.json", "model.py", "montecarlo.py", "make_page.py"]
+          *[f"results/runs/run-{n}.json" for n in range(1, 6)], *[f"results/models/{m}.json" for m in MODELS], "collect_runs.py",
+          "page_text.json", "model.py", "montecarlo.py", "make_page.py"]
 DOD_PLAN = {i for i, o in OPTIONS.items() if o["tags"]["measured_against"] != "baseline"}
 MAJORITY = 3
 
 
 def read(name):
     return json.loads((HERE / name).read_text())
+
+
+def spread(plans):
+    """The lowest and highest values across a set of plans."""
+    scores = [score(ids) for ids in plans]
+    ends = lambda values, places: [round(min(values), places), round(max(values), places)]
+    return {"changes": ends([len(ids) for ids in plans], 0), "deficit": ends([s["deficit"][10] for s in scores], 1),
+            "tax": ends([s["tax_share"] for s in scores], 4)}
 
 
 def in_order(ids):
@@ -51,6 +62,19 @@ def results(ids, world=None):
     return out
 
 
+def left_out(rows):
+    """The runs wrote this list as a dictionary or as rows, with different names for the reason."""
+    if isinstance(rows, dict):
+        return [(k, v) for k, v in rows.items() if isinstance(v, str)]
+    out = []
+    for row in rows or []:
+        if isinstance(row, dict):
+            texts = [v for k, v in row.items() if k not in ("id", "option", "name", "title", "label") and isinstance(v, str)]
+            if texts:
+                out.append((str(row.get("id", row.get("option"))), texts[0]))
+    return out
+
+
 def conflict_reason(a, b, text):
     pair = sorted({OPTIONS[a]["option"], OPTIONS[b]["option"]})
     key = "23-military" if pair[0] == 23 else "-".join(map(str, pair))
@@ -60,10 +84,14 @@ def conflict_reason(a, b, text):
 def build():
     text, plans = read("page_text.json"), read("results/plans.json")
     runs = [read(f"results/runs/run-{n}.json") for n in range(1, 6)]
+    by_model = load()
+    assert set(by_model) == set(MODELS)
     zero = plans["plans"]["updated"]["balance"]
     world = draw_world()
 
-    chosen = [("no-changes", []), ("claude", picked_by_most(runs, "balanced"))]
+    shared = agreed(by_model, "balanced")
+    chosen = [("agreed", shared)] + [(m, majority(by_model[m], "balanced")) for m in MODELS]
+    chosen += [("agreed-free", agreed(by_model, "free_choice")), ("no-changes", []), ("claude", picked_by_most(runs, "balanced"))]
     chosen += [(f"run-{n}", r["balanced"]["ids"]) for n, r in enumerate(runs, 1)]
     chosen += [("claude-free", picked_by_most(runs, "free_choice")), ("spending-only", zero["spending_only"]["most"]["ids"]),
                ("no-broad-tax", zero["no_broad_tax"]["most"]["ids"]), ("fewest", zero["any"]["fewest"]["ids"])]
@@ -73,18 +101,21 @@ def build():
 
     options = []
     for i, o in OPTIONS.items():
-        # Take turns between the runs, so the page doesn't quote only the first one.
-        whys = [{"run": n, "text": r["balanced"]["reasons"][i]} for n, r in enumerate(runs, 1) if i in r["balanced"]["ids"]]
-        why = whys[len(options) % len(whys)] if whys else None
-        skipped = []
-        for n, r in enumerate(runs, 1):
-            left = r["balanced"]["left_out"]
-            left = left.items() if isinstance(left, dict) else [(x["id"], x["reason"]) for x in left]
-            skipped += [{"run": n, "text": reason} for k, reason in left if k == i]
+        # Take turns between the models and their runs, so the page doesn't quote only one.
+        n = len(options)
+        votes = {m: {k: sum(i in r[k]["ids"] for r in rs) for k in KINDS} for m, rs in by_model.items()}
+        turn = list(MODELS)[n % 4:] + list(MODELS)[:n % 4]
+        why = whynot = None
+        for m in turn:
+            whys = [{"model": m, "run": r["run"], "text": r["balanced"]["reasons"][i]} for r in by_model[m]
+                    if i in r["balanced"]["ids"] and (r["balanced"]["reasons"] or {}).get(i)]
+            skipped = [{"model": m, "run": r["run"], "text": text} for r in by_model[m] for k, text in left_out(r["balanced"]["left_out"]) if k == i]
+            why = why or (whys[n % len(whys)] if whys else None)
+            whynot = whynot or (skipped[n % len(skipped)] if skipped else None)
         options.append({"id": i, "option": o["option"], "side": o["side"], "name": text["names"][i], "affected": o["affected"],
                         "savings": o["savings"], "url": o["url"], "caveat": o["caveat"],
                         "broadTax": o["tags"]["under_100k_tax"] == "yes", "benefitCut": o["tags"]["ss_medicare"] == "cut", "dodPlan": i in DOD_PLAN,
-                        "why": why, "whyNot": skipped[0] if skipped and not why else None})
+                        "votes": [votes[m]["balanced"] for m in MODELS], "why": why, "whyNot": whynot})
     exclusive = []
     for rule in RULES["exclusive"]:
         same = len({OPTIONS[i]["option"] for i in rule["ids"]}) == 1
@@ -98,7 +129,7 @@ def build():
         feasible.append({**row, "reachesZero": found["feasible"], "ids": in_order(pick["ids"]), "deficit": pick["deficit_2036"],
                          "best": found["most"]["deficit_2036"], "bestLowOverlap": plans["stress"]["overlap_low"]["balance"][row["key"]]["gap_2036"]})
 
-    claude, b = dict(chosen)["claude"], baseline()
+    b = baseline()
     now = BASE["checks"]["december_2026_rates"]["ten_year"]
     page = {
         "source": "https://www.cbo.gov/publication/62259", "unit": "billions of nominal dollars, federal fiscal years",
@@ -109,13 +140,23 @@ def build():
         "options": options, "exclusive": exclusive, "pairs": RULES["pairs"],
         "story": {
             "who": text["who"], "objections": text["objections"], "feasibility": feasible,
-            "runs": [{"goal": r["balanced"]["goal"], "freeGoal": r["free_choice"]["goal"], "free": results(r["free_choice"]["ids"], world)} for r in runs],
-            "revenuePct": round(100 * sum(OPTIONS[i]["parts"]["revenue"][9] for i in claude) / b["gdp"][10], 1),
-            "higherRates": {"claude": round(score(claude, "updated_high_rates")["deficit"][10], 1), "noChanges": round(baseline("updated_high_rates")["deficit"][10], 1),
+            "models": [{"key": m, **{k: MODELS[m][k] for k in ("name", "short", "maker")}, "runs": len(by_model[m])} for m in MODELS],
+            "spread": {k: spread([r["balanced"]["ids"] for rs in by_model.values() for r in rs])[k] for k in ("changes", "deficit", "tax")},
+            "revenuePct": round(100 * sum(OPTIONS[i]["parts"]["revenue"][9] for i in shared) / b["gdp"][10], 1),
+            "higherRates": {"agreed": round(score(shared, "updated_high_rates")["deficit"][10], 1), "noChanges": round(baseline("updated_high_rates")["deficit"][10], 1),
                             "tenYear2027": now["2027"], "tenYear2027February": BASE["cbo"]["ten_year_note_pct"][1]},
             "tariffTenYear": BASE["tariff_change"]["primary_10yr"], "sources": BASE["sources"],
         },
     }
+    brief = lambda ids: (lambda s: {"ids": ids, "deficit": round(s["deficit"][10], 1), "pct": round(s["deficit_pct_gdp"][10], 2),
+                                    "debtPct": round(s["debt_pct_gdp"][10], 1), "tax": round(s["tax_share"], 4)})(score(ids))
+    raw = {m: read(f"results/models/{m}.json") for m in MODELS}
+    models = [{"key": m, **MODELS[m], "dropped": len(raw[m]["dropped"]),
+               "runs": [{"n": r["run"], "balanced": brief(r["balanced"]["ids"]), "free": brief(r["free_choice"]["ids"]),
+                         "goal": r["free_choice"]["goal"]} for r in by_model[m]]} for m in MODELS]
+    models_page = "{\"models\": [\n" + ",\n".join(
+        json.dumps({k: v for k, v in m.items() if k != "runs"}, ensure_ascii=False)[:-1] + ", \"runs\": [\n" + ",\n".join(json.dumps(r, ensure_ascii=False) for r in m["runs"]) + "\n]}"
+        for m in models) + "\n]}\n"
     golden = []
     for slug, ids in chosen:
         for case in ("low", "central", "high"):
@@ -123,7 +164,8 @@ def build():
             golden.append({"slug": slug, "overlap": case, **{k: [round(v, 6) for v in s[k]] for k in ("deficit", "debt", "debt_pct_gdp", "interest_savings", "overlap_loss")}, "tax_share": s["tax_share"]})
     dense = lambda rows: "[\n" + ",\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n]\n"
     page_text = "{\n" + ",\n".join(f"{json.dumps(k)}: " + (dense(v).strip() if k in ("options", "exclusive") else json.dumps(v, ensure_ascii=False)) for k, v in page.items()) + "\n}\n"
-    return {ROOT / "public/data/balance.json": page_text, ROOT / "shared/balance-presets.json": dense(presets), HERE / "tests/page_golden.json": compact(golden) + "\n"}
+    return {ROOT / "public/data/balance.json": page_text, ROOT / "public/data/balance-models.json": models_page,
+            ROOT / "shared/balance-presets.json": dense(presets), HERE / "tests/page_golden.json": compact(golden) + "\n"}
 
 
 if __name__ == "__main__":

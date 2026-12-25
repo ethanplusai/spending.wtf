@@ -15,6 +15,7 @@ import {
   writePlan,
 } from "../shared/balance-model.mjs";
 import {
+  TRIES,
   balanceCards,
   cardKey,
   presetDescription,
@@ -29,6 +30,7 @@ const presets = json("shared/balance-presets.json");
 const golden = json("model/tests/golden.json");
 const model = createModel(data);
 const preset = (slug) => presets.find((p) => p.slug === slug);
+const agreed = preset("agreed");
 const claude = preset("claude");
 const five = [1, 2, 3, 4, 5].map((n) => preset("run-" + n));
 const near = (actual, expected, tolerance, label) =>
@@ -107,7 +109,7 @@ test("The page's data was built from the model files in this commit", () => {
     );
 });
 
-test("The story the page tells is what the runs did", () => {
+test("The first test's plans are what its five runs chose", () => {
   const files = [1, 2, 3, 4, 5].map((n) =>
     json(`model/results/runs/run-${n}.json`),
   );
@@ -144,23 +146,54 @@ test("The story the page tells is what the runs did", () => {
   assert.ok(five.every((p) => !samePlan(p.ids, claude.ids)));
   near(claude.deficit, -96, 1, "shared plan");
   near(claude.debtPct, 75.9, 0.05, "shared plan debt");
+});
 
-  const free = data.story.runs.map((r) => r.free);
-  assert.ok(free.every((f) => f.deficit > 0 && !f.ids.includes("60a")));
-  assert.equal(free.filter((f) => f.ids.includes("60b")).length, 1);
-  between(
-    free.map((f) => f.ids.length),
-    24,
-    30,
+test("Every model had the same number of tries, and the page shows what they did", () => {
+  const shown = json("public/data/balance-models.json").models;
+  const keys = ["opus", "astra", "grok", "neon"];
+  assert.deepEqual(
+    shown.map((m) => m.key),
+    keys,
   );
-  between(
-    free.map((f) => Number(f.deficitPct.toFixed(1))),
-    2.5,
-    2.9,
-  );
-  const today = (100 * data.baseline.debt[0]) / data.baseline.gdp[0];
-  assert.ok(free.every((f) => f.debtPct < today));
+  assert.equal(TRIES.all, TRIES.each * keys.length);
+  const files = keys.map((k) => json(`model/results/models/${k}.json`));
+  // Option 7's four parts can be combined, so each counts as its own choice.
+  const choice = (o) => (o.option === 7 ? o.id : String(o.option));
+  const backed = files.map((file, at) => {
+    assert.equal(file.runs.length, TRIES.each, file.name);
+    assert.equal(data.story.models[at].runs, TRIES.each);
+    file.runs.forEach((run, i) => {
+      for (const [mine, theirs] of [
+        ["balanced", "balanced"],
+        ["free", "free_choice"],
+      ]) {
+        const { ids, deficit, tax } = shown[at].runs[i][mine];
+        const label = `${file.name}, try ${run.run}, ${mine}`;
+        assert.ok(samePlan(ids, inOrder(model, run[theirs].ids)), label);
+        assert.equal(countProblems(model, ids), 0, label);
+        const score = scorePlan(model, ids);
+        near(score.deficit[LAST], deficit, 0.06, label);
+        near(score.taxShare, tax, 0.0001, label);
+        if (mine === "balanced") assert.ok(deficit <= 0, label);
+      }
+    });
+    const votes = new Map();
+    for (const o of data.options) {
+      const count = file.runs.filter((r) => r.balanced.ids.includes(o.id));
+      assert.equal(o.votes[at], count.length, `${file.name}, ${o.id}`);
+      votes.set(choice(o), (votes.get(choice(o)) ?? 0) + count.length);
+    }
+    return new Set(
+      [...votes].filter(([, n]) => n > TRIES.each / 2).map(([key]) => key),
+    );
+  });
+  // The shared plan is exactly the choices every model backed.
+  const inPlan = agreed.ids.map((id) => choice(model.byId.get(id)));
+  const shared = [...backed[0]].filter((k) => backed.every((b) => b.has(k)));
+  assert.deepEqual(inPlan.sort(), shared.sort());
+});
 
+test("The table of rules matches what the scorer says", () => {
   const rows = Object.fromEntries(
     data.story.feasibility.map((f) => [f.key, f]),
   );
@@ -187,7 +220,7 @@ test("Who pays covers every choice in the shared plan, and both objections get e
         model,
         data.story.who.flatMap((w) => w.ids),
       ),
-      claude.ids,
+      agreed.ids,
     ),
   );
   const { left, right } = data.story.objections;
@@ -252,6 +285,8 @@ test("Our wording stays even-handed", () => {
     read("model/page_text.json"),
     read("src/pages/Balance.tsx"),
     read("src/components/balance/Story.tsx"),
+    read("src/components/balance/Models.tsx"),
+    read("shared/balance-words.mjs"),
     ...presets.flatMap((p) => [presetTitle(p), presetDescription(p, start)]),
   ].join("\n");
   for (const banned of [

@@ -18,10 +18,13 @@ import {
   type Model,
 } from "../../shared/balance-model.mjs";
 import {
+  HEADLINE,
   MENU,
+  TRIES,
   balanceWord,
   changes,
   exact,
+  isFirstTest,
   money,
   percent,
   presetAbout,
@@ -30,7 +33,7 @@ import {
   type Preset,
 } from "../../shared/balance-words.mjs";
 import {
-  claude,
+  agreed,
   findPreset,
   noChanges,
   presets,
@@ -52,6 +55,7 @@ import {
   SplitBar,
   YearTable,
 } from "../components/balance/Result";
+import Models from "../components/balance/Models";
 import Story from "../components/balance/Story";
 import { EnvironmentContext } from "../environment";
 
@@ -77,12 +81,18 @@ function readView(url: string, model: Model): View {
     const { ids, dropped } = readPlan(model, u.searchParams.get("plan"));
     return { preset: matchPreset(ids), ids, dropped };
   }
-  const preset = findPreset(u.pathname.replace("/balance/", "")) ?? claude;
+  const preset = findPreset(u.pathname.replace("/balance/", "")) ?? agreed;
   return { preset, ids: preset.ids, dropped: 0 };
 }
 
 export default function Balance({ notify }: BalanceProps) {
+  const environment = useContext(EnvironmentContext);
   const { data, model, failed } = useBalance();
+  // The app draws this again after every address change.
+  const { pathname } = new URL(
+    typeof location === "undefined" ? environment.url : location.href,
+    "https://spending.wtf",
+  );
   if (failed)
     return (
       <div className="empty">
@@ -98,7 +108,11 @@ export default function Balance({ notify }: BalanceProps) {
         <p>Opening the budget…</p>
       </div>
     );
-  return <Page data={data} model={model} notify={notify} />;
+  return pathname === "/balance/models" ? (
+    <Models data={data} model={model} />
+  ) : (
+    <Page data={data} model={model} notify={notify} />
+  );
 }
 
 function Page({ data, model, notify }: Loaded & BalanceProps) {
@@ -231,17 +245,22 @@ function Page({ data, model, notify }: Loaded & BalanceProps) {
 
   return (
     <div className="bal-page" data-ready={ready || undefined}>
-      <Opening view={view} model={model} />
+      <Opening view={view} model={model} data={data} />
       <section className="bal-builder" id="build" aria-labelledby={panel}>
         <div className="bal-builder-head">
-          <h2 id={panel}>Your turn. Beat it.</h2>
+          <h2 id={panel}>
+            {agreed.deficit > 0
+              ? "Your turn. Finish it."
+              : "Your turn. Beat it."}
+          </h2>
           <p>
-            Turn anything on or off and watch 2036 change. Can you get to zero
-            with fewer than {claude.ids.length} changes, or by your own rules?
+            {agreed.deficit > 0
+              ? `The four models agree on ${changes(agreed.ids.length)}, and that leaves ${money(agreed.deficit)} to go. Turn anything on or off and get to zero your way.`
+              : `Turn anything on or off and watch 2036 change. Can you get to zero with fewer than ${changes(agreed.ids.length)}, or by your own rules?`}
           </p>
         </div>
         <nav className="bal-presets" aria-label="Ready-made plans">
-          {presets.map((p) => (
+          {listed(preset).map((p) => (
             <a
               key={p.slug}
               href={presetPath(p)}
@@ -352,6 +371,8 @@ function Page({ data, model, notify }: Loaded & BalanceProps) {
     </div>
   );
 }
+const listed = (open: Preset | null) =>
+  presets.filter((p) => !isFirstTest(p.slug) || p === open);
 const noSubscription = () => () => {};
 const leftOut = (view: View): Notice | null =>
   view.dropped
@@ -361,9 +382,18 @@ const leftOut = (view: View): Notice | null =>
       }
     : null;
 
-function Opening({ view, model }: { view: View; model: Model }) {
+function Opening({
+  view,
+  model,
+  data,
+}: {
+  view: View;
+  model: Model;
+  data: BalanceData;
+}) {
   const { preset, ids } = view;
-  const isClaude = preset === claude;
+  const main = preset === agreed;
+  const [fewest, most] = data.story.spread.changes;
   const end = scorePlan(model, ids);
   const deficit = end.deficit[LAST];
   const biggest = ids
@@ -375,9 +405,9 @@ function Opening({ view, model }: { view: View; model: Model }) {
   return (
     <section className="bal-opening">
       <h1>
-        {isClaude ? (
+        {main ? (
           <>
-            We asked Claude to balance the federal budget. <em>Five times.</em>
+            {HEADLINE[0]} <em>{HEADLINE[1]}</em>
           </>
         ) : !ids.length ? (
           "The federal budget, if nothing changes."
@@ -418,8 +448,10 @@ function Opening({ view, model }: { view: View; model: Model }) {
         {ids.length ? (
           <>
             <p className="bal-price-lead">
-              It takes {changes(ids.length)}, and {percent(end.taxShare!)} of
-              the savings come from taxes.
+              {main && deficit > 0
+                ? `Each try got to zero by itself, with ${fewest} to ${changes(most)}. The ${ids.length} that all four models agree on go ${percent(1 - deficit / noChanges.deficit)} of the way.`
+                : `It takes ${changes(ids.length)}.`}{" "}
+              {percent(end.taxShare!)} of the savings come from taxes.
             </p>
             <div>
               <p>
@@ -447,20 +479,23 @@ function Opening({ view, model }: { view: View; model: Model }) {
       </div>
       <p className="bal-opening-foot">
         <a className="btn dark" href="#build">
-          {isClaude ? "Change the plan" : "Change it yourself"}{" "}
+          {main && deficit > 0 ? "Finish the job" : "Change it yourself"}{" "}
           <ArrowDown size={17} aria-hidden="true" />
         </a>
         <span>
-          {isClaude
-            ? `Claude Opus 5.6 chose from the ${MENU}. This plan holds what at least 3 of its 5 tries picked. These are choices about values, not expert advice.`
+          {main
+            ? `${names(data)} each chose from the ${MENU}, ${TRIES.each} times. This plan holds what every one of them picked in more than half of its tries. These are choices about values, not expert advice.`
             : `All options come from the ${MENU}.`}
         </span>
       </p>
     </section>
   );
 }
+const names = (data: BalanceData) => list(data.story.models.map((m) => m.name));
 const lowerThe = (name: string) =>
-  name.startsWith("Claude") ? name : name[0].toLowerCase() + name.slice(1);
+  /^(Claude|GPT|Grok|Gemini)/.test(name)
+    ? name
+    : name[0].toLowerCase() + name.slice(1);
 
 /** Did it work, and how does it compare? No praise, just the score. */
 function Verdict({
@@ -480,6 +515,7 @@ function Verdict({
   const limit = data.story.feasibility.find(
     (f) => f.key === searchedLimit(activeRules),
   );
+  const [least, most] = data.story.spread.changes;
   const balanced = deficit <= 0;
   return (
     <p className="bal-verdict" data-testid="verdict">
@@ -490,9 +526,7 @@ function Verdict({
       {limit && !limit.reachesZero
         ? `Under your rules, no plan can, with the ${MENU}. The closest leaves ${exact(limit.best)}.`
         : custom && balanced
-          ? ids.length < claude.ids.length
-            ? `Claude’s shared plan took ${claude.ids.length}. The fewest that can do it is ${fewest}.`
-            : `Claude’s shared plan took ${claude.ids.length}.`
+          ? `The AI plans took ${least} to ${most}. The fewest that can do it is ${fewest}.`
           : null}
     </p>
   );

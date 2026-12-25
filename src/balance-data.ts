@@ -12,7 +12,7 @@ import { useSnapshot } from "./environment";
 export const presets = presetList as Preset[];
 export const findPreset = (slug: string) =>
   presets.find((p) => p.slug === slug);
-export const claude = findPreset("claude")!;
+export const agreed = findPreset("agreed")!;
 export const noChanges = findPreset("no-changes")!;
 
 export type Group = {
@@ -30,6 +30,26 @@ export type Feasible = {
   best: number;
   bestLowOverlap: number;
 };
+export type ModelInfo = {
+  key: string;
+  name: string;
+  short: string;
+  maker: string;
+  runs: number;
+};
+/** One try by one model, scored. */
+export type Try = {
+  ids: string[];
+  deficit: number;
+  pct: number;
+  debtPct: number;
+  tax: number;
+};
+export type ModelRuns = Omit<ModelInfo, "runs"> & {
+  id: string;
+  dropped: number;
+  runs: { n: number; balanced: Try; free: Try; goal: string }[];
+};
 export type BalanceData = ModelData & {
   source: string;
   draws: number;
@@ -41,10 +61,12 @@ export type BalanceData = ModelData & {
     who: { who: string; what: string; ids: string[] }[];
     objections: { left: string; right: string };
     feasibility: Feasible[];
-    runs: { goal: string; freeGoal: string; free: Omit<Preset, "slug"> }[];
+    /** In the same order as each option's votes. */
+    models: ModelInfo[];
+    spread: Record<"changes" | "deficit" | "tax", [number, number]>;
     revenuePct: number;
     higherRates: {
-      claude: number;
+      agreed: number;
       noChanges: number;
       tenYear2027: number;
       tenYear2027February: number;
@@ -53,6 +75,27 @@ export type BalanceData = ModelData & {
     sources: Record<string, string>;
   };
 };
+
+/** Every try, for /balance/models. The server includes the file; a menu visit fetches it. */
+export function useModelRuns() {
+  const included = useSnapshot<{ models: ModelRuns[] }>("balance-models");
+  const [loaded, setLoaded] = useState<{ models: ModelRuns[] }>();
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    if (included) return;
+    let current = true;
+    fetch("/data/balance-models.json")
+      .then((r) => readJSON<{ models: ModelRuns[] }>(r))
+      .then(
+        (d) => current && setLoaded(d),
+        () => current && setFailed(true),
+      );
+    return () => {
+      current = false;
+    };
+  }, [included]);
+  return { runs: (included ?? loaded)?.models, failed };
+}
 
 let request: Promise<BalanceData> | undefined;
 const load = () =>

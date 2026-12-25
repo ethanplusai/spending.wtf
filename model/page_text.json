@@ -168,17 +168,17 @@
     "23-military": "The $2 trillion cut doesn’t say what goes, so a specific military cut could already be part of it."
   },
   "who": [
-    { "who": "Everyone who shops, drives or heats a home", "what": "A 5% tax on most purchases, including food. Higher prices for gas, energy, alcohol and tobacco.", "ids": ["60a", "59a", "61a", "57b", "58b"] },
-    { "who": "Most working households", "what": "A 2% surtax on income above $20,000, or $40,000 for couples. Tax on job health plans that cost more than the median.", "ids": ["38a", "41a"] },
-    { "who": "High earners, investors and heirs", "what": "Social Security tax on all pay. Smaller deductions and retirement tax breaks. Higher tax on investments, some business income and gains left at death.", "ids": ["49a", "40d", "43", "44", "45", "46", "47b", "56", "62"] },
-    { "who": "Retirees and people on Medicare", "what": "Higher Part B premiums, smaller yearly raises, less for private Medicare plans, and lower Social Security for new retirees in the top half of earners.", "ids": ["10", "22", "15a", "17b"] },
-    { "who": "Hospitals and states", "what": "Lower Medicare payments to hospitals. Less federal Medicaid money for states. New state and local workers join Social Security.", "ids": ["9a", "12a", "14", "7a", "7b", "50"] },
-    { "who": "Corporations", "what": "A 23% tax rate, up from 21%, and full tax on foreign income.", "ids": ["51", "52"] },
-    { "who": "Farmers, federal workers, some veterans and the Navy", "what": "No main farm subsidies. Smaller raises. Limits on disability pay for veterans in households at $155,000 or more. A destroyer instead of a battleship.", "ids": ["1", "35a", "21", "26"] }
+    {"who": "Everyone who shops or heats a home", "what": "A 5% tax on most purchases, but not groceries, health care, new housing or college. Higher prices for energy and alcohol.", "ids": ["60b", "61a", "57b"]},
+    {"who": "Most working households", "what": "Every income tax rate goes up by 2 points. A further 2% tax on income above $20,000, or $40,000 for couples. Tax on job health plans that cost more than the median.", "ids": ["37a", "38a", "41a"]},
+    {"who": "High earners, investors and heirs", "what": "Social Security tax on all pay. Smaller deductions and retirement tax breaks. Higher tax on investments, some business income and gains left at death.", "ids": ["40d", "43", "44", "45", "46", "47b", "49a", "56", "62"]},
+    {"who": "Retirees and people on Medicare", "what": "Less for private Medicare plans, which could mean higher costs or fewer extras. Lower Social Security for new retirees in the top half of earners.", "ids": ["15a", "17c"]},
+    {"who": "Hospitals", "what": "Lower Medicare payments for clinic visits and some drugs. Slower growth in payments for training doctors.", "ids": ["9a", "12a", "14"]},
+    {"who": "Corporations", "what": "A 23% tax rate, up from 21%, and full tax on foreign income.", "ids": ["51", "52"]},
+    {"who": "Farmers and people with larger mortgages", "what": "No main farm subsidies. Higher borrowing costs on larger home loans.", "ids": ["1", "3c"]}
   ],
   "objections": {
-    "left": "It taxes groceries, gas and power, which take the biggest bite from people with the least, and gives them no refund. It raises Medicare premiums and slows Social Security raises. All of that buys a zero deficit, which a growing country doesn’t need.",
-    "right": "Four-fifths of it is tax increases, stacked on the same workers, savers and businesses, which could slow growth. It only trims the health and retirement programs that drive spending. And a new national sales tax would be easy to raise later."
+    "left": "It raises every income tax rate, taxes many workers’ health plans, and makes energy and most purchases cost more, with no rebate for people with the least. All of that chases a zero deficit, which a growing country doesn’t need. And it still falls short.",
+    "right": "More than nine-tenths of it is tax increases, stacked on the same workers, savers and businesses, which could slow growth. It only trims the health and retirement programs that drive spending. And after all of that, the budget still doesn’t balance."
   },
   "feasibility": [
     { "key": "spending_only", "rule": "Use spending options only" },

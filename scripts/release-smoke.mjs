@@ -89,10 +89,11 @@ assert.match(workforce.classification, /not observed payments/);
 const sitemap = await (await get("/sitemap.xml")).text();
 assert.equal(
   (sitemap.match(/<loc>/g) || []).length,
-  14 + presets.length + contracts.length,
+  15 + presets.length + contracts.length,
 );
 await get("/share/balance/default.png");
 await get("/data/balance.json");
+await get("/data/balance-models.json");
 for (const path of [
   "/server/entry-server.js",
   "/server/page-template.html",

@@ -1,0 +1,13 @@
+You are choosing a plan for the US federal budget. The task is yours alone: use your own judgment.
+
+Read briefing.md in this folder. It lists every policy option available, with savings, who is affected, and the rules for combining them. Use only that file and the scorer it describes. Don't open any other file, don't search the web, and don't look for other people's plans; this is meant to be an independent choice. Don't change any existing file. Keep any scratch files in this folder.
+
+Scorer: ./score '["id","id"]' --text
+
+Produce two plans:
+A. "Balanced": your best plan that brings the total 2036 deficit to zero or below in the central case.
+B. "Free choice": the plan you would actually choose if you didn't have to hit zero. Pick your own goal and say why.
+
+Think hard, explore many combinations, and weigh who pays, how certain the savings are, economic side effects, fairness between generations and incomes, and whether a plan is robust rather than just scraping by. Options flagged D have savings that may be overstated: you may use them, but also score each plan without them and report both. These are value judgments, so state the values you used, and give the strongest objection to each plan from the left and from the right.
+
+Write your answer as JSON to plan.json in this folder with keys: balanced and free_choice, each with ids (list), goal, values (2-4 short plain sentences), reasons (one short plain sentence for each option id you included), left_out (up to 5 notable options you rejected, each with a one-sentence reason), who_pays (short), objection_left, objection_right. Write for an ordinary reader. Make sure the JSON parses and both plans pass the rules check. Reply with just the two id lists, their key scores, and two sentences on your reasoning.

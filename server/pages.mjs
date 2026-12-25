@@ -114,6 +114,7 @@ export function installPages(app, root) {
       if (url.pathname.startsWith("/taxes"))
         names.push("taxes", "corporate-taxes");
       if (url.pathname.startsWith("/balance")) names.push("balance");
+      if (url.pathname === "/balance/models") names.push("balance-models");
       if (url.pathname.startsWith("/lifetime"))
         names.push("lifetime-contracts");
       for (const name of names) snapshots[name] = readData(name);

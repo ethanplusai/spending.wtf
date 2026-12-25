@@ -7,7 +7,7 @@ export type Baseline = {
   debt: number[];
   rate: number[];
 };
-export type Quote = { run: number; text: string };
+export type Quote = { model: string; run: number; text: string };
 export type Option = {
   id: string;
   option: number;
@@ -20,6 +20,8 @@ export type Option = {
   broadTax: boolean;
   benefitCut: boolean;
   dodPlan: boolean;
+  /** How many tries by each model picked it, in the order of story.models. */
+  votes: number[];
   why: Quote | null;
   whyNot: Quote | null;
 };

@@ -97,9 +97,9 @@ function Overview({
       >
         <span>
           <strong>
-            We asked Claude to balance the budget. <em>Five times.</em>
+            We asked four AIs to balance the budget. <em>100 times.</em>
           </strong>
-          <span>See what it chose, then try to beat it.</span>
+          <span>See what they all agree on, then finish the job.</span>
         </span>
         <ArrowUpRight size={44} aria-hidden="true" />
       </a>
