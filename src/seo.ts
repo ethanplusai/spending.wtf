@@ -1,6 +1,8 @@
 import presets from "../shared/balance-presets.json";
 import {
+  HEADLINE,
   MENU,
+  TRIES,
   balanceCards,
   money,
   presetDescription,
@@ -176,15 +178,22 @@ const balanceImage = (name: string) => ({
 });
 const balanceNotes = {
   question: "Does CBO recommend any of these plans?",
-  answer: `No. CBO priced each option and endorses none of them. Claude chose its own plans, a search found the others, and the rules for combining options are ours. Every result here is limited to the ${MENU}, and leaves out any effect on the wider economy.`,
+  answer: `No. CBO priced each option and endorses none of them. Four AI models chose their own plans, a search found the others, and the rules for combining options are ours. Every result here is limited to the ${MENU}, and leaves out any effect on the wider economy.`,
   source: "https://www.cbo.gov/publication/62259",
 };
 pageInfo["/balance"] = {
-  title: "We asked Claude to balance the federal budget. Five times.",
-  description: `The 2036 deficit is on track for ${money(start.deficit)}. See what Claude Opus 5.6 chose to get it to zero, who would pay, and try to do better.`,
+  title: HEADLINE.join(" "),
+  description: `The 2036 deficit is on track for ${money(start.deficit)}. See what Claude, GPT, Grok and Gemini all agree on, who would pay, and try to finish the job.`,
   ...balanceNotes,
   dataset: "balance",
   image: balanceImage("default"),
+};
+pageInfo["/balance/models"] = {
+  title: `Claude vs. GPT vs. Grok vs. Gemini: ${TRIES.all} federal budgets`,
+  description: `Each model tried to balance the budget ${TRIES.each} times with the same instructions. Compare every choice, where they agree and where they split.`,
+  ...balanceNotes,
+  dataset: "balance-models",
+  image: balanceImage("models"),
 };
 for (const preset of plans)
   pageInfo["/balance/" + preset.slug] = {

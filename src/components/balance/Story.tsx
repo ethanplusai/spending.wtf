@@ -1,25 +1,25 @@
 import type { ReactNode } from "react";
+import { ArrowRight } from "lucide-react";
 import { writePlan, type Model } from "../../../shared/balance-model.mjs";
 import {
   MENU,
+  TRIES,
   balanceWord,
   exact,
+  isFirstTest,
   percent,
   presetName,
 } from "../../../shared/balance-words.mjs";
 import {
-  claude,
-  findPreset,
+  agreed,
   noChanges,
   presets,
   type BalanceData,
 } from "../../balance-data";
+import VoteTable from "./VoteTable";
+import { splits } from "../../balance-votes";
 
-const RUNS = [1, 2, 3, 4, 5];
-const balancedRuns = RUNS.map((n) => findPreset(`run-${n}`)!);
 const say = (n: number) => `${exact(n)} ${balanceWord(n)}`;
-const span = (values: number[], show: (n: number) => string) =>
-  `${show(Math.min(...values))} to ${show(Math.max(...values))}`;
 
 export default function Story({
   data,
@@ -32,41 +32,21 @@ export default function Story({
 }) {
   const { story } = data;
   const option = (id: string) => model.byId.get(id)!;
-  const free = story.runs.map((r) => r.free);
-  const sharedFree = findPreset("claude-free")!;
-  const bySavings = claude.ids
+  const modelName = (key: string) =>
+    story.models.find((m) => m.key === key)!.name;
+  const bySavings = agreed.ids
     .map(option)
     .sort((a, b) => b.savings[9] - a.savings[9]);
-  const votes = (id: string) => balancedRuns.filter((r) => r.ids.includes(id));
-  const everyone = model.options.filter((o) => votes(o.id).length === 5);
-  const some = model.options.filter(
-    (o) => votes(o.id).length > 0 && votes(o.id).length < 5,
-  );
-  // What changes when zero is no longer the goal.
-  const freeOptions = new Map(
-    sharedFree.ids.map((i) => [option(i).option, option(i)]),
-  );
-  const gone = claude.ids
-    .map(option)
-    .filter(
-      (o) =>
-        !sharedFree.ids.includes(o.id) &&
-        !(data.titles[o.option] && freeOptions.has(o.option)),
-    );
-  const softened = claude.ids
-    .map(option)
-    .filter((o) => {
-      const other = freeOptions.get(o.option);
-      return data.titles[o.option] && other && other !== o;
-    })
-    .map((o) => ({ from: o, to: freeOptions.get(o.option)! }));
+  // Popular choices that at least one model didn't back.
+  const near = splits(data, model).slice(0, 8);
+  const short = agreed.deficit > 0;
 
   return (
     <div className="bal-story">
-      <Section title="What Claude’s shared plan does">
+      <Section title="What all four agree on">
         <p className="bal-lead">
-          Its five biggest choices, by savings in 2036. Most of the money comes
-          from a few of them.
+          The five biggest choices they share, by savings in 2036. Most of the
+          money comes from a few of them.
         </p>
         <ol className="bal-top" data-testid="top-five">
           {bySavings.slice(0, 5).map((o) => (
@@ -78,7 +58,7 @@ export default function Story({
                   Affects {o.affected[0].toLowerCase() + o.affected.slice(1)}.
                 </p>
                 <p className="bal-quote">
-                  Claude, run {o.why!.run}: “{o.why!.text}”
+                  {modelName(o.why!.model)}: “{o.why!.text}”
                 </p>
               </div>
             </li>
@@ -113,154 +93,36 @@ export default function Story({
         </dl>
       </Section>
 
-      <Section title="Where the five agreed, and where they didn’t">
+      <Section
+        title={
+          short
+            ? "Alone, each gets to zero. Together, they stop short."
+            : "Where they split"
+        }
+      >
         <p className="bal-lead">
-          All five runs reached zero, with{" "}
-          {span(
-            balancedRuns.map((r) => r.ids.length),
-            String,
-          )}{" "}
-          changes and{" "}
-          {span(
-            balancedRuns.map((r) => r.taxShare!),
-            percent,
-          )}{" "}
-          of savings from taxes. They got the same instructions and couldn’t see
-          each other’s work.
+          All {TRIES.all} tries reached zero, with {story.spread.changes[0]} to{" "}
+          {story.spread.changes[1]} changes and {percent(story.spread.tax[0])}{" "}
+          to {percent(story.spread.tax[1])} of savings from taxes. They got the
+          same instructions and couldn’t see each other’s work. These are the
+          most popular choices that at least one model didn’t back.
         </p>
-        <h3>{everyone.length} choices were in all five plans</h3>
-        <ul className="bal-all" data-testid="all-five">
-          {everyone.map((o) => (
-            <li key={o.id}>{o.name}</li>
-          ))}
-        </ul>
-        <details className="bal-split-votes">
-          <summary>
-            {some.length} choices were in some plans but not others
-          </summary>
-          <div
-            className="bal-scroll"
-            tabIndex={0}
-            role="region"
-            aria-label="Choices the five runs split on"
-          >
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Choice</th>
-                  {RUNS.map((n) => (
-                    <th scope="col" key={n}>
-                      Run {n}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {some.map((o) => (
-                  <tr key={o.id}>
-                    <th scope="row">{o.name}</th>
-                    {balancedRuns.map((r) => (
-                      <td
-                        key={r.slug}
-                        data-yes={r.ids.includes(o.id) || undefined}
-                      >
-                        {r.ids.includes(o.id) ? "Yes" : "–"}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </details>
-      </Section>
-
-      <Section title="What if it didn’t have to reach zero?">
-        <p className="bal-lead">
-          We also let each run pick its own goal. None of the five chose zero.
-          They left deficits of{" "}
-          {span(
-            free.map((f) => f.deficitPct),
-            (n) => n.toFixed(1) + "%",
-          )}{" "}
-          of GDP, small enough for debt to shrink next to the economy.
-        </p>
-        <div
-          className="bal-scroll"
-          tabIndex={0}
-          role="region"
-          aria-label="Each run’s two plans"
-        >
-          <table data-testid="free-table">
-            <thead>
-              <tr>
-                <th scope="col" />
-                <th scope="col">Told to reach zero</th>
-                <th scope="col">Free to choose</th>
-              </tr>
-            </thead>
-            <tbody>
-              {RUNS.map((n, i) => (
-                <tr key={n}>
-                  <th scope="row">Run&nbsp;{n}</th>
-                  <td>
-                    <Load
-                      ids={balancedRuns[i].ids}
-                      choose={choose}
-                      label={`Load run ${n}, told to reach zero`}
-                    >
-                      {say(balancedRuns[i].deficit)}
-                    </Load>
-                    <small>{balancedRuns[i].ids.length} changes</small>
-                  </td>
-                  <td>
-                    <Load
-                      ids={free[i].ids}
-                      choose={choose}
-                      label={`Load run ${n}, free to choose`}
-                    >
-                      {say(free[i].deficit)}
-                    </Load>
-                    <small>{free[i].ids.length} changes</small>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <div className="bal-pair">
-          <div>
-            <h3>What most runs dropped</h3>
-            <ul>
-              {gone.map((o) => (
-                <li key={o.id}>{o.name}</li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h3>What most runs made smaller</h3>
-            <ul>
-              {softened.map(({ from, to }) => (
-                <li key={from.id}>
-                  {to.name}
-                  <small>instead of: {from.name}</small>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        <VoteTable
+          rows={near}
+          models={story.models}
+          label="Popular choices the models split on"
+        />
         <p>
-          All five dropped the 5% tax on most purchases.{" "}
-          {free.filter((f) => f.ids.includes("60b")).length === 1
-            ? "One kept a narrower version that leaves out groceries and health care."
-            : ""}
+          <a className="btn dark" href="/balance/models">
+            Compare all four models <ArrowRight size={17} aria-hidden="true" />
+          </a>
         </p>
       </Section>
 
       <Section title="The strongest case against it">
         <p className="bal-lead">
-          Each run also had to argue against its own plan. These are the main
-          objections, in our words.
+          Every try also had to argue against its own plan. These are the main
+          objections to the shared one, in our words.
         </p>
         <div className="bal-pair bal-objections" data-testid="objections">
           <div>
@@ -333,10 +195,10 @@ export default function Story({
         <h2>How we did this, and its limits</h2>
         <div className="bal-limits">
           <p className="bal-lead">
-            These are choices about values, not an expert recommendation. Five
-            runs of one model agreeing doesn’t make them right, because all five
-            share the same training. CBO, the Congressional Budget Office,
-            doesn’t endorse any option.
+            These are choices about values, not an expert recommendation. Four
+            models agreeing doesn’t make them right. They learned from much of
+            the same writing, so they can share the same blind spots. CBO, the
+            Congressional Budget Office, doesn’t endorse any option.
           </p>
           <ul>
             <li>
@@ -376,8 +238,8 @@ export default function Story({
               for 10-year Treasury rates in 2027 went from{" "}
               {story.higherRates.tenYear2027February}% to{" "}
               {story.higherRates.tenYear2027}%. In our test with the higher
-              rates, Claude’s shared plan ends 2036 with a{" "}
-              {say(story.higherRates.claude)} instead of a {say(claude.deficit)}
+              rates, the shared plan ends 2036 with a{" "}
+              {say(story.higherRates.agreed)} instead of a {say(agreed.deficit)}
               .
             </li>
             <li>
@@ -404,7 +266,7 @@ export default function Story({
               </thead>
               <tbody>
                 {presets
-                  .filter((p) => p !== noChanges)
+                  .filter((p) => p !== noChanges && !isFirstTest(p.slug))
                   .map((p) => (
                     <tr key={p.slug}>
                       <th scope="row">{presetName(p.slug)}</th>
@@ -416,7 +278,7 @@ export default function Story({
             </table>
           </div>
           <p>
-            The model, the five runs and the tests are{" "}
+            The calculation, all {TRIES.all} tries and the tests are{" "}
             <a href="https://github.com/ethanplusai/spending.wtf/tree/main/model">
               open source
             </a>
@@ -429,7 +291,13 @@ export default function Story({
   );
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+export function Section({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) {
   return (
     <section className="bal-section">
       <h2>{title}</h2>

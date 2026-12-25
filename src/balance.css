@@ -901,13 +901,6 @@
   font-weight: 600;
   line-height: 1.35;
 }
-.bal-all {
-  columns: 2;
-  column-gap: 40px;
-}
-.bal-all li {
-  break-inside: avoid;
-}
 .bal-page td[data-yes] {
   font-weight: 700;
 }
@@ -967,6 +960,146 @@
   text-decoration: underline;
   text-decoration-thickness: 3px;
   text-underline-offset: 6px;
+}
+
+.bal-models-opening .bal-lead {
+  max-width: 62ch;
+  margin-top: 24px;
+  font-size: clamp(20px, 1.8vw, 25px);
+  line-height: 1.38;
+  letter-spacing: -0.02em;
+}
+.bal-page .bal-votes td {
+  min-width: 78px;
+  padding: 10px 4px;
+  text-align: center;
+  vertical-align: middle;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  border: 2px solid var(--paper);
+  background: #f3f3f6;
+}
+/* One hue, light to dark. The number in each cell says the same thing. */
+.bal-page .bal-votes td[data-step="0"] {
+  color: var(--muted);
+}
+.bal-page .bal-votes td[data-step="1"] {
+  background: #fde3e7;
+}
+.bal-page .bal-votes td[data-step="2"] {
+  background: #fac5cd;
+}
+.bal-page .bal-votes td[data-step="3"] {
+  background: #f59aa8;
+}
+.bal-page .bal-votes td[data-step="4"] {
+  background: #d21f37;
+  color: #fff;
+}
+.bal-page .bal-votes td[data-step="5"] {
+  background: #9c1024;
+  color: #fff;
+}
+.bal-page .bal-votes thead th:not(:first-child) {
+  padding-left: 4px;
+  padding-right: 4px;
+  text-align: center;
+}
+.bal-page .bal-version-row th {
+  padding-left: 22px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.bal-section th small {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+}
+.bal-who dd ul {
+  margin: 4px 0 14px;
+}
+.bal-section td a,
+.bal-section p a:not(.btn),
+.bal-section li a,
+.bal-tries th a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.bal-dots {
+  margin: 0 0 20px;
+}
+.bal-dots figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.bal-dots figcaption span {
+  font-weight: 400;
+  color: var(--muted);
+}
+.bal-dots-row {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  align-items: end;
+}
+.bal-dots-row b {
+  font-size: 16px;
+  padding-bottom: 8px;
+}
+.bal-dots-plot {
+  position: relative;
+  margin: 0 14px;
+  border-bottom: 1px solid var(--ink);
+}
+.bal-dots-plot i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+}
+.bal-dots-plot a {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  background: var(--red);
+}
+.bal-dots-plot a:hover {
+  z-index: 1;
+  background: var(--ink);
+}
+.bal-dots-axis {
+  position: relative;
+  height: 28px;
+  margin: 6px 14px 0;
+}
+.bal-dots-axis span {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 14px;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.bal-dots-axis span:last-child {
+  transform: translateX(calc(14px - 100%));
+}
+.bal-tries summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
 }
 
 @media (max-width: 960px) {
@@ -1084,8 +1217,20 @@
   .bal-pair {
     grid-template-columns: 1fr;
   }
-  .bal-all {
-    columns: 1;
+  .bal-dots-row {
+    grid-template-columns: 62px 1fr;
+  }
+  .bal-dots-plot a {
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+    border-width: 1px;
+  }
+  .bal-compare {
+    min-width: 640px;
+  }
+  .bal-dots-axis span:nth-child(even) {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -2,7 +2,7 @@ import { useId, useState } from "react";
 import { ChevronDown, Search, Undo2 } from "lucide-react";
 import type { Model, Option } from "../../../shared/balance-model.mjs";
 import { exact } from "../../../shared/balance-words.mjs";
-import type { BalanceData } from "../../balance-data";
+import type { BalanceData, ModelInfo } from "../../balance-data";
 import { brokenRule, rules, type RuleKey } from "../../balance-rules";
 
 /** One line in the list: a single option, or several versions of one option. */
@@ -171,6 +171,7 @@ export default function OptionList({
                     key={row.key}
                     row={row}
                     explain={data.explain[row.versions[0].option]}
+                    models={data.story.models}
                     ids={ids}
                     activeRules={activeRules}
                     notice={notice?.at === row.key ? notice : null}
@@ -190,6 +191,7 @@ export default function OptionList({
 function OptionRow({
   row,
   explain,
+  models,
   ids,
   activeRules,
   notice,
@@ -198,6 +200,7 @@ function OptionRow({
 }: {
   row: Row;
   explain?: string;
+  models: ModelInfo[];
   ids: string[];
   activeRules: RuleKey[];
   notice: Notice | null;
@@ -212,6 +215,7 @@ function OptionRow({
   const locked = !allowed.length;
   const several = versions.length > 1;
   const about = chosen ?? versions[0];
+  const modelName = (key: string) => models.find((m) => m.key === key)!.name;
   const everyId = versions.map((o) => o.id);
   return (
     <li className="bal-option" data-on={chosen ? "" : undefined}>
@@ -278,16 +282,23 @@ function OptionRow({
         <div className="bal-details">
           {explain && <p>{explain}</p>}
           {about.caveat && <p>{about.caveat}</p>}
+          <p>
+            <b>{several ? "This version was picked by" : "Picked by"}</b>{" "}
+            {models
+              .map((m, i) => `${m.short} ${about.votes[i]} of ${m.runs}`)
+              .join(", ")}
+            .
+          </p>
           {about.why && (
             <p>
-              <b>Why Claude picked it</b> (run {about.why.run}): “
-              {about.why.text}”
+              <b>Why {modelName(about.why.model)} picked it</b> (try{" "}
+              {about.why.run}): “{about.why.text}”
             </p>
           )}
           {about.whyNot && (
             <p>
-              <b>Why Claude left it out</b> (run {about.whyNot.run}): “
-              {about.whyNot.text}”
+              <b>Why {modelName(about.whyNot.model)} left it out</b> (try{" "}
+              {about.whyNot.run}): “{about.whyNot.text}”
             </p>
           )}
           <a href={about.url} target="_blank" rel="noreferrer">

@@ -12,11 +12,14 @@ export type Preset = {
   chanceStable: number;
 };
 export const MENU: string;
+export const TRIES: { each: number; all: number };
+export const HEADLINE: [string, string];
 export function money(billions: number): string;
 export function exact(billions: number): string;
 export function balanceWord(billions: number): "surplus" | "deficit";
 export function percent(share: number): string;
 export function changes(n: number): string;
+export function isFirstTest(slug: string): boolean;
 export function presetName(slug: string): string;
 export function presetAbout(slug: string): string;
 export function presetTitle(preset: Preset): string;
@@ -30,7 +33,7 @@ export type CardWords = {
 };
 export const CARD_VERSION: number;
 export function cardWords(
-  kind: "custom" | "default" | "preset",
+  kind: "custom" | "default" | "models" | "preset",
   preset: Preset | null,
   start: Preset,
 ): CardWords;

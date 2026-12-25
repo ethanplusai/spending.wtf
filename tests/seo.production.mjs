@@ -48,6 +48,7 @@ test("All canonical pages contain server HTML, unique metadata and parseable str
     "/taxes/geography",
     "/taxes/corporations",
     "/balance",
+    "/balance/models",
     ...presets.map((p) => "/balance/" + p.slug),
     "/lifetime",
     ...contracts.map((c) => "/lifetime/" + c.slug),
@@ -78,7 +79,12 @@ test("All canonical pages contain server HTML, unique metadata and parseable str
       assert.match(body, /675,602/);
     }
     if (path.startsWith("/balance")) {
-      assert.match(body, /\$3\.2 trillion/);
+      if (path === "/balance/models") {
+        for (const name of [/Claude Opus/, /GPT-/, /Grok/, /Gemini/])
+          assert.match(body, name);
+        // Every try links to its plan, once per kind of plan, in the list view.
+        assert.equal((body.match(/, try <!-- -->\d+<\/a>/g) || []).length, 200);
+      } else assert.match(body, /\$3\.2 trillion/);
       const image = html.match(/property="og:image" content="([^"]+)"/)[1];
       assert.match(image, /\/share\/balance\/[a-z0-9-]+\.png$/);
       const card = await fetch(base + new URL(image).pathname);
@@ -147,7 +153,7 @@ test("Private state, staging and filtered URLs are noindex; sitemap omits them",
   const xml = await (await fetch(base + "/sitemap.xml")).text();
   assert.equal(
     (xml.match(/<loc>/g) || []).length,
-    14 + presets.length + contracts.length,
+    15 + presets.length + contracts.length,
   );
   assert.doesNotMatch(xml, /notebook|\?view/);
   assert.match(xml, /taxes\/corporations/);

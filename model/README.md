@@ -17,8 +17,19 @@ Combines CBO's published options for reducing the deficit and tests whether they
 | `montecarlo.py` | 40,000 simulated futures |
 | `optimize.py` | Exact search. Writes `results/plans.json` |
 | `make_briefing.py` | Writes `briefing.md`, a summary for someone choosing a plan |
+| `collect_runs.py` | Checks the plans the AI models handed in, saves them in `results/models/`, and works out what they agree on |
 | `make_page.py`, `page_text.json` | Builds the data file for spending.wtf/balance, with its wording |
 | `tests/` | Checks against CBO, and a second calculation of the main results |
+
+## The models' tries
+
+`results/models/` holds 25 tries each by four models, and `prompt.txt`, the instructions they all got. Each try started in a new folder with only the briefing, the data files and the scoring tool. Web search, saved memory and personal instructions were off. Reasoning effort was set to high.
+
+Claude Opus 5.6 ran in Claude Code, GPT-6.3 Astra in Codex, and Grok 4.7 and Gemini 4 Neon in Grok Build.
+
+A model backs a change when it picks it in more than half of its tries. The shared plan holds the changes all four back. When they back different versions of one option, the version with the most votes wins. We set this rule before looking at the results.
+
+`results/runs/` holds an earlier test: five tries by Claude alone.
 
 ## Sources
 

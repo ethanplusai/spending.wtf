@@ -1,9 +1,17 @@
 import AxeBuilder from "@axe-core/playwright";
 import { test, expect, type Page } from "@playwright/test";
 import fs from "node:fs";
-const presets: { slug: string; ids: string[] }[] = JSON.parse(
-  fs.readFileSync("shared/balance-presets.json", "utf8"),
-);
+const presets: {
+  slug: string;
+  ids: string[];
+  deficit: number;
+  debtPct: number;
+}[] = JSON.parse(fs.readFileSync("shared/balance-presets.json", "utf8"));
+const agreed = presets.find((p) => p.slug === "agreed")!;
+const billions = (n: number) =>
+  `$${Math.round(Math.abs(n)).toLocaleString("en-US")} billion`;
+// Plans from the first test keep their links but aren't in the row of ready-made plans.
+const listed = presets.filter((p) => !/^(claude|run-)/.test(p.slug));
 const result = (page: Page) => page.getByTestId("result").locator(".bal-sr");
 const option = (page: Page, name: string) =>
   page.getByRole("switch", { name, exact: true });
@@ -17,28 +25,31 @@ async function open(page: Page, path = "/balance") {
 const openGroup = (page: Page, name: RegExp) =>
   page.locator(".bal-group").getByRole("button", { name }).click();
 
-test("The page opens on the problem and on Claude's plan", async ({ page }) => {
+test("The page opens on the problem and on what all four models agree on", async ({
+  page,
+}) => {
   await open(page);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "We asked Claude to balance the federal budget. Five times.",
+    "We asked four AI models to balance the federal budget. 100 times.",
   );
   await expect(page.locator(".bal-versus")).toContainText(
     "$3.2 trillion deficit",
   );
   await expect(page.locator(".bal-versus")).toContainText(
-    "$96 billion surplus",
+    `${billions(agreed.deficit)} ${agreed.deficit > 0 ? "deficit" : "surplus"}`,
   );
-  await expect(result(page)).toHaveText("$96 billion");
-  await expect(page.getByTestId("debt")).toHaveText("75.9% of GDP");
+  await expect(result(page)).toHaveText(billions(agreed.deficit));
+  await expect(page.getByTestId("debt")).toHaveText(
+    `${agreed.debtPct.toFixed(1)}% of GDP`,
+  );
   await expect(page.getByTestId("odds")).toContainText(
     "40,000 simulated futures",
   );
   await expect(page.getByTestId("top-five").getByRole("listitem")).toHaveCount(
     5,
   );
-  await expect(page.getByTestId("all-five").getByRole("listitem")).toHaveCount(
-    18,
-  );
+  await page.getByRole("link", { name: "Compare all four models" }).click();
+  await expect(page).toHaveURL(/\/balance\/models$/);
 });
 
 test("Switches change the result, the address and the spoken summary", async ({
@@ -67,8 +78,8 @@ test("Every ready-made plan loads, and Back returns to the last one", async ({
 }) => {
   await open(page);
   const plans = page.getByRole("navigation", { name: "Ready-made plans" });
-  await expect(plans.getByRole("link")).toHaveCount(presets.length);
-  for (const [i, p] of presets.entries()) {
+  await expect(plans.getByRole("link")).toHaveCount(listed.length);
+  for (const [i, p] of listed.entries()) {
     await plans.getByRole("link").nth(i).click();
     await expect(page).toHaveURL(new RegExp(`/balance/${p.slug}$`));
     await expect(page.getByTestId("verdict")).toContainText(
@@ -76,9 +87,9 @@ test("Every ready-made plan loads, and Back returns to the last one", async ({
     );
   }
   await page.goBack();
-  await expect(page).toHaveURL(new RegExp(`/balance/${presets.at(-2)!.slug}$`));
+  await expect(page).toHaveURL(new RegExp(`/balance/${listed.at(-2)!.slug}$`));
   await expect(page.getByTestId("verdict")).toContainText(
-    presets.at(-2)!.ids.length + " changes",
+    listed.at(-2)!.ids.length + " changes",
   );
 });
 
@@ -140,8 +151,12 @@ test("Search and filters find options", async ({ page }) => {
   await page.getByLabel("Search the options").fill("zebra");
   await expect(page.getByText("No options match “zebra”.")).toBeVisible();
   await page.getByLabel("Search the options").fill("");
-  await page.getByRole("button", { name: "Turned on (32)" }).click();
-  await expect(page.getByRole("switch", { checked: true })).toHaveCount(32);
+  await page
+    .getByRole("button", { name: `Turned on (${agreed.ids.length})` })
+    .click();
+  await expect(page.getByRole("switch", { checked: true })).toHaveCount(
+    agreed.ids.length,
+  );
   await expect(page.getByRole("switch", { checked: false })).toHaveCount(0);
 });
 
@@ -189,13 +204,13 @@ test("Tables load a plan, and the menu returns to the main page", async ({
     .getByRole("link", { name: "Balance it" })
     .click();
   await expect(page).toHaveURL(/\/balance$/);
-  await expect(result(page)).toHaveText("$96 billion");
+  await expect(result(page)).toHaveText(billions(agreed.deficit));
 });
 
 test("The home page leads here", async ({ page }) => {
   await page.goto("/");
   await page
-    .getByRole("link", { name: /We asked Claude to balance the budget/ })
+    .getByRole("link", { name: /We asked four AIs to balance the budget/ })
     .click();
   await ready(page);
   await expect(page).toHaveURL(/\/balance$/);
@@ -212,6 +227,45 @@ test("Reduced motion skips the counting", async ({ page }) => {
   );
 });
 
+test("The comparison shows every try, and each one opens as a plan", async ({
+  page,
+}) => {
+  await page.goto("/balance/models");
+  await expect(page.getByTestId("dots-balanced").locator("a")).toHaveCount(100);
+  await expect(page.getByTestId("dots-free").locator("a")).toHaveCount(100);
+  const list = page.locator(".bal-tries").first();
+  await list.getByText("See all 100 as a list").click();
+  await expect(list.getByRole("link")).toHaveCount(100);
+  await list.getByRole("link", { name: "Grok, try 3", exact: true }).click();
+  await ready(page);
+  await expect(page).toHaveURL(/\/balance\?plan=/);
+  await expect(page.locator(".bal-versus")).toContainText("surplus");
+});
+
+test("The first test's plans still open from old links", async ({ page }) => {
+  await open(page, "/balance/claude");
+  await expect(result(page)).toHaveText("$96 billion");
+});
+
+for (const width of [1280, 390])
+  test(`The comparison has no accessibility problems or sideways scrolling at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/balance/models");
+    for (const list of await page.locator(".bal-tries summary").all())
+      await list.click();
+    const audit = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(
+      audit.violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
+    ).toEqual([]);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+  });
+
 for (const width of [1280, 390])
   test(`No accessibility problems or sideways scrolling at ${width}px`, async ({
     page,
@@ -226,7 +280,6 @@ for (const width of [1280, 390])
       .getByRole("button", { name: "Details: Retire the F-22 fighter" })
       .click();
     await page.getByText("Every year in numbers").click();
-    await page.getByText("in some plans but not others").click();
     const audit = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
       .analyze();

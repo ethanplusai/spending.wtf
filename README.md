@@ -134,10 +134,11 @@ Use `rank_corporate_taxes` / `GET /api/v1/corporations` and `estimate_employee_t
 
 ### Balance the budget
 
-`/balance` shows what Claude Opus 5.6 chose when asked to balance the 2036 federal budget five times, and lets visitors build their own plan from the 64 options CBO priced. The calculation and its sources are documented in [model/README.md](model/README.md) and [model/SPEC.md](model/SPEC.md).
+`/balance` shows what four AI models agree on after each tried 25 times to balance the 2036 federal budget, and lets visitors build their own plan from the 64 options CBO priced. The calculation and its sources are documented in [model/README.md](model/README.md) and [model/SPEC.md](model/SPEC.md).
 
+- `/balance/models` compares all 100 tries by Claude Opus 5.6, GPT-6.3 Astra, Grok 4.7 and Gemini 4 Neon.
 - `shared/balance-model.mjs` is the browser scorer. Tests hold it to the Python model's results.
-- `python make_page.py`, run in `model/`, rebuilds `public/data/balance.json` and `shared/balance-presets.json`. The page's wording for options is in `model/page_text.json`.
+- `python make_page.py`, run in `model/`, rebuilds `public/data/balance.json`, `public/data/balance-models.json` and `shared/balance-presets.json`. The page's wording for options is in `model/page_text.json`.
 - `npm run balance:images` then redraws the share images. Tests fail if either step was skipped.
 
 ### What a lifetime of taxes could pay for
