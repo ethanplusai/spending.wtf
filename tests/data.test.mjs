@@ -62,7 +62,14 @@ test("debt components reconcile to total at the reported date", () => {
 });
 test("award snapshots preserve source IDs, finite amounts, and provenance", () => {
   const j = read("awards");
-  assert.equal(j.data.length, 49);
+  // The source can list an award twice, so the unique count varies by refresh.
+  const raw = read("awards-raw").data;
+  assert.equal(raw.length, 50);
+  assert.deepEqual(
+    j.data.map((r) => r.generated_internal_id),
+    [...new Set(raw.map((r) => r.generated_internal_id))],
+  );
+  assert.ok(j.data.length >= 40);
   assert.match(j.source, /api.usaspending.gov/);
   assert.ok(j.retrievedAt);
   assert.equal(

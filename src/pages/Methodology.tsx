@@ -175,17 +175,18 @@ function Methodology() {
         <details open>
           <summary>Freshness, revisions, and unavailable data</summary>
           <p>
-            Bundled source snapshots were retrieved September 5, 2026. Debt
-            attempts a live refresh when the overview opens; live contract
-            searches are explicit. Live provider responses are cached for five
-            minutes with their retrieval timestamps. Snapshot and source
-            observation dates are different: an older observation does not
-            become current when downloaded again. Historical figures can be
-            revised. Where Treasury reports more than one historical observation
-            for a year (1843), the annual chart uses the later date. Monthly
-            budget charts use the same publication vintage as their annual
-            total. The money map uses OMB FY 2027 revisions; those can differ
-            from the Treasury MTS vintage on the overview.
+            Bundled source snapshots are refreshed periodically, and each file
+            records when it was retrieved. Debt attempts a live refresh when the
+            overview opens; live contract searches are explicit. Live provider
+            responses are cached for five minutes with their retrieval
+            timestamps. Snapshot and source observation dates are different: an
+            older observation does not become current when downloaded again.
+            Historical figures can be revised. Where Treasury reports more than
+            one historical observation for a year (1843), the annual chart uses
+            the later date. Monthly budget charts use the same publication
+            vintage as their annual total. The money map uses OMB FY 2027
+            revisions; those can differ from the Treasury MTS vintage on the
+            overview.
           </p>
           <p>
             Failed live searches display an error and retain the previously

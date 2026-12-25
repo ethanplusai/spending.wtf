@@ -56,7 +56,15 @@ test("expanded snapshots preserve award groups, source filters, geography scope 
   assert.equal(countries.query.scope, "place_of_performance");
   assert.equal(countries.query.filters.place_of_performance_scope, "foreign");
   assert.ok(countries.data.length > 150);
-  assert.ok(read("explore-all-counts").data.grants > 500000);
+  // The source revises these counts, so only reject empty or partial responses.
+  const counts = read("explore-all-counts").data;
+  for (const [kind, floor] of Object.entries({
+    contracts: 1e6,
+    direct_payments: 1e6,
+    grants: 1e5,
+    other: 1e5,
+  }))
+    assert.ok(counts[kind] > floor, `${kind}: ${counts[kind]}`);
 });
 test("combined award search federates disjoint source groups and preserves per-group pagination", async (t) => {
   const calls = [];

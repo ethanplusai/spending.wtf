@@ -336,6 +336,8 @@ test("entrance motion respects reduced motion and scroll reveals leave controls 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.locator(".debt-bars button")).toHaveCount(55);
+  await page.locator(".debt-bars button").last().click();
+  await expect(page.locator(".debt-readout")).toContainText("FISCAL YEAR 2025");
   expect(
     await page
       .locator(".debt-bars button")
