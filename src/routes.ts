@@ -2,6 +2,7 @@ import type { Page } from "./data";
 export const routes: Record<Page, string> = {
   overview: "/",
   budget: "/budget",
+  balance: "/balance",
   contracts: "/awards",
   atlas: "/funding",
   history: "/debt",
@@ -14,6 +15,7 @@ export const routes: Record<Page, string> = {
 };
 export function pageFromURL(url: string): Page {
   const u = new URL(url, "https://spending.wtf");
+  if (u.pathname.startsWith("/balance/")) return "balance";
   const legacy = u.searchParams.get("view");
   if (legacy && legacy in routes) return legacy as Page;
   return (

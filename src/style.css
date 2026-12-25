@@ -5603,6 +5603,12 @@ header nav {
     display: none;
   }
 }
+/* Every menu item still fits on one line just above the mobile menu. */
+@media (min-width: 801px) and (max-width: 860px) {
+  header nav {
+    gap: 9px;
+  }
+}
 @media (max-width: 760px) {
   .tax-page {
     padding-top: 40px;

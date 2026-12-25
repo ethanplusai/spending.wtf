@@ -1,7 +1,7 @@
 import { useContext, useEffect, useMemo, useState } from "react";
 import { EnvironmentContext } from "../environment";
 import { useContracts } from "../lifetime-contracts";
-import { contractInfo, findContract, pageInfo } from "../seo";
+import { contractInfo, findContract, infoFor, pageInfo } from "../seo";
 import { pageURL, pageFromURL } from "../routes";
 export default function AnswerNotes({ route }: { route: string }) {
   const env = useContext(EnvironmentContext);
@@ -18,7 +18,8 @@ export default function AnswerNotes({ route }: { route: string }) {
     const contract = findContract(contracts, path);
     return contract
       ? contractInfo(contract)
-      : (pageInfo[path] ?? pageInfo[pageURL(pageFromURL(url))]);
+      : (infoFor(new URL(url, "https://spending.wtf")) ??
+          pageInfo[pageURL(pageFromURL(url))]);
   }, [url, path, contracts]);
   useEffect(() => {
     document.title = info.title + " | spending.wtf";

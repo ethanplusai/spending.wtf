@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import presets from "../shared/balance-presets.json" with { type: "json" };
 import fs from "node:fs";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
@@ -37,6 +38,8 @@ const routes = [
   "/taxes/income",
   "/taxes/geography",
   "/taxes/corporations",
+  "/balance",
+  ...presets.map((p) => "/balance/" + p.slug),
   "/lifetime",
   "/lifetime/lobster-tails",
 ];
@@ -84,7 +87,12 @@ const workforce = await (
 assert.equal(workforce.rows[0].estimate.employeeIncomeTax, 1406250000);
 assert.match(workforce.classification, /not observed payments/);
 const sitemap = await (await get("/sitemap.xml")).text();
-assert.equal((sitemap.match(/<loc>/g) || []).length, 13 + contracts.length);
+assert.equal(
+  (sitemap.match(/<loc>/g) || []).length,
+  14 + presets.length + contracts.length,
+);
+await get("/share/balance/default.png");
+await get("/data/balance.json");
 for (const path of [
   "/server/entry-server.js",
   "/server/page-template.html",

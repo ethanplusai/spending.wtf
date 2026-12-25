@@ -1,3 +1,12 @@
+import presets from "../shared/balance-presets.json";
+import {
+  MENU,
+  balanceCards,
+  money,
+  presetDescription,
+  presetTitle,
+  type Preset,
+} from "../shared/balance-words.mjs";
 import type { Contract } from "../shared/lifetime-tax.mjs";
 
 export type PageInfo = {
@@ -8,6 +17,8 @@ export type PageInfo = {
   source: string;
   dataset?: string;
   image?: { path: string; alt: string };
+  /** Link previews keep the query, because it holds what was shared. */
+  sharesQuery?: boolean;
 };
 export const pageInfo: Record<string, PageInfo> = {
   "/": {
@@ -155,6 +166,46 @@ export const pageInfo: Record<string, PageInfo> = {
     dataset: "corporate-taxes",
   },
 };
+
+const plans = presets as Preset[];
+const start = plans.find((p) => p.slug === "no-changes")!;
+const cards = balanceCards(plans);
+const balanceImage = (name: string) => ({
+  path: `/share/balance/${name}.png`,
+  alt: `${cards[name].head} ${cards[name].foot}`,
+});
+const balanceNotes = {
+  question: "Does CBO recommend any of these plans?",
+  answer: `No. CBO priced each option and endorses none of them. Claude chose its own plans, a search found the others, and the rules for combining options are ours. Every result here is limited to the ${MENU}, and leaves out any effect on the wider economy.`,
+  source: "https://www.cbo.gov/publication/62259",
+};
+pageInfo["/balance"] = {
+  title: "We asked Claude to balance the federal budget. Five times.",
+  description: `The 2036 deficit is on track for ${money(start.deficit)}. See what Claude Opus 5.6 chose to get it to zero, who would pay, and try to do better.`,
+  ...balanceNotes,
+  dataset: "balance",
+  image: balanceImage("default"),
+};
+for (const preset of plans)
+  pageInfo["/balance/" + preset.slug] = {
+    title: presetTitle(preset),
+    description: presetDescription(preset, start.deficit),
+    ...balanceNotes,
+    image: balanceImage(preset.slug),
+  };
+/** A visitor's own plan, such as /balance?plan=1.7a.60b. */
+const customPlanInfo: PageInfo = {
+  title: "Here’s a plan for the federal budget. Beat it.",
+  description: `The 2036 deficit is on track for ${money(start.deficit)}. Open this plan, change anything and see if you can get closer to zero.`,
+  ...balanceNotes,
+  image: balanceImage("custom"),
+  sharesQuery: true,
+};
+export function infoFor(url: URL): PageInfo | undefined {
+  return url.pathname === "/balance" && url.searchParams.has("plan")
+    ? customPlanInfo
+    : pageInfo[url.pathname];
+}
 
 export const shareLine = (contract: Contract) =>
   `A lifetime of taxes. ${contract.headline}.`;

@@ -69,7 +69,7 @@ export function installPages(app, root) {
   );
   app.get("/{*path}", async (req, res, next) => {
     try {
-      const { render, pageInfo, contractInfo, findContract, routes } =
+      const { render, infoFor, contractInfo, findContract, routes } =
         await load();
       const url = new URL(req.originalUrl, origin),
         legacy = url.searchParams.get("view");
@@ -85,7 +85,7 @@ export function installPages(app, root) {
       const contract = url.pathname.startsWith("/lifetime/")
         ? findContract(readData("lifetime-contracts").data, url.pathname)
         : null;
-      const info = contract ? contractInfo(contract) : pageInfo[url.pathname];
+      const info = contract ? contractInfo(contract) : infoFor(url);
       if (!info)
         return res
           .status(404)
@@ -113,6 +113,7 @@ export function installPages(app, root) {
         );
       if (url.pathname.startsWith("/taxes"))
         names.push("taxes", "corporate-taxes");
+      if (url.pathname.startsWith("/balance")) names.push("balance");
       if (url.pathname.startsWith("/lifetime"))
         names.push("lifetime-contracts");
       for (const name of names) snapshots[name] = readData(name);
@@ -222,7 +223,7 @@ export function installPages(app, root) {
       const imageDetails = info.image
         ? `<meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="${escape(info.image.alt)}"/><meta name="twitter:image:alt" content="${escape(info.image.alt)}"/>`
         : "";
-      const metadata = `<meta name="description" content="${escape(info.description)}"/><link rel="canonical" href="${escape(canonical)}"/><meta name="robots" content="${noindex ? "noindex,follow" : "index,follow,max-image-preview:large"}"/><meta property="og:type" content="website"/><meta property="og:site_name" content="spending.wtf"/><meta property="og:title" content="${escape(info.title)}"/><meta property="og:description" content="${escape(info.description)}"/><meta property="og:url" content="${escape(canonical)}"/><meta property="og:image" content="${escape(image)}"/>${imageDetails}<meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="${escape(info.title)}"/><meta name="twitter:description" content="${escape(info.description)}"/><meta name="twitter:image" content="${escape(image)}"/><script type="application/ld+json">${json({ "@context": "https://schema.org", "@graph": graph })}</script>`;
+      const metadata = `<meta name="description" content="${escape(info.description)}"/><link rel="canonical" href="${escape(canonical)}"/><meta name="robots" content="${noindex ? "noindex,follow" : "index,follow,max-image-preview:large"}"/><meta property="og:type" content="website"/><meta property="og:site_name" content="spending.wtf"/><meta property="og:title" content="${escape(info.title)}"/><meta property="og:description" content="${escape(info.description)}"/><meta property="og:url" content="${escape(canonical + (info.sharesQuery ? url.search : ""))}"/><meta property="og:image" content="${escape(image)}"/>${imageDetails}<meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="${escape(info.title)}"/><meta name="twitter:description" content="${escape(info.description)}"/><meta name="twitter:image" content="${escape(image)}"/><script type="application/ld+json">${json({ "@context": "https://schema.org", "@graph": graph })}</script>`;
       let html = fs
         .readFileSync(
           fs.existsSync(path.join(root, "dist/server/page-template.html"))
@@ -232,14 +233,16 @@ export function installPages(app, root) {
         )
         .replace(
           /<title>.*?<\/title>/,
-          `<title>${escape(info.title)} | spending.wtf</title>`,
+          () => `<title>${escape(info.title)} | spending.wtf</title>`,
         )
         .replace(/<meta name="description"[^>]*\/>/, "");
+      // Functions, because "$" patterns in a replacement string would be expanded.
       html = html
-        .replace("</head>", metadata + "</head>")
+        .replace("</head>", () => metadata + "</head>")
         .replace(
           '<div id="root"></div>',
-          `<div id="root">${render(environment)}</div><script id="ledger-bootstrap" type="application/json">${json(environment)}</script>`,
+          () =>
+            `<div id="root">${render(environment)}</div><script id="ledger-bootstrap" type="application/json">${json(environment)}</script>`,
         );
       if (noindex) res.set("X-Robots-Tag", "noindex, follow");
       res.type("html").send(html);

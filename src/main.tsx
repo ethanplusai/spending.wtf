@@ -2,6 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
 import "./style.css";
+import "./balance.css";
 const bootstrap = document.getElementById("ledger-bootstrap");
 const environment = bootstrap
   ? JSON.parse(bootstrap.textContent || "{}")

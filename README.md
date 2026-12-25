@@ -132,6 +132,14 @@ Open `/taxes` for IRS income distributions (2001–2023), state income classes (
 
 Use `rank_corporate_taxes` / `GET /api/v1/corporations` and `estimate_employee_taxes` / `POST /api/v1/workforce-estimate`. [Definitions and examples](public/agents/corporations.md). `npm run data:corporations` rebuilds the reviewed normalization; it is not a bulk SEC importer. [Implementation and validation](docs/corporate-expansion-v6.md).
 
+### Balance the budget
+
+`/balance` shows what Claude Opus 5.6 chose when asked to balance the 2036 federal budget five times, and lets visitors build their own plan from the 64 options CBO priced. The calculation and its sources are documented in [model/README.md](model/README.md) and [model/SPEC.md](model/SPEC.md).
+
+- `shared/balance-model.mjs` is the browser scorer. Tests hold it to the Python model's results.
+- `python make_page.py`, run in `model/`, rebuilds `public/data/balance.json` and `shared/balance-presets.json`. The page's wording for options is in `model/page_text.json`.
+- `npm run balance:images` then redraws the share images. Tests fail if either step was skipped.
+
 ### What a lifetime of taxes could pay for
 
 `/lifetime` estimates one salary's federal income tax over a working life and shows one real federal contract of about that size. All the arithmetic runs in the browser, in `shared/lifetime-tax.mjs`; the salary is never stored, sent or put in a URL. Each contract also has its own page, such as `/lifetime/lobster-tails`, with its own title and share image.

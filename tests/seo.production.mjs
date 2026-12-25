@@ -2,6 +2,7 @@ import fs from "node:fs";
 import http from "node:http";
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
+import presets from "../shared/balance-presets.json" with { type: "json" };
 import app from "../server/app.mjs";
 // Use node:http so the production Host header is actually sent (fetch manages Host).
 async function fetch(url, options = {}) {
@@ -46,6 +47,8 @@ test("All canonical pages contain server HTML, unique metadata and parseable str
     "/taxes/income",
     "/taxes/geography",
     "/taxes/corporations",
+    "/balance",
+    ...presets.map((p) => "/balance/" + p.slug),
     "/lifetime",
     ...contracts.map((c) => "/lifetime/" + c.slug),
   ];
@@ -73,6 +76,17 @@ test("All canonical pages contain server HTML, unique metadata and parseable str
     if (path === "/taxes/income") {
       assert.match(body, /38\.4/);
       assert.match(body, /675,602/);
+    }
+    if (path.startsWith("/balance")) {
+      assert.match(body, /\$3\.2 trillion/);
+      const image = html.match(/property="og:image" content="([^"]+)"/)[1];
+      assert.match(image, /\/share\/balance\/[a-z0-9-]+\.png$/);
+      const card = await fetch(base + new URL(image).pathname);
+      assert.equal(card.headers.get("content-type"), "image/png");
+      assert.match(html, /property="og:image:width" content="1200"/);
+      const description = html.match(/name="description" content="([^"]+)"/)[1];
+      assert.ok(!titles.has(description), path);
+      titles.add(description);
     }
     if (path === "/lifetime") {
       assert.match(body, /40 years of work\./);
@@ -131,13 +145,35 @@ test("Private state, staging and filtered URLs are noindex; sitemap omits them",
     /noindex/,
   );
   const xml = await (await fetch(base + "/sitemap.xml")).text();
-  assert.equal((xml.match(/<loc>/g) || []).length, 13 + contracts.length);
+  assert.equal(
+    (xml.match(/<loc>/g) || []).length,
+    14 + presets.length + contracts.length,
+  );
   assert.doesNotMatch(xml, /notebook|\?view/);
   assert.match(xml, /taxes\/corporations/);
   assert.match(
     await (await fetch(base + "/robots.txt")).text(),
     /Sitemap: https:\/\/spending.wtf\/sitemap.xml/,
   );
+});
+test("A visitor's own budget plan renders, shares its own link and stays out of search", async () => {
+  const path = "/balance?plan=1.60b";
+  const r = await fetch(base + path, { headers: { host: "spending.wtf" } });
+  assert.equal(r.status, 200);
+  assert.match(r.headers.get("x-robots-tag"), /noindex/);
+  const html = await r.text();
+  assert.match(html, /<h1[^>]*>Here’s a plan for the federal budget/);
+  assert.match(html, /property="og:image" content="[^"]+balance\/custom\.png"/);
+  assert.match(
+    html,
+    /property="og:url" content="https:\/\/spending\.wtf\/balance\?plan=1\.60b"/,
+  );
+  assert.match(html, /rel="canonical" href="https:\/\/spending\.wtf\/balance"/);
+  assert.equal((await fetch(base + "/balance/run-9")).status, 404);
+  const attack = await (
+    await fetch(base + '/balance?plan="><script>alert(1)</script>')
+  ).text();
+  assert.ok(!attack.includes("<script>alert(1)"));
 });
 test("Bootstrap escapes query text rather than creating script elements", async () => {
   const attack = "</script><script>alert(1)</script>";
@@ -155,4 +191,27 @@ test("Bootstrap escapes query text rather than creating script elements", async 
     new URL(env.url, "https://spending.wtf").searchParams.get("q"),
     attack,
   );
+});
+test("Replacement patterns in a link stay plain text", async () => {
+  for (const path of ["/balance?plan=1.7a", "/debt?x=1"])
+    for (const pattern of ["$`", "$&", "$$", "$'"]) {
+      const response = await fetch(base + path + pattern + "END");
+      const html = await response.text();
+      const label = path + pattern;
+      assert.equal(html.split("</head>").length, 2, label);
+      assert.equal(html.match(/<!doctype/gi).length, 1, label);
+      const sent = new URL(path + pattern + "END", "https://spending.wtf");
+      const env = JSON.parse(
+        html.match(
+          /id="ledger-bootstrap" type="application\/json">(.*?)<\/script>/s,
+        )[1],
+      );
+      assert.equal(env.url, sent.pathname + sent.search, label);
+      if (sent.pathname === "/balance")
+        assert.equal(
+          html.match(/property="og:url" content="([^"]*)"/)[1],
+          sent.href.replaceAll("&", "&amp;"),
+          label,
+        );
+    }
 });
