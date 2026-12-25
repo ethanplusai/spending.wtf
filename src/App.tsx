@@ -6,6 +6,7 @@ import type { Award, Data, Page } from "./data";
 import { EnvironmentContext, type Environment } from "./environment";
 import { pageFromURL, pageURL } from "./routes";
 import Taxes from "./pages/Taxes";
+import Lifetime from "./pages/Lifetime";
 import AnswerNotes from "./components/AnswerNotes";
 import Motion from "./components/Motion";
 import Overview from "./pages/Overview";
@@ -21,6 +22,7 @@ const nav: [Page, string][] = [
   ["overview", "Overview"],
   ["budget", "The budget"],
   ["taxes", "Who pays"],
+  ["lifetime", "Your lifetime"],
   ["contracts", "Awards"],
   ["atlas", "Funding atlas"],
   ["history", "Debt & the dollar"],
@@ -34,6 +36,8 @@ function AppContent() {
       (environment.snapshots.normalized as Data) ?? null,
     ),
     [failure, setFailure] = useState(""),
+    // Counts navigations, so a move between two addresses of one page still resets it.
+    [visit, setVisit] = useState(0),
     [mobile, setMobile] = useState(false),
     [toast, setToast] = useState(""),
     [saved, setSaved] = useState<Award[]>([]);
@@ -61,7 +65,10 @@ function AppContent() {
       })
       .then(setData)
       .catch((e) => setFailure(e.message));
-    const fn = () => setPage(pageFromURL(location.href));
+    const fn = () => {
+      setPage(pageFromURL(location.href));
+      setVisit((n) => n + 1);
+    };
     window.addEventListener("popstate", fn);
     return () => window.removeEventListener("popstate", fn);
   }, []);
@@ -74,6 +81,7 @@ function AppContent() {
   function go(p: Page, extra: Record<string, string> = {}) {
     history.pushState({}, "", pageURL(p, extra));
     setPage(p);
+    setVisit((n) => n + 1);
     setMobile(false);
     window.scrollTo({ top: 0, behavior: "instant" });
   }
@@ -180,6 +188,8 @@ function AppContent() {
           />
         ) : page === "taxes" ? (
           <Taxes />
+        ) : page === "lifetime" ? (
+          <Lifetime key={visit} notify={setToast} />
         ) : page === "budget" ? (
           <Budget go={go} data={data} />
         ) : page === "organizations" ? (
@@ -193,7 +203,7 @@ function AppContent() {
         ) : (
           <Methodology />
         )}
-        <AnswerNotes route={page} />
+        <AnswerNotes route={`${page} ${visit}`} />
       </main>
       <footer>
         <div>

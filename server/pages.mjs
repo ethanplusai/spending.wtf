@@ -25,6 +25,10 @@ export function installPages(app, root) {
     (bundle ??= import(
       pathToFileURL(path.join(root, "dist/server/entry-server.js")).href
     ));
+  const readData = (name) =>
+    JSON.parse(
+      fs.readFileSync(path.join(root, "dist/data", name + ".json"), "utf8"),
+    );
   app.get("/robots.txt", (req, res) =>
     res
       .type("text/plain")
@@ -35,14 +39,20 @@ export function installPages(app, root) {
   app.get("/sitemap.xml", async (req, res, next) => {
     try {
       const { pageInfo } = await load();
-      res.type("application/xml").send(
-        '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-          Object.keys(pageInfo)
-            .filter((p) => p != "/notebook")
-            .map((p) => `<url><loc>${escape(origin + p)}</loc></url>`)
-            .join("") +
-          "</urlset>",
-      );
+      res
+        .type("application/xml")
+        .send(
+          '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+            [
+              ...Object.keys(pageInfo).filter((p) => p != "/notebook"),
+              ...readData("lifetime-contracts").data.map(
+                (c) => "/lifetime/" + c.slug,
+              ),
+            ]
+              .map((p) => `<url><loc>${escape(origin + p)}</loc></url>`)
+              .join("") +
+            "</urlset>",
+        );
     } catch (e) {
       next(e);
     }
@@ -59,7 +69,8 @@ export function installPages(app, root) {
   );
   app.get("/{*path}", async (req, res, next) => {
     try {
-      const { render, pageInfo, routes } = await load();
+      const { render, pageInfo, contractInfo, findContract, routes } =
+        await load();
       const url = new URL(req.originalUrl, origin),
         legacy = url.searchParams.get("view");
       if (legacy && Object.hasOwn(routes, legacy)) {
@@ -71,7 +82,10 @@ export function installPages(app, root) {
       }
       if (url.pathname.length > 1 && url.pathname.endsWith("/"))
         return res.redirect(308, url.pathname.slice(0, -1) + url.search);
-      const info = pageInfo[url.pathname];
+      const contract = url.pathname.startsWith("/lifetime/")
+        ? findContract(readData("lifetime-contracts").data, url.pathname)
+        : null;
+      const info = contract ? contractInfo(contract) : pageInfo[url.pathname];
       if (!info)
         return res
           .status(404)
@@ -99,10 +113,9 @@ export function installPages(app, root) {
         );
       if (url.pathname.startsWith("/taxes"))
         names.push("taxes", "corporate-taxes");
-      for (const name of names)
-        snapshots[name] = JSON.parse(
-          fs.readFileSync(path.join(root, "dist/data", name + ".json"), "utf8"),
-        );
+      if (url.pathname.startsWith("/lifetime"))
+        names.push("lifetime-contracts");
+      for (const name of names) snapshots[name] = readData(name);
       if (url.pathname === "/" || url.pathname === "/awards") {
         const kinds = ["grants", "contracts", "direct", "other"];
         if (url.pathname === "/") {
@@ -205,7 +218,11 @@ export function installPages(app, root) {
           measurementTechnique:
             "Source-linked public data normalization; methods and limitations appear on the page.",
         });
-      const metadata = `<meta name="description" content="${escape(info.description)}"/><link rel="canonical" href="${escape(canonical)}"/><meta name="robots" content="${noindex ? "noindex,follow" : "index,follow,max-image-preview:large"}"/><meta property="og:type" content="website"/><meta property="og:site_name" content="spending.wtf"/><meta property="og:title" content="${escape(info.title)}"/><meta property="og:description" content="${escape(info.description)}"/><meta property="og:url" content="${escape(canonical)}"/><meta property="og:image" content="${origin}/social-card.png"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="${escape(info.title)}"/><meta name="twitter:description" content="${escape(info.description)}"/><meta name="twitter:image" content="${origin}/social-card.png"/><script type="application/ld+json">${json({ "@context": "https://schema.org", "@graph": graph })}</script>`;
+      const image = origin + (info.image?.path ?? "/social-card.png");
+      const imageDetails = info.image
+        ? `<meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="${escape(info.image.alt)}"/><meta name="twitter:image:alt" content="${escape(info.image.alt)}"/>`
+        : "";
+      const metadata = `<meta name="description" content="${escape(info.description)}"/><link rel="canonical" href="${escape(canonical)}"/><meta name="robots" content="${noindex ? "noindex,follow" : "index,follow,max-image-preview:large"}"/><meta property="og:type" content="website"/><meta property="og:site_name" content="spending.wtf"/><meta property="og:title" content="${escape(info.title)}"/><meta property="og:description" content="${escape(info.description)}"/><meta property="og:url" content="${escape(canonical)}"/><meta property="og:image" content="${escape(image)}"/>${imageDetails}<meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="${escape(info.title)}"/><meta name="twitter:description" content="${escape(info.description)}"/><meta name="twitter:image" content="${escape(image)}"/><script type="application/ld+json">${json({ "@context": "https://schema.org", "@graph": graph })}</script>`;
       let html = fs
         .readFileSync(
           fs.existsSync(path.join(root, "dist/server/page-template.html"))

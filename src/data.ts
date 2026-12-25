@@ -86,7 +86,8 @@ export type Page = "taxes"
   | "saved"
   | "budget"
   | "atlas"
-  | "organizations";
+  | "organizations"
+  | "lifetime";
 export const sources = {
   treasury: "https://fiscaldata.treasury.gov/",
   usa: "https://www.usaspending.gov/",

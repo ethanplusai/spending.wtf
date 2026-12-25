@@ -87,6 +87,25 @@ function Overview({
     <>
       <DebtExperience data={data} go={go} />
       <Discovery go={go} />
+      <a
+        className="life-teaser"
+        href="/lifetime"
+        onClick={(e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          go("lifetime");
+        }}
+      >
+        <span>
+          <strong>
+            Your whole life’s taxes. <em>One what?</em>
+          </strong>
+          <span className="life-teaser-note">
+            Enter a salary and see one real contract it could pay for.
+          </span>
+        </span>
+        <ArrowUpRight size={44} aria-hidden="true" />
+      </a>
       <section className="section" id="national-picture">
         <div className="section-heading">
           <div>
