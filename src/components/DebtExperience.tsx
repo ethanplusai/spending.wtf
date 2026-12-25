@@ -9,7 +9,12 @@ export default function DebtExperience({
   data: Data;
   go: (page: Page) => void;
 }) {
-  const rows = data.debtHistory.filter((r) => r.year >= 1971),
+  // Treasury's year-end debt arrives months before OMB's budget for that year,
+  // and this view needs both.
+  const rows = data.debtHistory.filter(
+      (r) =>
+        r.year >= 1971 && data.historicalBudget.some((b) => b.year === r.year),
+    ),
     [year, setYear] = useState(2025),
     [playing, setPlaying] = useState(false),
     [seconds, setSeconds] = useState(60);

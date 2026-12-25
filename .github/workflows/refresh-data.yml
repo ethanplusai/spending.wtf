@@ -30,6 +30,8 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run test:seo
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
       - uses: actions/upload-artifact@v4
         with:
           name: validated-public-data
@@ -41,7 +43,7 @@ jobs:
           commit-message: 'Refresh validated public data snapshots'
           title: 'Refresh validated public data snapshots'
           body: |
-            Updates public-source snapshots after all refresh commands, data tests, build and SEO checks succeed.
+            Updates public-source snapshots after all refresh commands, data tests, build, SEO and browser checks succeed.
 
             Review source observation dates, revisions and the preview before merging. IRS and OMB publication URLs remain deliberately pinned; corporate disclosures are reviewed inputs, not an automatic SEC feed.
           add-paths: public/data
