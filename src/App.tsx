@@ -18,6 +18,7 @@ import Budget from "./pages/Budget";
 import Atlas from "./pages/Atlas";
 import Places from "./pages/Places";
 import Methodology from "./pages/Methodology";
+import Missing from "./pages/Missing";
 
 // Only visitors to /balance download it. The server passes the finished page in instead.
 const LazyBalance = lazy(() => import("./pages/Balance"));
@@ -35,9 +36,18 @@ const nav: [Page, string][] = [
   ["places", "State & local"],
 ];
 
+const pathOf = (url: string) => new URL(url, "https://spending.wtf").pathname;
+/** Only the server knows that an address such as /lifetime/not-a-contract is missing. */
+const findPage = (environment: Environment, url: string): Page =>
+  environment.missing && pathOf(url) === pathOf(environment.url)
+    ? "missing"
+    : pageFromURL(url);
+
 function AppContent({ BalancePage }: { BalancePage: BalancePage }) {
   const environment = useContext(EnvironmentContext);
-  const [page, setPage] = useState<Page>(() => pageFromURL(environment.url)),
+  const [page, setPage] = useState<Page>(() =>
+      findPage(environment, environment.url),
+    ),
     [data, setData] = useState<Data | null>(
       (environment.snapshots.normalized as Data) ?? null,
     ),
@@ -72,12 +82,12 @@ function AppContent({ BalancePage }: { BalancePage: BalancePage }) {
       .then(setData)
       .catch((e) => setFailure(e.message));
     const fn = () => {
-      setPage(pageFromURL(location.href));
+      setPage(findPage(environment, location.href));
       setVisit((n) => n + 1);
     };
     window.addEventListener("popstate", fn);
     return () => window.removeEventListener("popstate", fn);
-  }, []);
+  }, [environment]);
   useEffect(() => {
     if (toast) {
       const t = setTimeout(() => setToast(""), 4000);
@@ -172,7 +182,9 @@ function AppContent({ BalancePage }: { BalancePage: BalancePage }) {
       </header>
       <Motion route={page} />
       <main id="main">
-        {failure ? (
+        {page === "missing" ? (
+          <Missing path={pathOf(environment.url)} go={go} />
+        ) : failure ? (
           <div className="empty">
             <h1>We couldn’t load the ledger.</h1>
             <p>{failure}</p>
@@ -221,7 +233,7 @@ function AppContent({ BalancePage }: { BalancePage: BalancePage }) {
         ) : (
           <Methodology />
         )}
-        <AnswerNotes route={`${page} ${visit}`} />
+        {page !== "missing" && <AnswerNotes route={`${page} ${visit}`} />}
       </main>
       <footer>
         <div>

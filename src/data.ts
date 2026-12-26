@@ -88,7 +88,8 @@ export type Page = "taxes"
   | "balance"
   | "atlas"
   | "organizations"
-  | "lifetime";
+  | "lifetime"
+  | "missing";
 export const sources = {
   treasury: "https://fiscaldata.treasury.gov/",
   usa: "https://www.usaspending.gov/",

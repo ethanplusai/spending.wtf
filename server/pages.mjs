@@ -29,6 +29,27 @@ export function installPages(app, root) {
     JSON.parse(
       fs.readFileSync(path.join(root, "dist/data", name + ".json"), "utf8"),
     );
+  /** Puts the rendered page, its metadata and its data into the built HTML shell. */
+  const fill = ({ title, metadata, environment, render }) => {
+    const shell = path.join(root, "dist/server/page-template.html");
+    // Functions, because "$" patterns in a replacement string would be expanded.
+    return fs
+      .readFileSync(
+        fs.existsSync(shell) ? shell : path.join(root, "dist/index.html"),
+        "utf8",
+      )
+      .replace(
+        /<title>.*?<\/title>/,
+        () => `<title>${escape(title)} | spending.wtf</title>`,
+      )
+      .replace(/<meta name="description"[^>]*\/>/, "")
+      .replace("</head>", () => metadata + "</head>")
+      .replace(
+        '<div id="root"></div>',
+        () =>
+          `<div id="root">${render(environment)}</div><script id="ledger-bootstrap" type="application/json">${json(environment)}</script>`,
+      );
+  };
   app.get("/robots.txt", (req, res) =>
     res
       .type("text/plain")
@@ -86,13 +107,20 @@ export function installPages(app, root) {
         ? findContract(readData("lifetime-contracts").data, url.pathname)
         : null;
       const info = contract ? contractInfo(contract) : infoFor(url);
-      if (!info)
-        return res
-          .status(404)
-          .type("html")
-          .send(
-            '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Page not found | spending.wtf</title><h1>Page not found</h1><p>This address does not identify a public ledger page.</p><a href="/">Open spending.wtf</a></html>',
-          );
+      if (!info) {
+        res.status(404).set("X-Robots-Tag", "noindex, follow");
+        // Bots probe for files all day (/wp-login.php, /.env). Don't render a page for them.
+        if (/\.(?!html?$)[^/.]+$/i.test(url.pathname))
+          return res.type("text/plain").send("Not found");
+        return res.type("html").send(
+          fill({
+            title: "Page not found",
+            metadata: '<meta name="robots" content="noindex,follow"/>',
+            environment: { url: url.pathname, snapshots: {}, missing: true },
+            render,
+          }),
+        );
+      }
       const snapshots = {};
       const names = ["normalized", "debt"];
       if (url.pathname === "/") names.push("explore-all-counts");
@@ -225,26 +253,7 @@ export function installPages(app, root) {
         ? `<meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="${escape(info.image.alt)}"/><meta name="twitter:image:alt" content="${escape(info.image.alt)}"/>`
         : "";
       const metadata = `<meta name="description" content="${escape(info.description)}"/><link rel="canonical" href="${escape(canonical)}"/><meta name="robots" content="${noindex ? "noindex,follow" : "index,follow,max-image-preview:large"}"/><meta property="og:type" content="website"/><meta property="og:site_name" content="spending.wtf"/><meta property="og:title" content="${escape(info.title)}"/><meta property="og:description" content="${escape(info.description)}"/><meta property="og:url" content="${escape(canonical + (info.sharesQuery ? url.search : ""))}"/><meta property="og:image" content="${escape(image)}"/>${imageDetails}<meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="${escape(info.title)}"/><meta name="twitter:description" content="${escape(info.description)}"/><meta name="twitter:image" content="${escape(image)}"/><script type="application/ld+json">${json({ "@context": "https://schema.org", "@graph": graph })}</script>`;
-      let html = fs
-        .readFileSync(
-          fs.existsSync(path.join(root, "dist/server/page-template.html"))
-            ? path.join(root, "dist/server/page-template.html")
-            : path.join(root, "dist/index.html"),
-          "utf8",
-        )
-        .replace(
-          /<title>.*?<\/title>/,
-          () => `<title>${escape(info.title)} | spending.wtf</title>`,
-        )
-        .replace(/<meta name="description"[^>]*\/>/, "");
-      // Functions, because "$" patterns in a replacement string would be expanded.
-      html = html
-        .replace("</head>", () => metadata + "</head>")
-        .replace(
-          '<div id="root"></div>',
-          () =>
-            `<div id="root">${render(environment)}</div><script id="ledger-bootstrap" type="application/json">${json(environment)}</script>`,
-        );
+      const html = fill({ title: info.title, metadata, environment, render });
       if (noindex) res.set("X-Robots-Tag", "noindex, follow");
       res.type("html").send(html);
     } catch (e) {
