@@ -1,5 +1,10 @@
 import { createContext, useContext } from "react";
-export type Environment = { url: string; snapshots: Record<string, unknown> };
+export type Environment = {
+  url: string;
+  snapshots: Record<string, unknown>;
+  /** The server answered 404 for this address. */
+  missing?: boolean;
+};
 export const EnvironmentContext = createContext<Environment>({
   url: "/",
   snapshots: {},

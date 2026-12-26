@@ -1,5 +1,5 @@
 import type { Page } from "./data";
-export const routes: Record<Page, string> = {
+export const routes: Record<Exclude<Page, "missing">, string> = {
   overview: "/",
   budget: "/budget",
   balance: "/balance",
@@ -26,10 +26,10 @@ export function pageFromURL(url: string): Page {
       ? "taxes"
       : u.pathname.startsWith("/lifetime/")
         ? "lifetime"
-        : "overview")
+        : "missing")
   );
 }
 export function pageURL(page: Page, extra: Record<string, string> = {}) {
   const q = new URLSearchParams(extra);
-  return routes[page] + (q.size ? "?" + q : "");
+  return (page === "missing" ? "/" : routes[page]) + (q.size ? "?" + q : "");
 }

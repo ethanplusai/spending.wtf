@@ -1,0 +1,141 @@
+/* The 404 page: our one lost page, scored against the Pentagon's audits. */
+.missing-page {
+  max-width: 1440px;
+  margin: auto;
+  padding: clamp(40px, 4vw, 60px) 5vw 96px;
+}
+.missing-page h1 {
+  font-size: clamp(40px, 5.5vw, 80px);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.missing-lead {
+  margin-top: 26px;
+  max-width: 42em;
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.missing-lead a,
+.missing-row a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.missing-audits {
+  margin-top: 40px;
+  border-top: 2px solid var(--ink);
+}
+.missing-row {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 7fr) 9.5em;
+  align-items: center;
+  gap: 12px 32px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 18px;
+}
+.missing-row h2 {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.missing-row p {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.missing-marks {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: clamp(4px, 0.7vw, 10px);
+}
+.missing-marks i {
+  aspect-ratio: 1;
+  max-height: 60px;
+  display: grid;
+  place-items: center;
+  border-bottom: 2px solid #c6c6c6;
+  color: var(--red);
+}
+.missing-marks i.is-failed {
+  border-color: var(--red);
+}
+.missing-marks svg {
+  width: 74%;
+  height: 74%;
+}
+.missing-again {
+  display: flex;
+  align-items: center;
+  gap: 16px 28px;
+  padding-top: 26px;
+}
+.missing-again .btn {
+  flex-shrink: 0;
+  min-height: 52px;
+  padding: 0 24px;
+  font-size: 17px;
+}
+/* The site's red, darkened so the white label stays readable. */
+.missing-again .btn.dark:hover {
+  background: #c81e34;
+  border-color: #c81e34;
+}
+.missing-again p {
+  font-size: 20px;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+.missing-links {
+  margin-top: clamp(56px, 6vw, 88px);
+}
+.missing-links h2 {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+.missing-links ul {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 32px;
+}
+.missing-links a {
+  display: block;
+  padding: 10px 0;
+  font-size: 18px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+@media (max-width: 760px) {
+  .missing-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .missing-row .missing-marks {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+  .missing-again {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  /* Holds two lines, so the links below stay put as the findings change. */
+  .missing-again p {
+    min-height: 2.7em;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .missing-marks svg {
+    animation: missing-stamp 0.22s cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+}
+@keyframes missing-stamp {
+  from {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}

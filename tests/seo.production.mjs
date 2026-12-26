@@ -141,6 +141,24 @@ test("Legacy redirects preserve filters; unknown pages and server bundle do not 
   assert.equal((await fetch(base + "/invented-page")).status, 404);
   assert.equal((await fetch(base + "/server/entry-server.js")).status, 404);
 });
+test("Missing pages get the full 404 page, and file probes get a short reply", async () => {
+  for (const p of ["/invented-page", "/lifetime/not-a-contract"]) {
+    const r = await fetch(base + p, { headers: { host: "spending.wtf" } });
+    const html = await r.text();
+    assert.equal(r.status, 404);
+    assert.match(r.headers.get("x-robots-tag"), /noindex/);
+    assert.match(html, /<title>Page not found \| spending\.wtf<\/title>/);
+    assert.match(html, /We can’t find this page\./);
+    assert.ok(html.includes(p));
+    assert.doesNotMatch(html, /rel="canonical"/);
+  }
+  const probe = await fetch(base + "/wp-login.php");
+  assert.equal(probe.status, 404);
+  assert.equal(await probe.text(), "Not found");
+  const hostile = await fetch(base + "/%3Cscript%3Ealert(1)%3C/script%3E");
+  assert.equal(hostile.status, 404);
+  assert.doesNotMatch(await hostile.text(), /<script>alert/);
+});
 test("Private state, staging and filtered URLs are noindex; sitemap omits them", async () => {
   for (const p of ["/notebook", "/awards?state=NY"]) {
     const r = await fetch(base + p, { headers: { host: "spending.wtf" } });
