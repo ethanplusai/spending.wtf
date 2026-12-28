@@ -2,40 +2,57 @@ import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUpRight, Pause, Play } from "lucide-react";
 import type { Data, Page } from "../data";
 import { money } from "../data";
+type Reading = { date: string; debt: number };
+const day = (date: string) =>
+  new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 export default function DebtExperience({
   data,
+  latest,
   go,
 }: {
   data: Data;
+  latest?: Reading;
   go: (page: Page) => void;
 }) {
-  // Treasury's year-end debt arrives months before OMB's budget for that year,
-  // and this view needs both.
-  const rows = data.debtHistory.filter(
-      (r) =>
-        r.year >= 1971 && data.historicalBudget.some((b) => b.year === r.year),
-    ),
-    [year, setYear] = useState(2025),
+  // Year-end figures, then Treasury's newest daily figure as the last stop.
+  const yearEnds = data.debtHistory.filter((r) => r.year >= 1971),
+    last = yearEnds.at(-1)!,
+    current = latest && latest.date > last.date ? latest : undefined,
+    rows = current
+      ? [...yearEnds, { ...current, year: last.year + 1 }]
+      : yearEnds,
+    first = rows[0].year,
+    end = rows.at(-1)!.year,
+    // null follows the end of the timeline, including when a newer figure loads.
+    [picked, setPicked] = useState<number | null>(null),
     [playing, setPlaying] = useState(false),
-    [seconds, setSeconds] = useState(60);
+    [seconds, setSeconds] = useState(60),
+    year = picked ?? end,
+    isNow = (y: number) => !!current && y === end,
+    name = (y: number) => (isNow(y) ? "Now" : String(y));
   useEffect(() => {
     if (!playing) return;
-    const t = setInterval(
-      () =>
-        setYear((y) => {
-          if (y >= 2025) {
-            setPlaying(false);
-            return 2025;
-          }
-          return y + 1;
-        }),
-      180,
-    );
-    return () => clearInterval(t);
-  }, [playing]);
+    const t = setTimeout(() => {
+      if (year + 1 >= end) {
+        setPlaying(false);
+        setPicked(null);
+      } else setPicked(year + 1);
+    }, 180);
+    return () => clearTimeout(t);
+  }, [playing, year, end]);
   const debt = rows.find((r) => r.year === year)!.debt,
     base = rows[0].debt,
-    budget = data.historicalBudget.find((r) => r.year === year)!,
+    // OMB's table lags Treasury by months, so the newest years use Treasury's
+    // own totals. The current reading uses the last completed fiscal year.
+    budget =
+      data.historicalBudget.find((r) => r.year === year) ??
+      data.annual.find((r) => r.year === year) ??
+      data.annual.at(-1)!,
     spending = (budget.spending * seconds) / (365 * 86400),
     revenue = (budget.revenue * seconds) / (365 * 86400),
     deficit = spending - revenue,
@@ -66,7 +83,9 @@ export default function DebtExperience({
       <div className="debt-readout">
         <div>
           <span className="eyebrow">
-            GROSS FEDERAL DEBT · FISCAL YEAR {year}
+            {isNow(year)
+              ? `TOTAL NATIONAL DEBT · AS OF ${day(current!.date).toUpperCase()}`
+              : `TOTAL NATIONAL DEBT · END OF FISCAL YEAR ${year}`}
           </span>
           <strong aria-live="off">
             {money(debt)}
@@ -84,12 +103,12 @@ export default function DebtExperience({
       <div
         className="debt-bars"
         role="group"
-        aria-label="Select a fiscal year to inspect national debt"
+        aria-label="Select a point in time to inspect national debt"
       >
         {rows.map((r, i) => (
           <button
             key={r.year}
-            aria-label={`Debt in ${r.year}: ${money(r.debt)}`}
+            aria-label={`Debt ${isNow(r.year) ? "now" : `in ${r.year}`}: ${money(r.debt)}`}
             aria-pressed={r.year === year}
             className={r.year <= year ? "illuminated" : ""}
             style={{
@@ -99,16 +118,16 @@ export default function DebtExperience({
             onPointerEnter={(e) => {
               if (e.buttons === 1) {
                 setPlaying(false);
-                setYear(r.year);
+                setPicked(r.year);
               }
             }}
             onClick={() => {
               setPlaying(false);
-              setYear(r.year);
+              setPicked(r.year);
             }}
           >
             <span>
-              {r.year}
+              {isNow(r.year) ? day(current!.date) : r.year}
               <b>{money(r.debt)}</b>
             </span>
           </button>
@@ -119,33 +138,40 @@ export default function DebtExperience({
           className="play-control"
           aria-label={playing ? "Pause debt timeline" : "Play debt timeline"}
           onClick={() => {
-            if (year === 2025) setYear(1971);
+            if (!playing && year === end) setPicked(first);
             setPlaying(!playing);
           }}
         >
           {playing ? <Pause size={15} /> : <Play size={15} />}
         </button>
-        <span>1971</span>
+        <span>{first}</span>
         <input
           type="range"
-          min="1971"
-          max="2025"
+          min={first}
+          max={end}
           value={year}
           aria-label="Scrub national debt year"
+          aria-valuetext={name(year)}
           onChange={(e) => {
             setPlaying(false);
-            setYear(+e.target.value);
+            setPicked(+e.target.value);
           }}
         />
-        <output>{year}</output>
-        <span>2025</span>
+        <output>{name(year)}</output>
+        <span>{current ? current.date.slice(0, 4) : end}</span>
       </div>
       <div className="experience-source">
         <span>
-          Drag to explore ↑ · Annual Treasury observations, not a live debt
-          clock.
+          Drag to explore ↑ · Year-end Treasury figures
+          {current && ", then the latest daily one"}. Not a simulated clock.
         </span>
-        <a href="https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/">
+        <a
+          href={
+            isNow(year)
+              ? "https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/"
+              : "https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/"
+          }
+        >
           View source ↗
         </a>
       </div>
@@ -205,8 +231,8 @@ export default function DebtExperience({
             <span style={{ width: `${Math.min(100, share)}%` }} />
           </div>
           <p>
-            FY {year} annual totals, divided into a 365-day illustration. Actual
-            spending is uneven.{" "}
+            FY {budget.year} annual totals, divided into a 365-day illustration.
+            Actual spending is uneven.{" "}
             {deficit >= 0
               ? `${(100 - share).toFixed(1)}% of spending exceeded receipts.`
               : "Receipts exceeded spending."}
