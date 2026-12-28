@@ -25,8 +25,8 @@ function Overview({
   data: Data;
   go: (p: Page, extra?: Record<string, string>) => void;
 }) {
-  const years = data.annual.filter((x) => x.year <= 2025),
-    [fy, setFy] = useState(2025),
+  const years = data.annual,
+    [fy, setFy] = useState(years.at(-1)!.year),
     [range, setRange] = useState("10Y"),
     [mode, setMode] = useState("Nominal"),
     [showTable, setShowTable] = useState(false),
@@ -34,16 +34,24 @@ function Overview({
       useSnapshot<Snapshot<Record<string, string>[]>>("debt"),
     );
   useEffect(() => {
+    // The saved copy and the live figure can arrive in either order.
+    const keepNewest = (next: Snapshot<Record<string, string>[]>) =>
+      setDebt((now) =>
+        next.data?.[0] &&
+        (!now || next.data[0].record_date >= now.data[0].record_date)
+          ? next
+          : now,
+      );
     fetch("/data/debt.json")
       .then((r) => r.json())
-      .then(setDebt)
+      .then(keepNewest)
       .catch(() => {});
     fetch("/api/debt")
       .then((r) => {
         if (!r.ok) throw Error();
         return r.json();
       })
-      .then(setDebt)
+      .then(keepNewest)
       .catch(() => {});
   }, []);
   const year = years.find((x) => x.year === fy) ?? years.at(-1)!,
@@ -85,7 +93,13 @@ function Overview({
     dep = data.departments.slice(0, 6);
   return (
     <>
-      <DebtExperience data={data} go={go} />
+      <DebtExperience
+        data={data}
+        latest={
+          debt ? { date: debt.data[0].record_date, debt: totalDebt } : undefined
+        }
+        go={go}
+      />
       <a
         className="bal-teaser"
         href="/balance"

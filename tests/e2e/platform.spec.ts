@@ -225,6 +225,47 @@ test("monthly CSV remains nominal after switching away from real annual dollars"
   await expect(page.locator(".chart-subhead")).toContainText("NOMINAL DOLLARS");
 });
 
+test("homepage opens on the newest Treasury debt figure and keeps history reachable", async ({
+  page,
+}) => {
+  await page.route("**/api/debt", (route) =>
+    route.fulfill({
+      json: {
+        source: "U.S. Treasury",
+        retrievedAt: "2099-01-03T00:00:00Z",
+        data: [
+          { record_date: "2099-01-02", tot_pub_debt_out_amt: "99120000000000" },
+        ],
+      },
+    }),
+  );
+  await page.goto("/");
+  const readout = page.locator(".debt-readout");
+  await expect(readout).toContainText("AS OF JAN 2, 2099");
+  await expect(readout).toContainText("$99.12T");
+  await expect(page.locator(".metrics")).toContainText("$99.12T");
+  const scrub = page.getByLabel("Scrub national debt year");
+  await expect(scrub).toHaveAttribute("aria-valuetext", "Now");
+  await scrub.fill("2025");
+  await expect(readout).toContainText("END OF FISCAL YEAR 2025");
+  await expect(readout).toContainText("$37.64T");
+  await scrub.fill("2026");
+  await expect(readout).toContainText("$40.17T");
+  await expect(page.locator(".spending-equation")).toContainText("FY 2026");
+  await page.getByLabel("Play debt timeline").click();
+  await expect(readout).toContainText("AS OF JAN 2, 2099");
+  await expect(page.getByLabel("Play debt timeline")).toBeVisible();
+});
+
+test("homepage keeps the saved debt figure when Treasury is unavailable", async ({
+  page,
+}) => {
+  await page.route("**/api/debt", (route) => route.fulfill({ status: 502 }));
+  await page.goto("/");
+  await expect(page.locator(".debt-readout")).toContainText("AS OF");
+  await expect(page.locator(".timeline-control output")).toHaveText("Now");
+});
+
 test("debt experience scrubs source years and changes the spending timescale", async ({
   page,
 }) => {
@@ -335,9 +376,9 @@ test("entrance motion respects reduced motion and scroll reveals leave controls 
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.locator(".debt-bars button")).toHaveCount(55);
+  await expect(page.locator(".debt-bars button")).toHaveCount(57);
   await page.locator(".debt-bars button").last().click();
-  await expect(page.locator(".debt-readout")).toContainText("FISCAL YEAR 2025");
+  await expect(page.locator(".debt-readout")).toContainText("AS OF");
   expect(
     await page
       .locator(".debt-bars button")

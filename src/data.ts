@@ -36,7 +36,7 @@ export type Data = {
   monthly: (Annual & { month: number; label: string })[];
   cpi: { year: number; value: number; months: number }[];
   departments: { name: string; amount: number }[];
-  debtHistory: { year: number; debt: number }[];
+  debtHistory: { year: number; date: string; debt: number }[];
 };
 export type Snapshot<T> = { data: T; retrievedAt: string; source: string };
 export type StateRow = {
@@ -77,7 +77,8 @@ export const stateCodes =
     " ",
   );
 
-export type Page = "taxes"
+export type Page =
+  | "taxes"
   | "overview"
   | "contracts"
   | "history"
